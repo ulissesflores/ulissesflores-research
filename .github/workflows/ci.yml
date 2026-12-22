@@ -1,0 +1,35 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# Copyright 2026 Carlos Ulisses Flores (Codex Hash Ltda.)
+#
+# CI: check that the index (papers.json), the README art and the five READMEs agree.
+#
+# It runs on pull requests, on a push to main and on demand; there is no schedule.
+#
+# Inputs: the repository files. No network is used.
+# Outputs: a pass or fail; no file is written.
+# Usage: run by GitHub Actions; by hand from the Actions tab (workflow_dispatch).
+# Status: infrastructure; it checks consistency, not results.
+#
+# Author: Carlos Ulisses Flores (Codex Hash Ltda.), ORCID 0000-0002-6034-7765.
+# Repository: https://github.com/ulissesflores/ulissesflores-research
+
+name: ci
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Index and README agree
+        run: python3 -I scripts/check_index.py
+      - name: Tests
+        run: python3 -m unittest discover -s tests
