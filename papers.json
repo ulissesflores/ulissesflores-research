@@ -1,7 +1,13 @@
 {
-  "schema": 1,
+  "schema": 2,
   "snapshot": "2026-12-22",
-  "source_note": "Read on the snapshot date: Zenodo fields from https://zenodo.org/api/records/<id>, repository facts from https://api.github.com/repos/<owner>/<name>, and doi.org (asked for each listed DOI with the CSL JSON media type; 'resolution' records its answer). 'doi' is the DOI this repository lists for the entry (null when it lists none). `python3 -I scripts/check_index.py --online` reads all three sources again and reports every field that differs.",
+  "source_note": "Read on the snapshot date: the ORCID public works list (https://pub.orcid.org/v3.0/0000-0002-6034-7765/works), the Zenodo API (search by creator ORCID, one record per concept DOI, newest version recorded), doi.org (asked for each concept DOI with the CSL JSON media type; 'resolution' records its answer) and the GitHub API (repository names, visibility, fork flag). `python3 -I scripts/check_index.py --online` reads all four again and reports each recorded field that differs.",
+  "orcid": {
+    "id": "0000-0002-6034-7765",
+    "works": 78,
+    "works_with_zenodo_doi": 38,
+    "works_without_zenodo_doi": 40
+  },
   "paper_workspaces": [
     {
       "path": "papers/yape-cellular-autonomy",
@@ -9,31 +15,33 @@
       "linked_repository": "mit507-yape-architecture-sim"
     }
   ],
-  "repositories": [
+  "works": [
     {
-      "name": "repo2llm",
-      "listed_as": "llm-contextizer",
-      "role": "featured",
-      "url": "https://github.com/ulissesflores/repo2llm",
-      "doi": "10.5281/zenodo.18343438",
       "concept_doi": "10.5281/zenodo.18343437",
-      "zenodo": {
-        "title": "LLM Contextizer",
+      "label": "LLM Contextizer",
+      "group": "agents",
+      "title": "LLM Contextizer",
+      "resource_type": "software",
+      "creators": [
+        "Flores, Carlos Ulisses"
+      ],
+      "author_is_creator": true,
+      "latest_version": {
+        "doi": "10.5281/zenodo.18343563",
         "version": "v0.1.1",
-        "published": "2026-01-22",
-        "creators": [
-          "Flores, Carlos Ulisses"
-        ],
-        "author_is_creator": true,
-        "resource_type": "software",
-        "latest_version": {
-          "doi": "10.5281/zenodo.18343563",
-          "version": "v0.1.1",
-          "published": "2026-01-22"
-        }
+        "published": "2026-01-22"
       },
-      "public": true,
-      "fork": false,
+      "orcid": {
+        "dois": [
+          "10.5281/zenodo.18343437",
+          "10.5281/zenodo.18343563"
+        ],
+        "put_codes": [
+          234208423
+        ]
+      },
+      "repository": "repo2llm",
+      "repository_source": "zenodo",
       "resolution": {
         "checked": "2026-12-22",
         "doi_org_status": 200,
@@ -41,122 +49,1742 @@
       }
     },
     {
-      "name": "mit508-techgrowth-des",
-      "listed_as": "mit508-techgrowth-des",
-      "role": "featured",
-      "url": "https://github.com/ulissesflores/mit508-techgrowth-des",
-      "doi": "10.5281/zenodo.19244059",
-      "concept_doi": "10.5281/zenodo.19244058",
-      "zenodo": {
-        "title": "TechGrowth DES: Stochastic Simulation of Kafka-Flink-Iceberg Pipeline with PACELC Network Partition Injection",
-        "version": "v1.0.0",
-        "published": "2026-03-27",
-        "creators": [
-          "Flores, Carlos Ulisses"
-        ],
-        "author_is_creator": true,
-        "resource_type": "software",
-        "latest_version": {
-          "doi": "10.5281/zenodo.19244059",
-          "version": "v1.0.0",
-          "published": "2026-03-27"
-        }
+      "concept_doi": "10.5281/zenodo.20276631",
+      "label": "ASP — Anticipating Shadow Points",
+      "group": "agents",
+      "title": "ASP — Anticipating Shadow Points",
+      "resource_type": "software",
+      "creators": [
+        "Flores, Carlos Ulisses"
+      ],
+      "author_is_creator": true,
+      "latest_version": {
+        "doi": "10.5281/zenodo.24090006",
+        "version": "2.0.0",
+        "published": "2026-11-09"
       },
-      "public": true,
-      "fork": false,
+      "orcid": {
+        "dois": [
+          "10.5281/zenodo.20276631",
+          "10.5281/zenodo.24090006"
+        ],
+        "put_codes": [
+          234208375
+        ]
+      },
+      "repository": "anticipating-shadow-points",
+      "repository_source": "profile",
       "resolution": {
         "checked": "2026-12-22",
         "doi_org_status": 200,
         "title_matches": true
       }
+    },
+    {
+      "concept_doi": "10.5281/zenodo.24065968",
+      "label": "ASP: An Operational Pre-Mortem Skill for LLM Coding Agents",
+      "group": "agents",
+      "title": "ASP: An Operational Pre-Mortem Skill for LLM Coding Agents — An Experience Report",
+      "resource_type": "publication",
+      "creators": [
+        "Flores, Carlos Ulisses"
+      ],
+      "author_is_creator": true,
+      "latest_version": {
+        "doi": "10.5281/zenodo.24410420",
+        "version": "2.4",
+        "published": "2026-11-21"
+      },
+      "orcid": {
+        "dois": [
+          "10.5281/zenodo.24065968",
+          "10.5281/zenodo.24410420"
+        ],
+        "put_codes": [
+          234208366
+        ]
+      },
+      "repository": null,
+      "repository_source": null,
+      "resolution": {
+        "checked": "2026-12-22",
+        "doi_org_status": 200,
+        "title_matches": true
+      }
+    },
+    {
+      "concept_doi": "10.5281/zenodo.24065934",
+      "label": "Graceful Refusals as Unsignalled Failures",
+      "group": "agents",
+      "title": "Graceful Refusals as Unsignalled Failures: Characterising claude -p Exit-Code Semantics on Agent Declines",
+      "resource_type": "publication",
+      "creators": [
+        "Flores, Carlos Ulisses"
+      ],
+      "author_is_creator": true,
+      "latest_version": {
+        "doi": "10.5281/zenodo.25514569",
+        "version": "2.5",
+        "published": "2026-12-22"
+      },
+      "orcid": {
+        "dois": [
+          "10.5281/zenodo.24065934",
+          "10.5281/zenodo.24065935",
+          "10.5281/zenodo.24410426",
+          "10.5281/zenodo.25514569"
+        ],
+        "put_codes": [
+          234208368
+        ]
+      },
+      "repository": "anticipating-shadow-points",
+      "repository_source": "zenodo",
+      "resolution": {
+        "checked": "2026-12-22",
+        "doi_org_status": 200,
+        "title_matches": true
+      }
+    },
+    {
+      "concept_doi": "10.5281/zenodo.24410436",
+      "label": "One Sentence Before the Plan",
+      "group": "agents",
+      "title": "One Sentence Before the Plan: A Pre-Registered Confirmatory Study of Pre-Mortem Prompting in LLM Coding Agents",
+      "resource_type": "publication",
+      "creators": [
+        "Flores, Carlos Ulisses"
+      ],
+      "author_is_creator": true,
+      "latest_version": {
+        "doi": "10.5281/zenodo.24410437",
+        "version": "1.0",
+        "published": "2026-11-21"
+      },
+      "orcid": {
+        "dois": [
+          "10.5281/zenodo.24410436",
+          "10.5281/zenodo.24410437"
+        ],
+        "put_codes": [
+          234208374
+        ]
+      },
+      "repository": null,
+      "repository_source": null,
+      "resolution": {
+        "checked": "2026-12-22",
+        "doi_org_status": 200,
+        "title_matches": true
+      }
+    },
+    {
+      "concept_doi": "10.5281/zenodo.24471761",
+      "label": "Claim records and what a coding agent says",
+      "group": "agents",
+      "title": "Claim records and what a coding agent says: four experiments — replication package",
+      "resource_type": "software",
+      "creators": [
+        "Flores, Carlos Ulisses"
+      ],
+      "author_is_creator": true,
+      "latest_version": {
+        "doi": "10.5281/zenodo.24489693",
+        "version": "1.1.0",
+        "published": "2026-11-24"
+      },
+      "orcid": {
+        "dois": [
+          "10.5281/zenodo.24471761",
+          "10.5281/zenodo.24471762",
+          "10.5281/zenodo.24478622",
+          "10.5281/zenodo.24489693"
+        ],
+        "put_codes": [
+          234346093
+        ]
+      },
+      "repository": "eilikrineia-study",
+      "repository_source": "profile",
+      "resolution": {
+        "checked": "2026-12-22",
+        "doi_org_status": 200,
+        "title_matches": true
+      }
+    },
+    {
+      "concept_doi": "10.5281/zenodo.24450522",
+      "label": "Claim records and what a coding agent says: raw trial archive",
+      "group": "agents",
+      "title": "Claim records and what a coding agent says: raw trial archive",
+      "resource_type": "dataset",
+      "creators": [
+        "Flores, Carlos Ulisses"
+      ],
+      "author_is_creator": true,
+      "latest_version": {
+        "doi": "10.5281/zenodo.24450523",
+        "version": "",
+        "published": "2026-11-23"
+      },
+      "orcid": {
+        "dois": [
+          "10.5281/zenodo.24450522",
+          "10.5281/zenodo.24450523"
+        ],
+        "put_codes": [
+          234346004
+        ]
+      },
+      "repository": "eilikrineia-study",
+      "repository_source": "zenodo",
+      "resolution": {
+        "checked": "2026-12-22",
+        "doi_org_status": 200,
+        "title_matches": true
+      }
+    },
+    {
+      "concept_doi": "10.5281/zenodo.23752630",
+      "label": "eilikrineia",
+      "group": "agents",
+      "title": "eilikrineia: a public commitment ledger between a person and the AI agents working for them",
+      "resource_type": "software",
+      "creators": [
+        "Flores, Carlos Ulisses"
+      ],
+      "author_is_creator": true,
+      "latest_version": {
+        "doi": "10.5281/zenodo.23820676",
+        "version": "1.0.1",
+        "published": "2026-10-30"
+      },
+      "orcid": {
+        "dois": [
+          "10.5281/zenodo.23752630",
+          "10.5281/zenodo.23820676"
+        ],
+        "put_codes": [
+          234208385
+        ]
+      },
+      "repository": "eilikrineia",
+      "repository_source": "profile",
+      "resolution": {
+        "checked": "2026-12-22",
+        "doi_org_status": 200,
+        "title_matches": true
+      }
+    },
+    {
+      "concept_doi": "10.5281/zenodo.23287128",
+      "label": "mythos-5-1-travas",
+      "group": "agents",
+      "title": "mythos-5-1-travas: pre-registered tests of Claude Mythos 5.1, Fable 5.1 and Opus 5.5 on defensive security work",
+      "resource_type": "software",
+      "creators": [
+        "Flores, Carlos Ulisses"
+      ],
+      "author_is_creator": true,
+      "latest_version": {
+        "doi": "10.5281/zenodo.23287178",
+        "version": "1.0.0",
+        "published": "2026-10-10"
+      },
+      "orcid": {
+        "dois": [
+          "10.5281/zenodo.23287128",
+          "10.5281/zenodo.23287178"
+        ],
+        "put_codes": [
+          234208386
+        ]
+      },
+      "repository": "mythos-5-1-travas",
+      "repository_source": "profile",
+      "resolution": {
+        "checked": "2026-12-22",
+        "doi_org_status": 200,
+        "title_matches": true
+      }
+    },
+    {
+      "concept_doi": "10.5281/zenodo.25531596",
+      "label": "self-hosted-profile-mcp",
+      "group": "agents",
+      "title": "self-hosted-profile-mcp: a personal MCP server with per-application, per-section consent",
+      "resource_type": "software",
+      "creators": [
+        "Flores, Carlos Ulisses"
+      ],
+      "author_is_creator": true,
+      "latest_version": {
+        "doi": "10.5281/zenodo.25535136",
+        "version": "1.0.0",
+        "published": "2026-12-22"
+      },
+      "orcid": {
+        "dois": [
+          "10.5281/zenodo.25531596",
+          "10.5281/zenodo.25531597",
+          "10.5281/zenodo.25535136"
+        ],
+        "put_codes": [
+          237613806
+        ]
+      },
+      "repository": "self-hosted-profile-mcp",
+      "repository_source": "profile",
+      "resolution": {
+        "checked": "2026-12-22",
+        "doi_org_status": 200,
+        "title_matches": true
+      }
+    },
+    {
+      "concept_doi": "10.5281/zenodo.24041990",
+      "label": "The self-correction ceiling",
+      "group": "agents",
+      "title": "The self-correction ceiling: what a deterministic validator cannot see in multi-agent text-to-SQL",
+      "resource_type": "software",
+      "creators": [
+        "Flores, Carlos Ulisses"
+      ],
+      "author_is_creator": true,
+      "latest_version": {
+        "doi": "10.5281/zenodo.24043823",
+        "version": "0.1.1",
+        "published": "2026-11-07"
+      },
+      "orcid": {
+        "dois": [
+          "10.5281/zenodo.24041990",
+          "10.5281/zenodo.24043823"
+        ],
+        "put_codes": [
+          234208379
+        ]
+      },
+      "repository": "self-correction-ceiling",
+      "repository_source": "github",
+      "resolution": {
+        "checked": "2026-12-22",
+        "doi_org_status": 200,
+        "title_matches": true
+      }
+    },
+    {
+      "concept_doi": "10.5281/zenodo.21894809",
+      "label": "claude-bootstrap",
+      "group": "agents",
+      "title": "claude-bootstrap — opinionated Claude Code project scaffolder",
+      "resource_type": "software",
+      "creators": [
+        "Flores, Carlos Ulisses"
+      ],
+      "author_is_creator": true,
+      "latest_version": {
+        "doi": "10.5281/zenodo.21894824",
+        "version": "v1.0.0",
+        "published": "2026-08-11"
+      },
+      "orcid": {
+        "dois": [
+          "10.5281/zenodo.21894809",
+          "10.5281/zenodo.21894824"
+        ],
+        "put_codes": [
+          234208401
+        ]
+      },
+      "repository": "claude-bootstrap",
+      "repository_source": "zenodo",
+      "resolution": {
+        "checked": "2026-12-22",
+        "doi_org_status": 200,
+        "title_matches": true
+      }
+    },
+    {
+      "concept_doi": "10.5281/zenodo.21941274",
+      "label": "llm-memory-meter",
+      "group": "agents",
+      "title": "llm-memory-meter: measuring the real memory footprint of a local LLM from its official configuration",
+      "resource_type": "software",
+      "creators": [
+        "Flores, Carlos Ulisses"
+      ],
+      "author_is_creator": true,
+      "latest_version": {
+        "doi": "10.5281/zenodo.21941290",
+        "version": "1.0.0",
+        "published": "2026-08-15"
+      },
+      "orcid": {
+        "dois": [
+          "10.5281/zenodo.21941274",
+          "10.5281/zenodo.21941290"
+        ],
+        "put_codes": [
+          234208400
+        ]
+      },
+      "repository": "llm-memory-meter",
+      "repository_source": "github",
+      "resolution": {
+        "checked": "2026-12-22",
+        "doi_org_status": 200,
+        "title_matches": true
+      }
+    },
+    {
+      "concept_doi": "10.5281/zenodo.25534302",
+      "label": "Who Holds the Lantern?",
+      "group": "agents",
+      "title": "Who Holds the Lantern? What Balestriero and LeCun's Platonic Theorem Proves, and What the Shadows Do Not Show",
+      "resource_type": "software",
+      "creators": [
+        "Flores, Carlos Ulisses"
+      ],
+      "author_is_creator": true,
+      "latest_version": {
+        "doi": "10.5281/zenodo.25534303",
+        "version": "1.0.0-rc1",
+        "published": "2026-12-22"
+      },
+      "orcid": {
+        "dois": [
+          "10.5281/zenodo.25534302",
+          "10.5281/zenodo.25534303"
+        ],
+        "put_codes": [
+          237621648
+        ]
+      },
+      "repository": "who-holds-the-lantern",
+      "repository_source": "github",
+      "resolution": {
+        "checked": "2026-12-22",
+        "doi_org_status": 200,
+        "title_matches": true
+      }
+    },
+    {
+      "concept_doi": "10.5281/zenodo.21764607",
+      "label": "noisy-tv-instrumentation",
+      "group": "agents",
+      "title": "noisy-tv-instrumentation: measurement-noise capture in the intrinsic-motivation instrumentation of LLM agents",
+      "resource_type": "software",
+      "creators": [
+        "Flores, Carlos Ulisses"
+      ],
+      "author_is_creator": true,
+      "latest_version": {
+        "doi": "10.5281/zenodo.21764625",
+        "version": "1.0.0",
+        "published": "2026-08-03"
+      },
+      "orcid": {
+        "dois": [
+          "10.5281/zenodo.21764607",
+          "10.5281/zenodo.21764625"
+        ],
+        "put_codes": [
+          234208402
+        ]
+      },
+      "repository": "noisy-tv-instrumentation",
+      "repository_source": "zenodo",
+      "resolution": {
+        "checked": "2026-12-22",
+        "doi_org_status": 200,
+        "title_matches": true
+      }
+    },
+    {
+      "concept_doi": "10.5281/zenodo.22112679",
+      "label": "The Noisy TV in the Measurement Channel",
+      "group": "agents",
+      "title": "The Noisy TV in the Measurement Channel: Unbudgeted Instrument Noise in the Intrinsic-Motivation Instrumentation of LLM Agents — paper + replication package",
+      "resource_type": "software",
+      "creators": [
+        "Flores, Carlos Ulisses"
+      ],
+      "author_is_creator": true,
+      "latest_version": {
+        "doi": "10.5281/zenodo.22112936",
+        "version": "v1.0.0",
+        "published": "2026-08-26"
+      },
+      "orcid": {
+        "dois": [
+          "10.5281/zenodo.22112679",
+          "10.5281/zenodo.22112936"
+        ],
+        "put_codes": [
+          234208395
+        ]
+      },
+      "repository": "noisy-tv-measurement-channel",
+      "repository_source": "zenodo",
+      "resolution": {
+        "checked": "2026-12-22",
+        "doi_org_status": 200,
+        "title_matches": true
+      }
+    },
+    {
+      "concept_doi": "10.5281/zenodo.20108648",
+      "label": "Cellular Inference Mesh",
+      "group": "simulation",
+      "title": "Cellular Inference Mesh: discrete-event simulator of edge-cloud LLM inference and the re-examination of its saturation conjecture",
+      "resource_type": "software",
+      "creators": [
+        "Flores, Carlos Ulisses"
+      ],
+      "author_is_creator": true,
+      "latest_version": {
+        "doi": "10.5281/zenodo.25517862",
+        "version": "0.4.0",
+        "published": "2026-12-22"
+      },
+      "orcid": {
+        "dois": [
+          "10.5281/zenodo.20108648",
+          "10.5281/zenodo.20108649",
+          "10.5281/zenodo.20108688",
+          "10.5281/zenodo.20109260",
+          "10.5281/zenodo.25517862"
+        ],
+        "put_codes": [
+          234208418
+        ]
+      },
+      "repository": "cellular-inference-mesh",
+      "repository_source": "profile",
+      "resolution": {
+        "checked": "2026-12-22",
+        "doi_org_status": 200,
+        "title_matches": true
+      }
+    },
+    {
+      "concept_doi": "10.5281/zenodo.25514742",
+      "label": "O que a taxa de contingência move no p99 (português)",
+      "group": "simulation",
+      "title": "O que a taxa de contingência move no p99 de uma malha de inferência borda-nuvem simulada: reexecução e contrafactuais do simulador da Malha Celular, para pôr à prova a conjectura da insensibilidade do p99",
+      "resource_type": "publication",
+      "creators": [
+        "Flores, Carlos Ulisses"
+      ],
+      "author_is_creator": true,
+      "latest_version": {
+        "doi": "10.5281/zenodo.25514743",
+        "version": "1.0.0",
+        "published": "2026-12-22"
+      },
+      "orcid": {
+        "dois": [
+          "10.5281/zenodo.25514742",
+          "10.5281/zenodo.25514743"
+        ],
+        "put_codes": [
+          237570929
+        ]
+      },
+      "repository": "cellular-inference-mesh",
+      "repository_source": "zenodo",
+      "resolution": {
+        "checked": "2026-12-22",
+        "doi_org_status": 200,
+        "title_matches": true
+      }
+    },
+    {
+      "concept_doi": "10.5281/zenodo.25514766",
+      "label": "What the fallback rate moves in the p99 (English)",
+      "group": "simulation",
+      "title": "What the fallback rate moves in the p99 of a simulated edge–cloud inference mesh: rerun and counterfactuals of the Cellular Mesh simulator, to test the conjecture that p99 is insensitive to fallback",
+      "resource_type": "publication",
+      "creators": [
+        "Flores, Carlos Ulisses"
+      ],
+      "author_is_creator": true,
+      "latest_version": {
+        "doi": "10.5281/zenodo.25514767",
+        "version": "1.0.0",
+        "published": "2026-12-22"
+      },
+      "orcid": {
+        "dois": [
+          "10.5281/zenodo.25514766",
+          "10.5281/zenodo.25514767"
+        ],
+        "put_codes": [
+          237570953
+        ]
+      },
+      "repository": "cellular-inference-mesh",
+      "repository_source": "zenodo",
+      "resolution": {
+        "checked": "2026-12-22",
+        "doi_org_status": 200,
+        "title_matches": true
+      }
+    },
+    {
+      "concept_doi": "10.5281/zenodo.19244058",
+      "label": "TechGrowth DES",
+      "group": "simulation",
+      "title": "TechGrowth DES: Stochastic Simulation of Kafka-Flink-Iceberg Pipeline with PACELC Network Partition Injection",
+      "resource_type": "software",
+      "creators": [
+        "Flores, Carlos Ulisses"
+      ],
+      "author_is_creator": true,
+      "latest_version": {
+        "doi": "10.5281/zenodo.19244059",
+        "version": "v1.0.0",
+        "published": "2026-03-27"
+      },
+      "orcid": {
+        "dois": [
+          "10.5281/zenodo.19244058",
+          "10.5281/zenodo.19244059"
+        ],
+        "put_codes": [
+          234208420
+        ]
+      },
+      "repository": "mit508-techgrowth-des",
+      "repository_source": "profile",
+      "resolution": {
+        "checked": "2026-12-22",
+        "doi_org_status": 200,
+        "title_matches": true
+      }
+    },
+    {
+      "concept_doi": "10.5281/zenodo.20769939",
+      "label": "Blast-Radius Containment",
+      "group": "simulation",
+      "title": "Blast-Radius Containment: a reproducible Monte Carlo model of ransomware lateral propagation under Zero Trust microsegmentation",
+      "resource_type": "software",
+      "creators": [
+        "Flores, Carlos Ulisses"
+      ],
+      "author_is_creator": true,
+      "latest_version": {
+        "doi": "10.5281/zenodo.20769940",
+        "version": "1.0.0",
+        "published": "2026-06-20"
+      },
+      "orcid": {
+        "dois": [
+          "10.5281/zenodo.20769939",
+          "10.5281/zenodo.20769940"
+        ],
+        "put_codes": [
+          234208416
+        ]
+      },
+      "repository": "blast-radius-containment",
+      "repository_source": "profile",
+      "resolution": {
+        "checked": "2026-12-22",
+        "doi_org_status": 200,
+        "title_matches": true
+      }
+    },
+    {
+      "concept_doi": "10.5281/zenodo.18275034",
+      "label": "Cyber-Financial Resilience via Little's Law and Bayesian LSTM (LR-BLSTM)",
+      "group": "simulation",
+      "title": "Cyber-Financial Resilience via Little's Law and Bayesian LSTM (LR-BLSTM)",
+      "resource_type": "software",
+      "creators": [
+        "Flores, Carlos Ulisses"
+      ],
+      "author_is_creator": true,
+      "latest_version": {
+        "doi": "10.5281/zenodo.18275035",
+        "version": "v0.1.1",
+        "published": "2026-01-17"
+      },
+      "orcid": {
+        "dois": [
+          "10.5281/zenodo.18275034",
+          "10.5281/zenodo.18275035"
+        ],
+        "put_codes": [
+          234208424
+        ]
+      },
+      "repository": "cyberfinancial-resilience-lrblstm",
+      "repository_source": "profile",
+      "resolution": {
+        "checked": "2026-12-22",
+        "doi_org_status": 200,
+        "title_matches": true
+      }
+    },
+    {
+      "concept_doi": "10.5281/zenodo.18641335",
+      "label": "Yape architecture simulation (replication package)",
+      "group": "simulation",
+      "title": "The price of isolation: when splitting a service into cells pays off — replication package",
+      "resource_type": "software",
+      "creators": [
+        "Flores, Carlos Ulisses"
+      ],
+      "author_is_creator": true,
+      "latest_version": {
+        "doi": "10.5281/zenodo.25535239",
+        "version": "3.0.0",
+        "published": "2026-12-22"
+      },
+      "orcid": {
+        "dois": [
+          "10.5281/zenodo.18641335",
+          "10.5281/zenodo.18641336",
+          "10.5281/zenodo.18645894",
+          "10.5281/zenodo.25535239"
+        ],
+        "put_codes": [
+          234208422
+        ]
+      },
+      "repository": "mit507-yape-architecture-sim",
+      "repository_source": "zenodo",
+      "resolution": {
+        "checked": "2026-12-22",
+        "doi_org_status": 200,
+        "title_matches": true
+      }
+    },
+    {
+      "concept_doi": "10.5281/zenodo.25533199",
+      "label": "The price of isolation (English)",
+      "group": "simulation",
+      "title": "The price of isolation: when splitting a service into cells pays off",
+      "resource_type": "publication",
+      "creators": [
+        "Flores, Carlos Ulisses"
+      ],
+      "author_is_creator": true,
+      "latest_version": {
+        "doi": "10.5281/zenodo.25533200",
+        "version": "3.0.0",
+        "published": "2026-12-22"
+      },
+      "orcid": {
+        "dois": [
+          "10.5281/zenodo.25533199",
+          "10.5281/zenodo.25533200"
+        ],
+        "put_codes": [
+          237625295
+        ]
+      },
+      "repository": "mit507-yape-architecture-sim",
+      "repository_source": "zenodo",
+      "resolution": {
+        "checked": "2026-12-22",
+        "doi_org_status": 200,
+        "title_matches": true
+      }
+    },
+    {
+      "concept_doi": "10.5281/zenodo.25533202",
+      "label": "O preço do isolamento (português)",
+      "group": "simulation",
+      "title": "O preço do isolamento: quando dividir um serviço em células compensa",
+      "resource_type": "publication",
+      "creators": [
+        "Flores, Carlos Ulisses"
+      ],
+      "author_is_creator": true,
+      "latest_version": {
+        "doi": "10.5281/zenodo.25533204",
+        "version": "3.0.0",
+        "published": "2026-12-22"
+      },
+      "orcid": {
+        "dois": [
+          "10.5281/zenodo.25533202",
+          "10.5281/zenodo.25533204"
+        ],
+        "put_codes": [
+          237625125
+        ]
+      },
+      "repository": "mit507-yape-architecture-sim",
+      "repository_source": "zenodo",
+      "resolution": {
+        "checked": "2026-12-22",
+        "doi_org_status": 200,
+        "title_matches": true
+      }
+    },
+    {
+      "concept_doi": "10.5281/zenodo.23873858",
+      "label": "Mortality and violence against LGBT+ people in Brazil: data, code and checks",
+      "group": "data",
+      "title": "Mortality and violence against LGBT+ people in Brazil: what public data allow us to claim — an audit of sources and indicators, 2010–2026",
+      "resource_type": "dataset",
+      "creators": [
+        "Flores, Carlos Ulisses"
+      ],
+      "author_is_creator": true,
+      "latest_version": {
+        "doi": "10.5281/zenodo.24635451",
+        "version": "1.3.0",
+        "published": "2026-11-28"
+      },
+      "orcid": {
+        "dois": [
+          "10.5281/zenodo.23873858",
+          "10.5281/zenodo.23873859",
+          "10.5281/zenodo.23874135",
+          "10.5281/zenodo.23874839",
+          "10.5281/zenodo.23934005",
+          "10.5281/zenodo.24635451"
+        ],
+        "put_codes": [
+          234208383
+        ]
+      },
+      "repository": "lgbt-indicador-violencia",
+      "repository_source": "zenodo",
+      "resolution": {
+        "checked": "2026-12-22",
+        "doi_org_status": 200,
+        "title_matches": true
+      }
+    },
+    {
+      "concept_doi": "10.5281/zenodo.24487060",
+      "label": "Mortality and violence against LGBT+ people in Brazil (English)",
+      "group": "data",
+      "title": "Mortality and violence against LGBT+ people in Brazil: what public data allow us to claim — an audit of sources and indicators, 2010–2026",
+      "resource_type": "publication",
+      "creators": [
+        "Flores, Carlos Ulisses"
+      ],
+      "author_is_creator": true,
+      "latest_version": {
+        "doi": "10.5281/zenodo.24487061",
+        "version": "1.0.0",
+        "published": "2026-11-27"
+      },
+      "orcid": {
+        "dois": [
+          "10.5281/zenodo.24487060",
+          "10.5281/zenodo.24487061"
+        ],
+        "put_codes": [
+          234938810
+        ]
+      },
+      "repository": "lgbt-indicador-violencia",
+      "repository_source": "profile",
+      "resolution": {
+        "checked": "2026-12-22",
+        "doi_org_status": 200,
+        "title_matches": true
+      }
+    },
+    {
+      "concept_doi": "10.5281/zenodo.24487045",
+      "label": "Mortalidade e violência contra pessoas LGBT+ no Brasil (português)",
+      "group": "data",
+      "title": "Mortalidade e violência contra pessoas LGBT+ no Brasil: o que os dados públicos permitem afirmar — uma auditoria de fontes e indicadores, 2010–2026",
+      "resource_type": "publication",
+      "creators": [
+        "Flores, Carlos Ulisses"
+      ],
+      "author_is_creator": true,
+      "latest_version": {
+        "doi": "10.5281/zenodo.24487046",
+        "version": "1.0.0",
+        "published": "2026-11-27"
+      },
+      "orcid": {
+        "dois": [
+          "10.5281/zenodo.24487045",
+          "10.5281/zenodo.24487046"
+        ],
+        "put_codes": [
+          234938805
+        ]
+      },
+      "repository": "lgbt-indicador-violencia",
+      "repository_source": "profile",
+      "resolution": {
+        "checked": "2026-12-22",
+        "doi_org_status": 200,
+        "title_matches": true
+      }
+    },
+    {
+      "concept_doi": "10.5281/zenodo.24044367",
+      "label": "Does a mayor improve a city beyond chance?",
+      "group": "data",
+      "title": "Does a mayor improve a city beyond chance? Missing data at a change of mayor makes the test say yes: Replication package",
+      "resource_type": "software",
+      "creators": [
+        "Flores, Carlos Ulisses"
+      ],
+      "author_is_creator": true,
+      "latest_version": {
+        "doi": "10.5281/zenodo.24045296",
+        "version": "1.0.0",
+        "published": "2026-11-08"
+      },
+      "orcid": {
+        "dois": [
+          "10.5281/zenodo.24044367",
+          "10.5281/zenodo.24045296"
+        ],
+        "put_codes": [
+          234208378
+        ]
+      },
+      "repository": "rifle-gap-bias",
+      "repository_source": "profile",
+      "resolution": {
+        "checked": "2026-12-22",
+        "doi_org_status": 200,
+        "title_matches": true
+      }
+    },
+    {
+      "concept_doi": "10.5281/zenodo.21708708",
+      "label": "When the threshold matters more than the model",
+      "group": "data",
+      "title": "When the threshold matters more than the model: class reweighting and operating-point dominance in card fraud detection — paper + replication package",
+      "resource_type": "software",
+      "creators": [
+        "Flores, Carlos Ulisses"
+      ],
+      "author_is_creator": true,
+      "latest_version": {
+        "doi": "10.5281/zenodo.25081828",
+        "version": "1.2.1",
+        "published": "2026-12-11"
+      },
+      "orcid": {
+        "dois": [
+          "10.5281/zenodo.21708708",
+          "10.5281/zenodo.21708709",
+          "10.5281/zenodo.21708992",
+          "10.5281/zenodo.21763630",
+          "10.5281/zenodo.25080624",
+          "10.5281/zenodo.25081828"
+        ],
+        "put_codes": [
+          234208411
+        ]
+      },
+      "repository": "operating-point-dominance",
+      "repository_source": "profile",
+      "resolution": {
+        "checked": "2026-12-22",
+        "doi_org_status": 200,
+        "title_matches": true
+      }
+    },
+    {
+      "concept_doi": "10.5281/zenodo.21445129",
+      "label": "Grounding Doesn't Pay",
+      "group": "data",
+      "title": "Grounding Doesn't Pay: A Token-Matched Negative Result on Creative Diversity — paper + replication package",
+      "resource_type": "software",
+      "creators": [
+        "Flores, Carlos Ulisses"
+      ],
+      "author_is_creator": true,
+      "latest_version": {
+        "doi": "10.5281/zenodo.21445390",
+        "version": "v0.1.1",
+        "published": "2026-07-19"
+      },
+      "orcid": {
+        "dois": [
+          "10.5281/zenodo.21445129",
+          "10.5281/zenodo.21445390"
+        ],
+        "put_codes": [
+          234208413
+        ]
+      },
+      "repository": "grounding-doesnt-pay",
+      "repository_source": "profile",
+      "resolution": {
+        "checked": "2026-12-22",
+        "doi_org_status": 200,
+        "title_matches": true
+      }
+    },
+    {
+      "concept_doi": "10.5281/zenodo.23604103",
+      "label": "Brazil governments fact-check and X-ray",
+      "group": "data",
+      "title": "Brazil governments fact-check and X-ray: hash-chained public data to check a viral infographic and compare what it omits",
+      "resource_type": "dataset",
+      "creators": [
+        "Flores, Carlos Ulisses"
+      ],
+      "author_is_creator": true,
+      "latest_version": {
+        "doi": "10.5281/zenodo.23935141",
+        "version": "1.1.0",
+        "published": "2026-11-04"
+      },
+      "orcid": {
+        "dois": [
+          "10.5281/zenodo.23604103",
+          "10.5281/zenodo.23935141"
+        ],
+        "put_codes": [
+          234208382
+        ]
+      },
+      "repository": "brazil-governments-factcheck",
+      "repository_source": "zenodo",
+      "resolution": {
+        "checked": "2026-12-22",
+        "doi_org_status": 200,
+        "title_matches": true
+      }
+    },
+    {
+      "concept_doi": "10.5281/zenodo.22102596",
+      "label": "When a trial registry outsources its own search (ReBEC)",
+      "group": "data",
+      "title": "When a trial registry outsources its own search: measured defects in the public search of ReBEC",
+      "resource_type": "publication",
+      "creators": [
+        "Flores, Carlos Ulisses"
+      ],
+      "author_is_creator": true,
+      "latest_version": {
+        "doi": "10.5281/zenodo.22311110",
+        "version": "1.1.1",
+        "published": "2026-09-04"
+      },
+      "orcid": {
+        "dois": [
+          "10.5281/zenodo.22102596",
+          "10.5281/zenodo.22311110"
+        ],
+        "put_codes": [
+          234208393
+        ]
+      },
+      "repository": "rebec-search-fidelity",
+      "repository_source": "github",
+      "resolution": {
+        "checked": "2026-12-22",
+        "doi_org_status": 200,
+        "title_matches": true
+      }
+    },
+    {
+      "concept_doi": "10.5281/zenodo.23111438",
+      "label": "Escada de formulação",
+      "group": "data",
+      "title": "Escada de formulação: régua, tabela codificada e gate de oito medições sobre IA e voto no Brasil (2026)",
+      "resource_type": "software",
+      "creators": [
+        "Flores, Carlos Ulisses"
+      ],
+      "author_is_creator": true,
+      "latest_version": {
+        "doi": "10.5281/zenodo.23111548",
+        "version": "1.0.0",
+        "published": "2026-10-02"
+      },
+      "orcid": {
+        "dois": [
+          "10.5281/zenodo.23111438",
+          "10.5281/zenodo.23111548"
+        ],
+        "put_codes": [
+          234208391
+        ]
+      },
+      "repository": "eleicao-2026-escada-de-formulacao",
+      "repository_source": "github",
+      "resolution": {
+        "checked": "2026-12-22",
+        "doi_org_status": 200,
+        "title_matches": true
+      }
+    },
+    {
+      "concept_doi": "10.5281/zenodo.21955051",
+      "label": "Block storage decides the bill",
+      "group": "data",
+      "title": "Block storage decides the bill: audited public-cloud price capture and a deterministic 36-month TCO model",
+      "resource_type": "software",
+      "creators": [
+        "Flores, Carlos Ulisses"
+      ],
+      "author_is_creator": true,
+      "latest_version": {
+        "doi": "10.5281/zenodo.21968989",
+        "version": "1.7.1",
+        "published": "2026-08-16"
+      },
+      "orcid": {
+        "dois": [
+          "10.5281/zenodo.21955051",
+          "10.5281/zenodo.21968989"
+        ],
+        "put_codes": [
+          234208398
+        ]
+      },
+      "repository": "block-storage-tco",
+      "repository_source": "zenodo",
+      "resolution": {
+        "checked": "2026-12-22",
+        "doi_org_status": 200,
+        "title_matches": true
+      }
+    },
+    {
+      "concept_doi": "10.5281/zenodo.25532860",
+      "label": "Accuracy without economic edge (English)",
+      "group": "data",
+      "title": "Accuracy without economic edge: anatomy of an LSTM price forecaster audited against the random walk",
+      "resource_type": "software",
+      "creators": [
+        "Flores, Carlos Ulisses"
+      ],
+      "author_is_creator": true,
+      "latest_version": {
+        "doi": "10.5281/zenodo.25535596",
+        "version": "1.0.0",
+        "published": "2026-12-22"
+      },
+      "orcid": {
+        "dois": [
+          "10.5281/zenodo.25532860",
+          "10.5281/zenodo.25532861",
+          "10.5281/zenodo.25535596"
+        ],
+        "put_codes": [
+          237618124
+        ]
+      },
+      "repository": "lstm-asset-prediction-sharpe-decoupling",
+      "repository_source": "zenodo",
+      "resolution": {
+        "checked": "2026-12-22",
+        "doi_org_status": 200,
+        "title_matches": true
+      }
+    },
+    {
+      "concept_doi": "10.5281/zenodo.25532921",
+      "label": "Acurácia sem vantagem econômica (português)",
+      "group": "data",
+      "title": "Acurácia sem vantagem econômica: anatomia de um previsor LSTM auditado contra o passeio aleatório",
+      "resource_type": "publication",
+      "creators": [
+        "Flores, Carlos Ulisses"
+      ],
+      "author_is_creator": true,
+      "latest_version": {
+        "doi": "10.5281/zenodo.25532922",
+        "version": "1.0.0",
+        "published": "2026-12-22"
+      },
+      "orcid": {
+        "dois": [
+          "10.5281/zenodo.25532921",
+          "10.5281/zenodo.25532922"
+        ],
+        "put_codes": [
+          237626909
+        ]
+      },
+      "repository": "lstm-asset-prediction-sharpe-decoupling",
+      "repository_source": "zenodo",
+      "resolution": {
+        "checked": "2026-12-22",
+        "doi_org_status": 200,
+        "title_matches": true
+      }
+    },
+    {
+      "concept_doi": "10.5281/zenodo.23022566",
+      "label": "Context-Window Occupancy vs. Per-Token Separability",
+      "group": "data",
+      "title": "Context-Window Occupancy vs. Per-Token Separability — companion code, simulations and estimates",
+      "resource_type": "software",
+      "creators": [
+        "Flores, Carlos Ulisses"
+      ],
+      "author_is_creator": true,
+      "latest_version": {
+        "doi": "10.5281/zenodo.23022567",
+        "version": "0.1.0",
+        "published": "2026-09-28"
+      },
+      "orcid": {
+        "dois": [
+          "10.5281/zenodo.23022566",
+          "10.5281/zenodo.23022567"
+        ],
+        "put_codes": [
+          234208392
+        ]
+      },
+      "repository": "context-window-occupancy",
+      "repository_source": "zenodo",
+      "resolution": {
+        "checked": "2026-12-22",
+        "doi_org_status": 200,
+        "title_matches": true
+      }
+    }
+  ],
+  "citation_editions": [
+    {
+      "label": "MiroFish Citation Edition",
+      "repository": "mirofish-citation-edition",
+      "concept_doi": "10.5281/zenodo.19189252",
+      "title": "MiroFish Citation Edition",
+      "resource_type": "software",
+      "creators": [
+        "BaiFu"
+      ],
+      "author_is_creator": false,
+      "latest_version": {
+        "doi": "10.5281/zenodo.19189253",
+        "version": "0.1.2-citation.1",
+        "published": "2026-03-23"
+      },
+      "description_excerpts": [
+        "Original software authorship remains with BaiFu (GitHub: 666ghj) and upstream contributors.",
+        "Ulisses Flores is the editor/curator of this citation edition."
+      ],
+      "resolution": {
+        "checked": "2026-12-22",
+        "doi_org_status": 200,
+        "title_matches": true
+      },
+      "upstream_creator": "BaiFu",
+      "public": true,
+      "fork": true,
+      "url": "https://github.com/ulissesflores/mirofish-citation-edition"
+    }
+  ],
+  "repositories_without_doi": [
+    {
+      "name": "odisseo-signal-atlas",
+      "url": "https://github.com/ulissesflores/odisseo-signal-atlas",
+      "public": true,
+      "fork": false,
+      "note": "No DOI listed here, and no Zenodo record found by name on the snapshot date."
+    }
+  ],
+  "repositories": [
+    {
+      "name": "anticipating-shadow-points",
+      "url": "https://github.com/ulissesflores/anticipating-shadow-points",
+      "public": true,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "blast-radius-containment",
+      "url": "https://github.com/ulissesflores/blast-radius-containment",
+      "public": true,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "block-storage-tco",
+      "url": "https://github.com/ulissesflores/block-storage-tco",
+      "public": true,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "brazil-governments-factcheck",
+      "url": "https://github.com/ulissesflores/brazil-governments-factcheck",
+      "public": true,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "cellular-inference-mesh",
+      "url": "https://github.com/ulissesflores/cellular-inference-mesh",
+      "public": true,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "claude-bootstrap",
+      "url": "https://github.com/ulissesflores/claude-bootstrap",
+      "public": true,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "context-window-occupancy",
+      "url": "https://github.com/ulissesflores/context-window-occupancy",
+      "public": true,
+      "fork": false,
+      "archived": false
     },
     {
       "name": "cyberfinancial-resilience-lrblstm",
-      "listed_as": "cyberfinancial-resilience-lrblstm",
-      "role": "featured",
       "url": "https://github.com/ulissesflores/cyberfinancial-resilience-lrblstm",
-      "doi": "10.5281/zenodo.18275035",
-      "concept_doi": "10.5281/zenodo.18275034",
-      "zenodo": {
-        "title": "Cyber-Financial Resilience via Little's Law and Bayesian LSTM (LR-BLSTM)",
-        "version": "v0.1.1",
-        "published": "2026-01-17",
-        "creators": [
-          "Flores, Carlos Ulisses"
-        ],
-        "author_is_creator": true,
-        "resource_type": "software",
-        "latest_version": {
-          "doi": "10.5281/zenodo.18275035",
-          "version": "v0.1.1",
-          "published": "2026-01-17"
-        }
-      },
       "public": true,
       "fork": false,
-      "resolution": {
-        "checked": "2026-12-22",
-        "doi_org_status": 200,
-        "title_matches": true
-      }
+      "archived": false
     },
     {
-      "name": "odisseo-signal-atlas",
-      "listed_as": "odisseo-signal-atlas",
-      "role": "featured",
-      "url": "https://github.com/ulissesflores/odisseo-signal-atlas",
-      "doi": null,
-      "concept_doi": null,
-      "zenodo": null,
-      "note": "No DOI listed here, and no Zenodo record found by name on the snapshot date.",
+      "name": "eilikrineia",
+      "url": "https://github.com/ulissesflores/eilikrineia",
       "public": true,
-      "fork": false
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "eilikrineia-study",
+      "url": "https://github.com/ulissesflores/eilikrineia-study",
+      "public": true,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "eleicao-2026-escada-de-formulacao",
+      "url": "https://github.com/ulissesflores/eleicao-2026-escada-de-formulacao",
+      "public": true,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "grounding-doesnt-pay",
+      "url": "https://github.com/ulissesflores/grounding-doesnt-pay",
+      "public": true,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "lgbt-indicador-violencia",
+      "url": "https://github.com/ulissesflores/lgbt-indicador-violencia",
+      "public": true,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "llm-memory-meter",
+      "url": "https://github.com/ulissesflores/llm-memory-meter",
+      "public": true,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "lstm-asset-prediction-sharpe-decoupling",
+      "url": "https://github.com/ulissesflores/lstm-asset-prediction-sharpe-decoupling",
+      "public": true,
+      "fork": false,
+      "archived": false
     },
     {
       "name": "mirofish-citation-edition",
-      "listed_as": "mirofish-citation-edition",
-      "role": "featured",
       "url": "https://github.com/ulissesflores/mirofish-citation-edition",
-      "doi": "10.5281/zenodo.19189253",
-      "concept_doi": "10.5281/zenodo.19189252",
-      "zenodo": {
-        "title": "MiroFish Citation Edition",
-        "version": "0.1.2-citation.1",
-        "published": "2026-03-23",
-        "creators": [
-          "BaiFu"
-        ],
-        "author_is_creator": false,
-        "resource_type": "software",
-        "latest_version": {
-          "doi": "10.5281/zenodo.19189253",
-          "version": "0.1.2-citation.1",
-          "published": "2026-03-23"
-        },
-        "description_excerpts": [
-          "Original software authorship remains with BaiFu (GitHub: 666ghj) and upstream contributors.",
-          "Ulisses Flores is the editor/curator of this citation edition."
-        ]
-      },
       "public": true,
       "fork": true,
-      "resolution": {
-        "checked": "2026-12-22",
-        "doi_org_status": 200,
-        "title_matches": true
-      }
+      "archived": false
     },
     {
       "name": "mit507-yape-architecture-sim",
-      "listed_as": "mit507-yape-architecture-sim",
-      "role": "workspace-link",
       "url": "https://github.com/ulissesflores/mit507-yape-architecture-sim",
-      "doi": null,
-      "concept_doi": null,
-      "zenodo": null,
       "public": true,
       "fork": false,
-      "github_description": "The price of isolation: when splitting a service into cells pays off. Pre-registered simulation study, sealed runs, paper in English and Portuguese."
+      "archived": false
+    },
+    {
+      "name": "mit508-techgrowth-des",
+      "url": "https://github.com/ulissesflores/mit508-techgrowth-des",
+      "public": true,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "mythos-5-1-travas",
+      "url": "https://github.com/ulissesflores/mythos-5-1-travas",
+      "public": true,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "noisy-tv-instrumentation",
+      "url": "https://github.com/ulissesflores/noisy-tv-instrumentation",
+      "public": true,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "noisy-tv-measurement-channel",
+      "url": "https://github.com/ulissesflores/noisy-tv-measurement-channel",
+      "public": true,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "odisseo-signal-atlas",
+      "url": "https://github.com/ulissesflores/odisseo-signal-atlas",
+      "public": true,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "operating-point-dominance",
+      "url": "https://github.com/ulissesflores/operating-point-dominance",
+      "public": true,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "rebec-search-fidelity",
+      "url": "https://github.com/ulissesflores/rebec-search-fidelity",
+      "public": true,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "repo2llm",
+      "url": "https://github.com/ulissesflores/repo2llm",
+      "public": true,
+      "fork": false,
+      "archived": false,
+      "listed_as": "llm-contextizer"
+    },
+    {
+      "name": "rifle-gap-bias",
+      "url": "https://github.com/ulissesflores/rifle-gap-bias",
+      "public": true,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "self-correction-ceiling",
+      "url": "https://github.com/ulissesflores/self-correction-ceiling",
+      "public": true,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "self-hosted-profile-mcp",
+      "url": "https://github.com/ulissesflores/self-hosted-profile-mcp",
+      "public": true,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "who-holds-the-lantern",
+      "url": "https://github.com/ulissesflores/who-holds-the-lantern",
+      "public": true,
+      "fork": false,
+      "archived": false
     }
-  ]
+  ],
+  "orcid_without_zenodo_doi": [
+    {
+      "year": 2025,
+      "type": "report",
+      "title": "A Lei de Little como Vetor de Resiliência e Qualidade: Uma Desconstrução Sistêmica em Projetos de Data Science",
+      "url": "https://ulissesflores.com/research/2025-little-law-resilience",
+      "put_code": 202629295
+    },
+    {
+      "year": 2025,
+      "type": "report",
+      "title": "Análise Preditiva de Ativos Financeiros com Modelos LSTM: Um Estudo de Caso Comparativo entre Bitcoin e Blue-Chips",
+      "url": "https://ulissesflores.com/research/2025-lstm-asset-prediction",
+      "put_code": 202629296
+    },
+    {
+      "year": 2025,
+      "type": "report",
+      "title": "Análise Termodinâmica e Engenharia de Sistemas Híbridos de Resfriamento Radiativo (PDRC) e Evaporativo em Edificações",
+      "url": "https://ulissesflores.com/whitepapers/2025-hybrid-cooling-thermodynamics",
+      "put_code": 202629300
+    },
+    {
+      "year": 2025,
+      "type": "report",
+      "title": "Arquiteturas Cloudless e Soberania de Dados em IoT: Mitigando Riscos de Vigilância Corporativa",
+      "url": "https://ulissesflores.com/whitepapers/2025-iot-data-sovereignty",
+      "put_code": 202629305
+    },
+    {
+      "year": 2025,
+      "type": "other",
+      "title": "Clube Santo: Plataforma Digital de Ensino Teológico e Comunidade",
+      "url": null,
+      "put_code": 202629311
+    },
+    {
+      "year": 2025,
+      "type": "report",
+      "title": "Detecção de Fraudes em Cartões com Redes Neurais: MLP versus Autoencoder, Regressão Logística e Isolation Forest",
+      "url": "https://ulissesflores.com/research/2025-fraud-detection-mlp",
+      "put_code": 202629307
+    },
+    {
+      "year": 2025,
+      "type": "other",
+      "title": "Gerador de Contexto Semântico e Engenharia de Prompt para LLMs",
+      "url": null,
+      "put_code": 202629330
+    },
+    {
+      "year": 2025,
+      "type": "other",
+      "title": "Orquestração de Ambientes Inteligentes: Integração Tuya, Zigbee e Home Assistant em Edge Computing",
+      "url": null,
+      "put_code": 202629322
+    },
+    {
+      "year": 2025,
+      "type": "other",
+      "title": "Pipeline de Extração e Estruturação de Conhecimento de Mídias Audiovisuais",
+      "url": null,
+      "put_code": 202629328
+    },
+    {
+      "year": 2025,
+      "type": "other",
+      "title": "Prototipagem de Estruturas Modulares em Alumínio e Painéis de Visualização Digital",
+      "url": null,
+      "put_code": 202629317
+    },
+    {
+      "year": 2025,
+      "type": "other",
+      "title": "Simulação de Inteligência de Enxame (Swarm Intelligence) e Autômatos Celulares",
+      "url": null,
+      "put_code": 202629333
+    },
+    {
+      "year": 2024,
+      "type": "report",
+      "title": "Análise Historiográfica e Arqueológica Exaustiva: A Historicidade de Jesus de Nazaré nas Fontes Extrabíblicas",
+      "url": "https://ulissesflores.com/research/2024-historicity-jesus-archaeology",
+      "put_code": 202629299
+    },
+    {
+      "year": 2024,
+      "type": "other",
+      "title": "Arquitetura de Microsserviços em Ambiente Serverless e Conteinerização",
+      "url": null,
+      "put_code": 202629320
+    },
+    {
+      "year": 2024,
+      "type": "report",
+      "title": "Bitcoin como Ativo de Reserva e a Teoria da Moeda na Escola Austríaca: Uma Abordagem Praxeológica",
+      "url": "https://ulissesflores.com/research/2024-bitcoin-praxeology",
+      "put_code": 202629297
+    },
+    {
+      "year": 2024,
+      "type": "report",
+      "title": "Canonização Escribal: Análise Histórico-Crítica da Formação do Cânon do Antigo Testamento sob a Égide de Esdras",
+      "url": "https://ulissesflores.com/research/2024-scribal-canonization-ezra",
+      "put_code": 202629298
+    },
+    {
+      "year": 2024,
+      "type": "other",
+      "title": "Codex Hash Algo-Trading: Sistema Estocástico de Arbitragem e Alta Frequência (HFT)",
+      "url": null,
+      "put_code": 202629310
+    },
+    {
+      "year": 2024,
+      "type": "report",
+      "title": "Fundamentos Transcendentes da Ordem Econômica: Uma Análise Institucional da Moeda e da Ineficiência Extrativa",
+      "url": "https://ulissesflores.com/essays/2024-theology-economic-order",
+      "put_code": 202629302
+    },
+    {
+      "year": 2024,
+      "type": "report",
+      "title": "Implementação de Ring Signatures e Endereços Furtivos para Privacidade Financeira em DLTs",
+      "url": "https://ulissesflores.com/whitepapers/2024-ring-signatures-privacy",
+      "put_code": 202629306
+    },
+    {
+      "year": 2024,
+      "type": "other",
+      "title": "Interface de Conversação Natural via Integração de APIs de LLM e Mensageria Instantânea",
+      "url": null,
+      "put_code": 202629315
+    },
+    {
+      "year": 2024,
+      "type": "other",
+      "title": "Interface de Conversação Natural via Integração de APIs de LLM e Mensageria Instantânea (Módulo II)",
+      "url": null,
+      "put_code": 202629314
+    },
+    {
+      "year": 2024,
+      "type": "other",
+      "title": "Plataforma de Análise de Dados Políticos e Monitoramento Legislativo",
+      "url": null,
+      "put_code": 202629327
+    },
+    {
+      "year": 2024,
+      "type": "other",
+      "title": "Protocolo de Crowdfunding Privativo: Implementação de Ring Signatures e Tecnologia Monero",
+      "url": null,
+      "put_code": 202629325
+    },
+    {
+      "year": 2024,
+      "type": "report",
+      "title": "Transformação Ágil e Engenharia de Fluxo em Data Science no Agronegócio 4.0: Uma Análise via Método Kanban",
+      "url": "https://ulissesflores.com/whitepapers/2024-agritech-agile-flow",
+      "put_code": 202629301
+    },
+    {
+      "year": 2024,
+      "type": "report",
+      "title": "Tratado Exegético sobre a Representação da Moralidade e Antropologia no Cânon Bíblico",
+      "url": "https://ulissesflores.com/essays/2024-exegetical-treatise-anthropology",
+      "put_code": 202629303
+    },
+    {
+      "year": 2023,
+      "type": "report",
+      "title": "A Coroa e a Cruz: Análise Teológica e Fenomenológica das Aparições Marianas e o Sincretismo Religioso",
+      "url": "https://ulissesflores.com/research/2023-marian-apparitions-critique",
+      "put_code": 202629308
+    },
+    {
+      "year": 2023,
+      "type": "other",
+      "title": "BioBytes: Sistema de Preservação Digital de Memória e Herança Biográfica",
+      "url": null,
+      "put_code": 202629329
+    },
+    {
+      "year": 2023,
+      "type": "report",
+      "title": "Desafios da Herança Digital: Preservação de Memória e Identidade Pós-Mortem em Ambientes Criptografados",
+      "url": "https://ulissesflores.com/whitepapers/2023-digital-legacy",
+      "put_code": 202629316
+    },
+    {
+      "year": 2023,
+      "type": "other",
+      "title": "Gerador de Entropia e Gestão de Chaves Privadas (Key Management System)",
+      "url": null,
+      "put_code": 202629323
+    },
+    {
+      "year": 2023,
+      "type": "report",
+      "title": "O Clube Santo: Arqueologia Espiritual, Teológica e Visual do Metodismo Primitivo em Oxford",
+      "url": "https://ulissesflores.com/research/2023-holy-club-methodism",
+      "put_code": 202629304
+    },
+    {
+      "year": 2023,
+      "type": "other",
+      "title": "Time-Ledger System: Plataforma de Tokenização para Economia do Cuidado",
+      "url": null,
+      "put_code": 202629332
+    },
+    {
+      "year": 2022,
+      "type": "report",
+      "title": "A Teologia da Esperança em Tempos de Crise: Uma Perspectiva de Resiliência Espiritual",
+      "url": "https://ulissesflores.com/essays/2022-theology-of-hope",
+      "put_code": 202629312
+    },
+    {
+      "year": 2022,
+      "type": "other",
+      "title": "Sistema de Validação Estocástica e Análise Combinatória para Loterias Federais",
+      "url": null,
+      "put_code": 202629318
+    },
+    {
+      "year": 2020,
+      "type": "report",
+      "title": "Metodologias Ativas no Ensino de Lógica de Programação com Hardware Livre",
+      "url": "https://ulissesflores.com/essays/2020-robotics-education",
+      "put_code": 202629309
+    },
+    {
+      "year": 2020,
+      "type": "other",
+      "title": "Robótica Educacional e Lógica de Programação para Jovens",
+      "url": null,
+      "put_code": 202629326
+    },
+    {
+      "year": 2019,
+      "type": "other",
+      "title": "Implementação de DLT Permissionada para Aplicações Bancárias",
+      "url": null,
+      "put_code": 202629334
+    },
+    {
+      "year": 2018,
+      "type": "other",
+      "title": "GoldenLeaf: Sistema Embarcado para Controle Ambiental e Agricultura de Precisão",
+      "url": null,
+      "put_code": 202629313
+    },
+    {
+      "year": 2017,
+      "type": "report",
+      "title": "Teoria do Caos: Emergência e Auto-organização em Mercados Não-Lineares",
+      "url": "https://ulissesflores.com/essays/2017-chaos-theory-economics",
+      "put_code": 202629321
+    },
+    {
+      "year": 2016,
+      "type": "other",
+      "title": "Algoritmo de Cálculo Atuarial e Simulação de Aposentadoria",
+      "url": null,
+      "put_code": 202629324
+    },
+    {
+      "year": 2015,
+      "type": "other",
+      "title": "ERP-SIS: Sistema Integrado de Gestão Financeira e Corporativa",
+      "url": null,
+      "put_code": 202629319
+    },
+    {
+      "year": 1998,
+      "type": "other",
+      "title": "Sistemas de Processamento de Dados Financeiros em Ambientes Legados",
+      "url": null,
+      "put_code": 202629331
+    }
+  ],
+  "notes": {
+    "repo2llm_second_record": {
+      "doi": "10.5281/zenodo.18343438",
+      "version": "v0.1.1",
+      "published": "2026-01-22"
+    }
+  }
 }

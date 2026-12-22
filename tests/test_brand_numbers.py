@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: CC-BY-4.0
+# SPDX-License-Identifier: Apache-2.0
 # Copyright 2026 Carlos Ulisses Flores (Codex Hash Ltda.)
 """The README art and the five README files carry the numbers of ``papers.json``, and only those.
 
@@ -59,6 +59,25 @@ _spec = importlib.util.spec_from_file_location("make_brand", BRAND / "make_brand
 mb = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(mb)
 
+TIPOS = {
+    "en": {"software": "software", "publication": "publication", "dataset": "dataset"},
+    "pt-BR": {
+        "software": "software",
+        "publication": "publicação",
+        "dataset": "conjunto de dados",
+    },
+    "es": {
+        "software": "software",
+        "publication": "publicación",
+        "dataset": "conjunto de datos",
+    },
+    "it": {
+        "software": "software",
+        "publication": "pubblicazione",
+        "dataset": "dataset",
+    },
+    "he": {"software": "תוכנה", "publication": "פרסום", "dataset": "מערך נתונים"},
+}
 NUM = re.compile(r"(?:(?<!\w)[−+-])?\d+(?:[.,]\d+)*")
 ALVO = re.compile(r'(?:src|srcset|href)="([^"]+)"|\]\(([^)\s]+)\)')
 
@@ -123,29 +142,40 @@ class TestFatosDaArte(unittest.TestCase):
     def test_headline_numbers(self) -> None:
         f = mb.measure()
         self.assertEqual(
-            (f["repositories"], f["featured"], f["doi_listed"], f["doi_resolved"]),
-            (6, 5, 4, 4),
+            (f["zenodo_records"], f["agents"], f["simulation"], f["data"]),
+            (38, 16, 9, 13),
         )
         self.assertEqual(
-            (f["author_is_creator"], f["paper_workspaces"], f["workspace_links"]),
-            (3, 1, 1),
+            (f["doi_resolved"], f["repositories"], f["citation_editions"]),
+            (38, 27, 1),
         )
+        self.assertEqual(
+            (f["orcid_works"], f["orcid_without_doi"]),
+            (78, 40),
+        )
+        self.assertEqual(
+            (f["author_is_creator"], f["software"], f["publication"], f["dataset"]),
+            (38, 24, 11, 3),
+        )
+        self.assertEqual((f["paper_workspaces"], f["workspace_links"]), (1, 1))
         self.assertEqual(f["snapshot"], "2026-12-22")
 
     def test_headline_numbers_agree_with_a_second_count_of_the_index(self) -> None:
         idx = _indice()
         f = mb.measure()
-        nomes = [r["name"] for r in idx["repositories"]]
-        self.assertEqual(f["repositories"], len(set(nomes)))
+        works = idx["works"]
+        self.assertEqual(f["zenodo_records"], len({w["concept_doi"] for w in works}))
+        self.assertEqual(f["agents"] + f["simulation"] + f["data"], f["zenodo_records"])
         self.assertEqual(
-            f["doi_listed"], len([r for r in idx["repositories"] if r["doi"]])
+            f["software"] + f["publication"] + f["dataset"], f["zenodo_records"]
         )
-        autor = [
-            r["name"]
-            for r in idx["repositories"]
-            if r["zenodo"] and "Flores, Carlos Ulisses" in r["zenodo"]["creators"]
-        ]
+        self.assertEqual(
+            f["repositories"], len({w["repository"] for w in works} - {None})
+        )
+        autor = [w for w in works if "Flores, Carlos Ulisses" in w["creators"]]
         self.assertEqual(f["author_is_creator"], len(autor))
+        self.assertEqual(f["orcid_works"], f["zenodo_records"] + f["orcid_without_doi"])
+        self.assertEqual(f["orcid_without_doi"], len(idx["orcid_without_zenodo_doi"]))
 
     def test_every_picture_exists_in_five_languages_and_two_themes(self) -> None:
         for lang in LANGS:
@@ -193,70 +223,122 @@ class TestReadmes(unittest.TestCase):
             callout = texto.split("> [!IMPORTANT]")[1].split("> [!WARNING]")[0]
             for n in (
                 f["snapshot"],
+                f["zenodo_records"],
+                f["agents"],
+                f["simulation"],
+                f["data"],
+                f["doi_resolved"],
                 f["repositories"],
-                f["doi_listed"],
-                f["author_is_creator"],
+                f["orcid_works"],
+                f["orcid_without_doi"],
             ):
                 self.assertIn(f"**{n}**", callout, f"{nome} lacks {n} in the finding")
-            self.assertIn(f"**{f['paper_workspaces']}**", callout, nome)
-            self.assertIn(f"{f['doi_resolved']}/{f['doi_listed']}", texto, nome)
+            self.assertIn(f"{f['doi_resolved']}/{f['zenodo_records']}", texto, nome)
 
-    def test_results_table_is_the_index_in_every_language(self) -> None:
+    def test_the_tables_are_the_index_in_every_language(self) -> None:
         idx = _indice()
-        for nome in LANGS.values():
+        repos = {r["name"]: r["url"] for r in idx["repositories"]}
+        for lang, nome in LANGS.items():
             linhas = [ln for ln in _leia(nome).split("\n") if ln.startswith("|")]
             celulas = [[c.strip() for c in ln.strip("|").split("|")] for ln in linhas]
-            tabela = [c for c in celulas if len(c) == 4 and c[0].startswith("[")]
-            self.assertEqual(len(tabela), len(idx["repositories"]), nome)
-            for r, c in zip(idx["repositories"], tabela, strict=True):
-                self.assertIn(f"[{r['name']}]({r['url']})", c[0], nome)
-                if r["doi"]:
-                    z = r["zenodo"]
+            for w in idx["works"]:
+                doi = w["concept_doi"]
+                achadas = [
+                    c
+                    for c in celulas
+                    if len(c) == 5 and c[1] == f"[{doi}](https://doi.org/{doi})"
+                ]
+                self.assertEqual(len(achadas), 1, f"{nome} {doi}")
+                c = achadas[0]
+                v = w["latest_version"]
+                versao = (
+                    f"{v['version']}, {v['published']}"
+                    if v["version"]
+                    else v["published"]
+                )
+                self.assertEqual(c[0], w["label"], nome)
+                self.assertEqual(c[2], f"[{versao}](https://doi.org/{v['doi']})", nome)
+                self.assertEqual(c[3], TIPOS[lang][w["resource_type"]], nome)
+                if w["repository"]:
                     self.assertEqual(
-                        c[1], f"[{r['doi']}](https://doi.org/{r['doi']})", nome
+                        c[4], f"[{w['repository']}]({repos[w['repository']]})", nome
                     )
-                    self.assertEqual(c[2], f"{z['version']}, {z['published']}", nome)
-                    self.assertEqual(
-                        c[3].split(" (")[0], "; ".join(z["creators"]), nome
-                    )
-                    self.assertEqual(" (" in c[3], not z["author_is_creator"], nome)
                 else:
-                    self.assertEqual((c[2], c[3]), ("—", "—"), nome)
-                    self.assertNotIn("10.5281", c[1], nome)
+                    self.assertEqual(c[4], "-", nome)
+            # each group table holds exactly the works of its group
+            for g, n in (("agents", 16), ("simulation", 9), ("data", 13)):
+                self.assertEqual(len([w for w in idx["works"] if w["group"] == g]), n)
+            (e,) = idx["citation_editions"]
+            achadas = [c for c in celulas if len(c) == 5 and e["concept_doi"] in c[1]]
+            self.assertEqual(len(achadas), 1, nome)
+            self.assertEqual(achadas[0][3], "; ".join(e["creators"]), nome)
 
-    def test_version_history_note_carries_the_recorded_dois(self) -> None:
-        """The note on the repository with two records of one version names the recorded DOIs."""
-        r = next(x for x in _indice()["repositories"] if x["name"] == "repo2llm")
-        z = r["zenodo"]
-        for nome in LANGS.values():
-            linha = next(
-                ln
-                for ln in _leia(nome).split("\n")
-                if ln.startswith("- ") and r["concept_doi"] in ln
-            )
-            for esperado in (
-                r["concept_doi"],
-                z["latest_version"]["doi"],
-                r["doi"],
-                z["version"],
-            ):
-                self.assertIn(esperado, linha, nome)
-            self.assertEqual(z["latest_version"]["version"], z["version"])
-            self.assertEqual(z["latest_version"]["published"], z["published"])
-            self.assertNotEqual(z["latest_version"]["doi"], r["doi"])
-
-    def test_notes_on_names_and_forks_follow_the_index(self) -> None:
-        idx = _indice()["repositories"]
-        r = next(x for x in idx if x["name"] == "repo2llm")
-        fork = next(x for x in idx if x["fork"])
+    def test_the_groups_are_in_the_order_of_the_profile(self) -> None:
+        idx = _indice()
         for nome in LANGS.values():
             texto = _leia(nome)
-            self.assertIn(f"`{r['listed_as']}`", texto, nome)
-            self.assertIn(f'"{r["zenodo"]["title"]}"', texto, nome)
-            self.assertIn(f"`{fork['name']}`", texto, nome)
-        creditos = fork["zenodo"]["description_excerpts"]
-        self.assertIn("BaiFu", creditos[0])
-        self.assertIn("editor/curator", creditos[1])
+            posicoes = []
+            for g in ("agents", "simulation", "data"):
+                doi = next(w["concept_doi"] for w in idx["works"] if w["group"] == g)
+                posicoes.append(texto.index(f"https://doi.org/{doi})"))
+            self.assertEqual(posicoes, sorted(posicoes), nome)
+
+    def test_every_orcid_work_without_a_doi_is_listed_once_and_given_none(self) -> None:
+        sem = _indice()["orcid_without_zenodo_doi"]
+        for nome in LANGS.values():
+            texto = _leia(nome)
+            bloco = texto.split("<details>")[1].split("</details>")[0]
+            for w in sem:
+                self.assertEqual(
+                    texto.count(f"| {w['year']} | {w['title']} |"),
+                    1,
+                    f"{nome}: {w['title']}",
+                )
+            self.assertNotIn("10.5281", bloco, nome)
+            self.assertEqual(
+                len(
+                    [
+                        ln
+                        for ln in bloco.split("\n")
+                        if ln.startswith("| ") and ln[2].isdigit()
+                    ]
+                ),
+                len(sem),
+                nome,
+            )
+
+    def test_notes_carry_the_recorded_dois_and_names(self) -> None:
+        idx = _indice()
+        w = next(
+            x for x in idx["works"] if x["concept_doi"] == "10.5281/zenodo.18343437"
+        )
+        segundo = idx["notes"]["repo2llm_second_record"]["doi"]
+        (e,) = idx["citation_editions"]
+        antigo = next(r for r in idx["repositories"] if r["name"] == "repo2llm")[
+            "listed_as"
+        ]
+        defasados = [
+            x
+            for x in idx["works"]
+            if x["latest_version"]["doi"] not in x["orcid"]["dois"]
+        ]
+        for nome in LANGS.values():
+            notas = [ln for ln in _leia(nome).split("\n") if ln.startswith("- ")]
+            renomeado = next(ln for ln in notas if "`repo2llm`" in ln)
+            for esperado in (
+                antigo,
+                segundo,
+                w["concept_doi"],
+                w["latest_version"]["doi"],
+            ):
+                self.assertIn(esperado, renomeado, nome)
+            self.assertNotEqual(segundo, w["latest_version"]["doi"])
+            fork = next(ln for ln in notas if f"`{e['repository']}`" in ln)
+            self.assertIn(e["upstream_creator"], fork, nome)
+            if defasados:
+                nota = next(ln for ln in notas if idx["snapshot"] in ln)
+                for x in defasados:
+                    self.assertIn(f"`{x['label']}`", nota, nome)
 
     def test_expected_output_block_is_what_the_check_prints(self) -> None:
         real = subprocess.run(

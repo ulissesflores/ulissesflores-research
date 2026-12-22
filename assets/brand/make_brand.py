@@ -1,15 +1,10 @@
-# SPDX-License-Identifier: CC-BY-4.0
+# SPDX-License-Identifier: Apache-2.0
 # Copyright 2026 Carlos Ulisses Flores (Codex Hash Ltda.)
 """Draw the README banner, finding cards and a bar chart from a spec, in five languages.
 
 Purpose
 -------
-Draws every picture of the README from ``papers.json`` (the index of this repository: the repositories it
-links, the DOIs it lists and the paper workspaces it holds); no number is typed by hand. Claim map ("no
-picture without a claim"): banner and card 1, how many public repositories the index links; card 2, how many of
-the listed Zenodo DOIs resolved to a record on the snapshot date; card 3, how many of those records name the
-author of the index as creator; card 4, how many paper workspaces the repository holds and what each links; the
-chart, the same counts side by side.
+Draws every picture of the README from ``papers.json`` (the index of this repository: the Zenodo records of the author, one per concept DOI, in three groups, the repositories they link, one citation edition and the ORCID works without a Zenodo DOI); no number is typed by hand. Claim map ("no picture without a claim"): banner and card 1, how many Zenodo records the index lists and how they split into the three groups; card 2, how many of their concept DOIs resolved at doi.org to the recorded title on the snapshot date; card 3, how many public repositories the records link; card 4, how many ORCID works have no Zenodo DOI; the chart, the same counts side by side.
 
 Inputs
 ------
@@ -237,7 +232,7 @@ def cards(spec: dict, lang: str, theme: str, facts: dict) -> str:
     c, T = THEMES[theme], spec["text"][lang]
     rtl = MARKS[lang]["rtl"]
     shown = [card["value"](facts, lang) for card in spec["cards"]]
-    w, h, cw, gap = 1280, 220, 292, 20
+    w, h, cw, gap = 1280, 244, 292, 20
     body = [f'<rect width="{w}" height="{h}" rx="18" fill="{c["bg"]}"/>']
     order = list(range(4))
     if rtl:
@@ -245,7 +240,7 @@ def cards(spec: dict, lang: str, theme: str, facts: dict) -> str:
     for pos, i in enumerate(order):
         x = 30 + pos * (cw + gap)
         body.append(
-            f'<rect x="{x}" y="24" width="{cw}" height="172" rx="14" fill="{c["panel"]}" '
+            f'<rect x="{x}" y="24" width="{cw}" height="196" rx="14" fill="{c["panel"]}" '
             f'stroke="{c["line"]}" stroke-width="1.5"/>'
         )
         cx = x + cw - 24 if rtl else x + 24
@@ -377,13 +372,13 @@ def measure() -> dict:
     Returns
     -------
     dict
-        Snapshot date, repositories linked and featured, DOIs listed and resolved at doi.org on the snapshot
-        date, DOI records that name the author as creator, paper workspaces and the repositories
-        they link; also written to ``facts.json`` and locked by ``test_brand_numbers.py``.
+        Snapshot date; Zenodo records (one per concept DOI) in total and per group; concept DOIs that
+        resolved at doi.org to the recorded title; distinct repositories linked by the records; citation
+        editions; ORCID works in total, with and without a Zenodo DOI; paper workspaces and the
+        repositories they link. Also written to ``facts.json`` and locked by ``test_brand_numbers.py``.
     """
     idx = json.loads((ROOT / "papers.json").read_text(encoding="utf-8"))
-    repos = idx["repositories"]
-    listed = [r for r in repos if r["doi"]]
+    works = idx["works"]
     linked = (
         set()
     )  # distinct repositories the paper workspaces link, read from their READMEs
@@ -394,15 +389,23 @@ def measure() -> dict:
         )
     return {
         "snapshot": idx["snapshot"],
-        "repositories": len(repos),
-        "featured": sum(r["role"] == "featured" for r in repos),
-        "doi_listed": len(listed),
+        "zenodo_records": len(works),
+        "agents": sum(w["group"] == "agents" for w in works),
+        "simulation": sum(w["group"] == "simulation" for w in works),
+        "data": sum(w["group"] == "data" for w in works),
         "doi_resolved": sum(
-            r["resolution"]["doi_org_status"] == 200
-            and r["resolution"]["title_matches"]
-            for r in listed
+            w["resolution"]["doi_org_status"] == 200
+            and w["resolution"]["title_matches"]
+            for w in works
         ),
-        "author_is_creator": sum(r["zenodo"]["author_is_creator"] for r in listed),
+        "author_is_creator": sum(w["author_is_creator"] for w in works),
+        "software": sum(w["resource_type"] == "software" for w in works),
+        "publication": sum(w["resource_type"] == "publication" for w in works),
+        "dataset": sum(w["resource_type"] == "dataset" for w in works),
+        "repositories": len({w["repository"] for w in works if w["repository"]}),
+        "citation_editions": len(idx["citation_editions"]),
+        "orcid_works": idx["orcid"]["works"],
+        "orcid_without_doi": len(idx["orcid_without_zenodo_doi"]),
         "paper_workspaces": len(idx["paper_workspaces"]),
         "workspace_links": len(linked),
     }
@@ -410,9 +413,19 @@ def measure() -> dict:
 
 def _vars(f: dict, lang: str) -> dict:
     return {
+        "nrec": f["zenodo_records"],
+        "nagents": f["agents"],
+        "nsim": f["simulation"],
+        "ndata": f["data"],
+        "ndoi": f["doi_resolved"],
+        "nauthor": f["author_is_creator"],
+        "ntsw": f["software"],
+        "ntpub": f["publication"],
+        "ntds": f["dataset"],
         "nrepos": f["repositories"],
-        "nfeat": f["featured"],
-        "ndoi": f["doi_listed"],
+        "ncite": f["citation_editions"],
+        "norcid": f["orcid_works"],
+        "nnodoi": f["orcid_without_doi"],
         "nlinks": f["workspace_links"],
         # a date keeps its left-to-right order inside right-to-left text (isolate U+2066 .. U+2069)
         "snapshot": f"\u2066{f['snapshot']}\u2069" if lang == "he" else f["snapshot"],
@@ -426,68 +439,68 @@ def _row(en, pt, es, it, he):
 TEXT = {
     "en": {
         "title": "Where the research is published",
-        "tag": "{nrepos} public repositories and {ndoi} Zenodo DOIs, each one read against its source on {snapshot}.",
+        "tag": "{nrec} Zenodo records, {nrepos} public repositories and {nnodoi} more ORCID works, counted from ORCID and Zenodo on {snapshot}.",
         "chips": "papers.json  ·  read by the tests  ·  no data of its own",
         "cards": [
-            "public repositories linked from this index, {nfeat} of them featured in the README",
-            "Zenodo DOIs listed here, all of which resolved to a record on {snapshot}",
-            "DOI records that name the author of this index as creator; the other credits the upstream author",
-            "paper workspace in this repository; it links to {nlinks} repository",
+            "Zenodo records, one per concept DOI with its newest version; {nagents}, {nsim} and {ndata} in the three groups",
+            "concept DOIs that resolved at doi.org to the recorded title on {snapshot}",
+            "public repositories linked from this index; one more is a citation edition of another author's software",
+            "ORCID works with no Zenodo DOI, listed apart; this index gives them none",
         ],
         "chart_title": "What the index lists, counted from papers.json",
-        "note": "Counts of papers.json on {snapshot}; Zenodo records read that day. The DOI records are software deposits, not articles.",
+        "note": "Counts of papers.json on {snapshot}; ORCID, Zenodo, doi.org and GitHub read that day. One Zenodo record is counted per concept DOI.",
     },
     "pt-BR": {
         "title": "Onde a pesquisa está publicada",
-        "tag": "{nrepos} repositórios públicos e {ndoi} DOIs do Zenodo, cada um conferido com a fonte em {snapshot}.",
+        "tag": "{nrec} registros do Zenodo, {nrepos} repositórios públicos e mais {nnodoi} trabalhos do ORCID, contados no ORCID e no Zenodo em {snapshot}.",
         "chips": "papers.json  ·  lido pelos testes  ·  sem dados próprios",
         "cards": [
-            "repositórios públicos ligados a este índice, {nfeat} em destaque no README",
-            "DOIs do Zenodo listados aqui, cada um levando a um registro em {snapshot}",
-            "registros de DOI com o autor deste índice como criador; o outro credita o autor do software original",
-            "espaço de trabalho de artigo neste repositório; ele aponta para {nlinks} repositório",
+            "registros do Zenodo, um por DOI de conceito com a versão mais nova; {nagents}, {nsim} e {ndata} nos três grupos",
+            "DOIs de conceito que levaram, no doi.org, ao título registrado em {snapshot}",
+            "repositórios públicos ligados a este índice; mais um é uma edição para citação de software de outro autor",
+            "trabalhos do ORCID sem DOI do Zenodo, listados à parte; este índice não lhes dá nenhum",
         ],
         "chart_title": "O que o índice lista, contado a partir de papers.json",
-        "note": "Contagens do papers.json em {snapshot}; registros do Zenodo lidos nesse dia. Os registros de DOI são depósitos de software, não artigos.",
+        "note": "Contagens do papers.json em {snapshot}; ORCID, Zenodo, doi.org e GitHub lidos nesse dia. Conta-se um registro do Zenodo por DOI de conceito.",
     },
     "es": {
         "title": "Dónde está publicada la investigación",
-        "tag": "{nrepos} repositorios públicos y {ndoi} DOI de Zenodo, cada uno contrastado con su fuente el {snapshot}.",
+        "tag": "{nrec} registros de Zenodo, {nrepos} repositorios públicos y {nnodoi} trabajos más de ORCID, contados en ORCID y Zenodo el {snapshot}.",
         "chips": "papers.json  ·  leído por las pruebas  ·  sin datos propios",
         "cards": [
-            "repositorios públicos enlazados desde este índice, {nfeat} destacados en el README",
-            "DOI de Zenodo listados aquí; cada uno remitió a un registro el {snapshot}",
-            "registros de DOI con el autor de este índice como creador; el otro acredita al autor del software original",
-            "espacio de trabajo de artículo en este repositorio; enlaza a {nlinks} repositorio",
+            "registros de Zenodo, uno por DOI de concepto con su versión más reciente; {nagents}, {nsim} y {ndata} en los tres grupos",
+            "DOI de concepto que remitieron en doi.org al título registrado el {snapshot}",
+            "repositorios públicos enlazados desde este índice; otro más es una edición para cita de software de otro autor",
+            "trabajos de ORCID sin DOI de Zenodo, listados aparte; este índice no les da ninguno",
         ],
         "chart_title": "Lo que lista el índice, contado desde papers.json",
-        "note": "Recuentos de papers.json el {snapshot}; registros de Zenodo leídos ese día. Los registros de DOI son depósitos de software, no artículos.",
+        "note": "Recuentos de papers.json el {snapshot}; ORCID, Zenodo, doi.org y GitHub leídos ese día. Se cuenta un registro de Zenodo por DOI de concepto.",
     },
     "it": {
         "title": "Dove è pubblicata la ricerca",
-        "tag": "{nrepos} repository pubblici e {ndoi} DOI di Zenodo, ciascuno confrontato con la propria fonte il {snapshot}.",
+        "tag": "{nrec} record di Zenodo, {nrepos} repository pubblici e altre {nnodoi} opere di ORCID, contati su ORCID e Zenodo il {snapshot}.",
         "chips": "papers.json  ·  letto dai test  ·  nessun dato proprio",
         "cards": [
-            "repository pubblici collegati da questo indice, {nfeat} in evidenza nel README",
-            "DOI di Zenodo elencati qui, ciascuno rimandava a un record il {snapshot}",
-            "record DOI con l'autore di questo indice come creatore; l'altro indica come creatore l'autore del software originale",
-            "spazio di lavoro di articolo in questo repository; rimanda a {nlinks} repository",
+            "record di Zenodo, uno per DOI di concetto con la versione più recente; {nagents}, {nsim} e {ndata} nei tre gruppi",
+            "DOI di concetto che su doi.org hanno rimandato al titolo registrato il {snapshot}",
+            "repository pubblici collegati da questo indice; uno in più è un'edizione per citazione di software di un altro autore",
+            "opere di ORCID senza DOI di Zenodo, elencate a parte; questo indice non ne assegna alcuno",
         ],
         "chart_title": "Che cosa elenca l'indice, contato da papers.json",
-        "note": "Conteggi di papers.json il {snapshot}; record di Zenodo letti quel giorno. I record DOI sono depositi di software, non articoli.",
+        "note": "Conteggi di papers.json il {snapshot}; ORCID, Zenodo, doi.org e GitHub letti quel giorno. Si conta un record di Zenodo per DOI di concetto.",
     },
     "he": {
         "title": "היכן המחקר מתפרסם",
-        "tag": "{nrepos} מאגרים ציבוריים ו-{ndoi} DOI של Zenodo, כל אחד מהם נבדק מול המקור שלו ב-{snapshot}.",
+        "tag": "{nrec} רשומות Zenodo, {nrepos} מאגרים ציבוריים ועוד {nnodoi} עבודות ב-ORCID, נספרו מתוך ORCID ו-Zenodo ב-{snapshot}.",
         "chips": "papers.json  ·  נקרא על ידי הבדיקות  ·  ללא נתונים משלו",
         "cards": [
-            "מאגרים ציבוריים המקושרים מהאינדקס, {nfeat} מהם מודגשים ב-README",
-            "DOI של Zenodo הרשומים כאן, וכל אחד מהם הפנה לרשומה ב-{snapshot}",
-            "רשומות DOI עם מחבר האינדקס כיוצר; האחרת: מחבר התוכנה המקורית",
-            "תיקיות עבודה למאמרים במאגר הזה; מספר המאגרים שהן מקשרות אליהם: {nlinks}",
+            "רשומות Zenodo, אחת לכל DOI של היצירה עם הגרסה העדכנית ביותר; {nagents}, {nsim} ו-{ndata} בשלוש הקבוצות",
+            "DOI של היצירהים שב-doi.org הפנו לכותרת הרשומה ב-{snapshot}",
+            "מאגרים ציבוריים המקושרים מהאינדקס; רשומה נוספת היא מהדורת ציטוט של תוכנה של מחבר אחר",
+            "עבודות ב-ORCID בלי DOI של Zenodo, מופיעות בנפרד; האינדקס אינו מוסיף להן DOI",
         ],
         "chart_title": "מה האינדקס מונה, לפי papers.json",
-        "note": "ספירות מתוך papers.json ב-{snapshot}; רשומות Zenodo נקראו באותו יום. רשומות ה-DOI הן הפקדות תוכנה, לא מאמרים.",
+        "note": "ספירות מתוך papers.json ב-{snapshot}; ORCID, Zenodo, doi.org ו-GitHub נקראו באותו יום. נספרת רשומת Zenodo אחת לכל DOI של היצירה.",
     },
 }
 
@@ -502,23 +515,62 @@ def spec_for(f: dict) -> dict:
         "vars": _vars,
         "text": text,
         "cards": [
-            {"value": lambda f, lang: fmt(f["repositories"], lang), "tone": "acc"},
+            {"value": lambda f, lang: fmt(f["zenodo_records"], lang), "tone": "acc"},
             {
-                "value": lambda f, lang: f"{f['doi_resolved']}/{f['doi_listed']}",
+                "value": lambda f, lang: f"{f['doi_resolved']}/{f['zenodo_records']}",
                 "tone": "acc",
             },
-            {
-                "value": lambda f, lang: (
-                    f"{f['author_is_creator']}/{f['doi_resolved']}"
-                ),
-                "tone": "ink",
-            },
-            {"value": lambda f, lang: fmt(f["paper_workspaces"], lang), "tone": "neg"},
+            {"value": lambda f, lang: fmt(f["repositories"], lang), "tone": "ink"},
+            {"value": lambda f, lang: fmt(f["orcid_without_doi"], lang), "tone": "neg"},
         ],
         "chart": {
             "decimals": 0,
             "note": notes,
             "rows": [
+                {
+                    "label": _row(
+                        "Zenodo records (concept DOIs)",
+                        "Registros do Zenodo (DOIs de conceito)",
+                        "Registros de Zenodo (DOI de concepto)",
+                        "Record di Zenodo (DOI di concetto)",
+                        "רשומות Zenodo (DOI של היצירהים)",
+                    ),
+                    "value": lambda f: f["zenodo_records"],
+                    "tone": "acc",
+                },
+                {
+                    "label": _row(
+                        "AI agents and software",
+                        "Agentes de IA e software",
+                        "Agentes de IA y software",
+                        "Agenti di IA e software",
+                        "סוכני בינה מלאכותית ותוכנה",
+                    ),
+                    "value": lambda f: f["agents"],
+                    "tone": "flat",
+                },
+                {
+                    "label": _row(
+                        "Simulation and resilience",
+                        "Simulação e resiliência",
+                        "Simulación y resiliencia",
+                        "Simulazione e resilienza",
+                        "סימולציה וחוסן",
+                    ),
+                    "value": lambda f: f["simulation"],
+                    "tone": "flat",
+                },
+                {
+                    "label": _row(
+                        "Data, statistics and audits",
+                        "Dados, estatística e auditorias",
+                        "Datos, estadística y auditorías",
+                        "Dati, statistica e audit",
+                        "נתונים, סטטיסטיקה וביקורות",
+                    ),
+                    "value": lambda f: f["data"],
+                    "tone": "flat",
+                },
                 {
                     "label": _row(
                         "Repositories linked",
@@ -532,46 +584,35 @@ def spec_for(f: dict) -> dict:
                 },
                 {
                     "label": _row(
-                        "Featured in the README",
-                        "Em destaque no README",
-                        "Destacados en el README",
-                        "In evidenza nel README",
-                        "מודגשים ב-README",
+                        "ORCID works",
+                        "Trabalhos no ORCID",
+                        "Trabajos en ORCID",
+                        "Opere su ORCID",
+                        "עבודות ב-ORCID",
                     ),
-                    "value": lambda f: f["featured"],
-                    "tone": "flat",
-                },
-                {
-                    "label": _row(
-                        "With a Zenodo DOI listed",
-                        "Com DOI do Zenodo listado",
-                        "Con DOI de Zenodo listado",
-                        "Con DOI di Zenodo elencato",
-                        "עם DOI של Zenodo רשום",
-                    ),
-                    "value": lambda f: f["doi_listed"],
+                    "value": lambda f: f["orcid_works"],
                     "tone": "acc",
                 },
                 {
                     "label": _row(
-                        "DOI records with the author as creator",
-                        "Registros de DOI com o autor como criador",
-                        "Registros de DOI con el autor como creador",
-                        "Record DOI con l'autore come creatore",
-                        "רשומות DOI שהמחבר מופיע בהן כיוצר",
+                        "ORCID works without a Zenodo DOI",
+                        "Trabalhos do ORCID sem DOI do Zenodo",
+                        "Trabajos de ORCID sin DOI de Zenodo",
+                        "Opere ORCID senza DOI di Zenodo",
+                        "עבודות ORCID בלי DOI של Zenodo",
                     ),
-                    "value": lambda f: f["author_is_creator"],
-                    "tone": "acc",
+                    "value": lambda f: f["orcid_without_doi"],
+                    "tone": "neg",
                 },
                 {
                     "label": _row(
-                        "Paper workspaces",
-                        "Espaços de trabalho de artigo",
-                        "Espacios de trabajo de artículo",
-                        "Spazi di lavoro di articolo",
-                        "תיקיות עבודה של מאמרים",
+                        "Citation edition of another author's software",
+                        "Edição para citação de software de outro autor",
+                        "Edición para cita de software de otro autor",
+                        "Edizione per citazione di software di un altro autore",
+                        "מהדורת ציטוט של תוכנה של מחבר אחר",
                     ),
-                    "value": lambda f: f["paper_workspaces"],
+                    "value": lambda f: f["citation_editions"],
                     "tone": "neg",
                 },
             ],
