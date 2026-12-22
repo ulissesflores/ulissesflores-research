@@ -1,11 +1,11 @@
 # Security policy
 
-This repository is an index repository that points to papers and software artifacts; it holds no executable code. It runs no service, holds no secrets and accepts no user data.
+This repository is an index that points to papers and software artifacts. It holds no code and no research data, runs no service, holds no secrets and accepts no user data.
 
 ## What counts as a security issue here
 
-- Code in `.github/workflows/` that executes untrusted input, writes outside the paths it documents, or overwrites a frozen file.
-- A vulnerable dependency (see the requirements files) that matters for running the code.
+- A workflow in `.github/workflows/` that executes untrusted input or has more permission than it needs.
+- A link in the index that leads somewhere other than the paper or software it names.
 - Personal or secret data that was published by mistake.
 
 Scientific or editorial disagreements (a wrong assumption, a mis-stated result) are not security issues; open a public
