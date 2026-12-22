@@ -17,7 +17,7 @@ Gracias por echar un vistazo. Este repositorio es un repositorio índice: enumer
 
 ## Reglas
 
-1. **Los artículos publicados no se modifican sin dejar constancia.** Una corrección va en una fe de erratas fechada o en una nueva versión, nunca sobre el propio archivo.
+1. **Los artículos publicados no se modifican sin dejar constancia.** Una corrección va en una fe de erratas fechada o en una nueva versión, nunca sobre el propio archivo. Una funcionalidad nueva (un script, una verificación, una tabla) llega con una prueba en `tests/` (`python3 -m unittest discover -s tests`), añadida en el mismo pull request; el CI ejecuta la suite en cada pull request.
 2. **Sin datos privados.** Sin rutas personales, tokens ni direcciones de correo privadas.
 3. **Las decisiones van en un ADR** (`docs/adr/`), numerado y fechado, nunca reescrito.
 
