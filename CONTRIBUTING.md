@@ -3,7 +3,7 @@
 **English** · [Português (Brasil)](docs/community/CONTRIBUTING.pt-BR.md) · [Español](docs/community/CONTRIBUTING.es.md) · [Italiano](docs/community/CONTRIBUTING.it.md) · [עברית](docs/community/CONTRIBUTING.he.md)
 
 Thank you for looking. This repository is a hub: it lists the papers and software artifacts of this research programme and
-holds no code of its own. The work lives in the linked repositories, and each one has its own contributing guide.
+holds no research code of its own, only the script that checks its index. The work lives in the linked repositories, and each one has its own contributing guide.
 
 ## What belongs here
 

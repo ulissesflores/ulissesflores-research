@@ -7,7 +7,7 @@ SPDX-FileCopyrightText: 2026 Carlos Ulisses Flores (Codex Hash Ltda.)
 
 [English](../../CONTRIBUTING.md) · [Português (Brasil)](CONTRIBUTING.pt-BR.md) · **Español** · [Italiano](CONTRIBUTING.it.md) · [עברית](CONTRIBUTING.he.md)
 
-Gracias por echar un vistazo. Este repositorio es un repositorio índice: enumera los artículos y los artefactos de software de este programa de investigación y no tiene código propio. El trabajo se desarrolla en los repositorios enlazados y cada uno tiene su propia guía de contribución.
+Gracias por echar un vistazo. Este repositorio es un repositorio índice: enumera los artículos y los artefactos de software de este programa de investigación y no tiene código de investigación propio, solo el script que comprueba el índice. El trabajo se desarrolla en los repositorios enlazados y cada uno tiene su propia guía de contribución.
 
 ## Qué corresponde aquí
 
