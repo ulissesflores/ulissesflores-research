@@ -2,12 +2,12 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/banner-it-dark.svg">
-  <img alt="ulissesflores-research: 38 record di Zenodo, 27 repository pubblici e altre 40 opere di ORCID, contati su ORCID e Zenodo il 2026-12-22." src="assets/brand/banner-it-light.svg" width="100%">
+  <img alt="ulissesflores-research: 38 record di Zenodo, 27 repository pubblici e altre 40 opere di ORCID, contati su ORCID, Zenodo e GitHub il 2026-12-22." src="assets/brand/banner-it-light.svg" width="100%">
 </picture>
 
 # Ulisses Flores Research
 
-**Dove è pubblicata la ricerca: 38 record di Zenodo in tre gruppi, 27 repository pubblici e altre 40 opere di ORCID senza DOI di Zenodo, contati su ORCID e Zenodo il 2026-12-22.**
+**Dove è pubblicata la ricerca: 38 record di Zenodo in tre gruppi, 27 repository pubblici e altre 40 opere di ORCID senza DOI di Zenodo, contati su ORCID, Zenodo e GitHub il 2026-12-22.**
 
 [English](README.md) · [Português (Brasil)](README.pt-BR.md) · [Español](README.es.md) · **Italiano** · [עברית](README.he.md)
 
@@ -19,7 +19,7 @@
 </div>
 
 > [!IMPORTANT]
-> **Risultato.** Il **2026-12-22** questo indice elenca **38** record di Zenodo dell'autore, uno per DOI di concetto con la versione più recente, in tre gruppi: **16** su agenti di IA e software, **9** su simulazione e resilienza, **13** su dati, statistica e audit. I **38** DOI di concetto su doi.org hanno rimandato al titolo registrato in [`papers.json`](papers.json), e i record collegano **27** repository pubblici. Un altro record, un'edizione per citazione di software di un altro autore, è elencato a parte con il suo creatore originale. Delle **78** opere su ORCID, **40** non hanno un DOI di Zenodo; sono elencate a parte e qui senza DOI.
+> **Risultato.** Il **2026-12-22** questo indice elenca **38** record di Zenodo dell'autore, uno per DOI di concetto con la versione più recente, in tre gruppi: **16** su agenti di IA e software, **9** su simulazione e resilienza, **13** su dati, statistica e audit. I **38** DOI di concetto su doi.org hanno rimandato al titolo registrato in [`papers.json`](papers.json), e i record sono collegati a **27** repository pubblici (il legame viene dal record di Zenodo, dal profilo GitHub dell'autore o da GitHub; `papers.json` dice quale). Un altro record, un'edizione per citazione di software di un altro autore, è elencato a parte con il suo creatore originale. Delle **78** opere su ORCID, **40** non hanno un DOI di Zenodo; sono elencate a parte e qui senza DOI.
 
 > [!WARNING]
 > **Un'istantanea, non un flusso.** I campi di `papers.json` sono stati letti il 2026-12-22; i record di Zenodo ricevono nuove versioni e nulla qui li aggiorna. Per rileggere le fonti, esegui `python3 -I scripts/check_index.py --online`.
@@ -29,7 +29,7 @@
   <img alt="38 record di Zenodo, uno per DOI di concetto con la versione più recente; 16, 9 e 13 nei tre gruppi; 38/38 DOI di concetto che su doi.org hanno rimandato al titolo registrato il 2026-12-22; 27 repository pubblici collegati da questo indice; uno in più è un'edizione per citazione di software di un altro autore; 40 opere di ORCID senza DOI di Zenodo, elencate a parte; questo indice non ne assegna alcuno" src="assets/brand/cards-it-light.svg" width="100%">
 </picture>
 
-**Articolo:** questo repository non ne ha. [`papers/yape-cellular-autonomy`](papers/yape-cellular-autonomy/) è uno spazio di lavoro riservato al materiale del manoscritto; oggi contiene un README e un changelog vuoto, e rimanda al repository [mit507-yape-architecture-sim](https://github.com/ulissesflores/mit507-yape-architecture-sim), il cui record di Zenodo è nel gruppo su simulazione e resilienza.
+**Articolo:** questo repository non ne ha. [`papers/yape-cellular-autonomy`](papers/yape-cellular-autonomy/) è uno spazio di lavoro riservato al materiale del manoscritto; oggi contiene un README e un changelog vuoto, e rimanda al repository [mit507-yape-architecture-sim](https://github.com/ulissesflores/mit507-yape-architecture-sim), i cui record di Zenodo sono nel gruppo su simulazione e resilienza.
 
 ## Il contributo di questo repository
 
@@ -52,9 +52,9 @@
 |---|---|
 | Ambito | i record di Zenodo dell'autore (software, pubblicazioni, dataset), i repository che collegano, un'edizione per citazione e le opere di ORCID senza DOI di Zenodo |
 | Linee di ricerca | agenti di IA e software; simulazione e resilienza; dati, statistica e audit |
-| Modello operativo | un indice qui; l'implementazione, i test e le release si trovano in ciascun repository collegato |
-| Record di Zenodo elencati | 38, uno per DOI di concetto: 24 software, 11 pubblicazioni, 3 datasets |
-| Repository collegati | 27, più un'edizione per citazione di software di un altro autore |
+| Modello operativo | un indice qui; il lavoro vero e proprio sta nei repository collegati |
+| Record di Zenodo elencati | 38, uno per DOI di concetto: 24 software, 11 pubblicazioni, 3 dataset |
+| Repository collegati | 27 legati ai record, più il repository dell'edizione per citazione e uno senza DOI elencato, entrambi a parte |
 | Opere su ORCID | 78: 38 con DOI di Zenodo, 40 senza |
 | Spazi di lavoro di articolo | 1 |
 | Istantanea | 2026-12-22 |
@@ -219,9 +219,9 @@ Elencate come le mostra ORCID, senza DOI aggiunto qui. I link sono quelli che OR
 |---|---|
 | `papers.json` elenca 38 record di Zenodo (uno per DOI di concetto), 27 repository, un'edizione per citazione e 40 opere di ORCID senza DOI di Zenodo; ogni record ha una riga nelle tabelle, e questo README non cita alcun DOI, né repository diverso da questo, che `papers.json` non registri | Che l'elenco sia completo: contiene i record che riportano l'ORCID dell'autore e le opere che ORCID mostra, più l'edizione per citazione e il repository elencato a parte |
 | Il 2026-12-22, ciascuno dei 38 DOI di concetto su doi.org ha rimandato al titolo registrato, e Zenodo ha restituito la versione più recente, la data e i creatori registrati | Che i DOI siano ancora risolvibili oggi o che la versione indicata sia ancora la più recente |
-| L'autore di questo indice figura come creatore in 38 dei 38 record; 24 sono di tipo software, 11 pubblicazioni e 3 datasets | Che un record sia un articolo sottoposto a revisione tra pari: il tipo di Zenodo non dice nulla sulla revisione |
+| L'autore di questo indice figura come creatore in 38 dei 38 record; 24 sono di tipo software, 11 pubblicazioni e 3 dataset | Che un record sia un articolo sottoposto a revisione tra pari: il tipo di Zenodo non dice nulla sulla revisione |
 | Le 40 opere di ORCID senza DOI di Zenodo sono elencate come le mostra ORCID, senza DOI aggiunto | Che i loro link siano stati aperti: la verifica non li segue |
-| I numeri delle immagini e dei cinque README sono quelli che `papers.json` produce | Affermazioni sul contenuto o sui risultati dei repository collegati: ciascuno ha le proprie e i propri test |
+| I numeri delle immagini e dei cinque README sono quelli che `papers.json` produce | Affermazioni sul contenuto o sui risultati dei repository collegati: ciascuno ha le proprie |
 | Lo spazio di lavoro `papers/yape-cellular-autonomy` esiste e contiene un README e un changelog vuoto | Che un file del manoscritto, o l'articolo stesso, sia in questo repository: nessuno lo è |
 | `mirofish-citation-edition` è elencato a parte come edizione per citazione, e il suo record indica BaiFu come creatore | Che il software sia opera dell'autore: non lo è |
 
@@ -271,7 +271,7 @@ Altri link: [LinkedIn](https://linkedin.ulissesflores.com).
 
 ## Come citare
 
-Questo repository non ha un DOI proprio (`CITATION.cff` non ne registra alcuno). Per citare un'opera elencata qui, cita quell'opera: usa il suo DOI di concetto, che rimanda sempre alla versione più recente, oppure, per fissare una versione, il DOI della colonna "Versione più recente". Per citare l'indice stesso, usa la voce qui sotto. Metadati leggibili automaticamente: [`CITATION.cff`](CITATION.cff) e [`codemeta.json`](codemeta.json).
+Questo repository non ha un DOI proprio (`CITATION.cff` non ne registra alcuno). Per citare un record di Zenodo elencato qui, cita quel record: usa il suo DOI di concetto, che rimanda sempre alla versione più recente, oppure, per fissare una versione, il DOI della colonna "Versione più recente". Per citare l'indice stesso, usa la voce qui sotto. Metadati leggibili automaticamente: [`CITATION.cff`](CITATION.cff) e [`codemeta.json`](codemeta.json).
 
 ```bibtex
 @software{flores_ulissesflores_research,

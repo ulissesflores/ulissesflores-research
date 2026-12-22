@@ -439,7 +439,7 @@ def _row(en, pt, es, it, he):
 TEXT = {
     "en": {
         "title": "Where the research is published",
-        "tag": "{nrec} Zenodo records, {nrepos} public repositories and {nnodoi} more ORCID works, counted from ORCID and Zenodo on {snapshot}.",
+        "tag": "{nrec} Zenodo records, {nrepos} public repositories and {nnodoi} more ORCID works, counted from ORCID, Zenodo and GitHub on {snapshot}.",
         "chips": "papers.json  ·  read by the tests  ·  no data of its own",
         "cards": [
             "Zenodo records, one per concept DOI with its newest version; {nagents}, {nsim} and {ndata} in the three groups",
@@ -452,7 +452,7 @@ TEXT = {
     },
     "pt-BR": {
         "title": "Onde a pesquisa está publicada",
-        "tag": "{nrec} registros do Zenodo, {nrepos} repositórios públicos e mais {nnodoi} trabalhos do ORCID, contados no ORCID e no Zenodo em {snapshot}.",
+        "tag": "{nrec} registros do Zenodo, {nrepos} repositórios públicos e mais {nnodoi} trabalhos do ORCID, contados no ORCID, no Zenodo e no GitHub em {snapshot}.",
         "chips": "papers.json  ·  lido pelos testes  ·  sem dados próprios",
         "cards": [
             "registros do Zenodo, um por DOI de conceito com a versão mais nova; {nagents}, {nsim} e {ndata} nos três grupos",
@@ -465,7 +465,7 @@ TEXT = {
     },
     "es": {
         "title": "Dónde está publicada la investigación",
-        "tag": "{nrec} registros de Zenodo, {nrepos} repositorios públicos y {nnodoi} trabajos más de ORCID, contados en ORCID y Zenodo el {snapshot}.",
+        "tag": "{nrec} registros de Zenodo, {nrepos} repositorios públicos y {nnodoi} trabajos más de ORCID, contados en ORCID, Zenodo y GitHub el {snapshot}.",
         "chips": "papers.json  ·  leído por las pruebas  ·  sin datos propios",
         "cards": [
             "registros de Zenodo, uno por DOI de concepto con su versión más reciente; {nagents}, {nsim} y {ndata} en los tres grupos",
@@ -478,7 +478,7 @@ TEXT = {
     },
     "it": {
         "title": "Dove è pubblicata la ricerca",
-        "tag": "{nrec} record di Zenodo, {nrepos} repository pubblici e altre {nnodoi} opere di ORCID, contati su ORCID e Zenodo il {snapshot}.",
+        "tag": "{nrec} record di Zenodo, {nrepos} repository pubblici e altre {nnodoi} opere di ORCID, contati su ORCID, Zenodo e GitHub il {snapshot}.",
         "chips": "papers.json  ·  letto dai test  ·  nessun dato proprio",
         "cards": [
             "record di Zenodo, uno per DOI di concetto con la versione più recente; {nagents}, {nsim} e {ndata} nei tre gruppi",
@@ -491,11 +491,11 @@ TEXT = {
     },
     "he": {
         "title": "היכן המחקר מתפרסם",
-        "tag": "{nrec} רשומות Zenodo, {nrepos} מאגרים ציבוריים ועוד {nnodoi} עבודות ב-ORCID, נספרו מתוך ORCID ו-Zenodo ב-{snapshot}.",
+        "tag": "{nrec} רשומות Zenodo, {nrepos} מאגרים ציבוריים ועוד {nnodoi} עבודות ב-ORCID, נספרו מתוך ORCID, Zenodo ו-GitHub ב-{snapshot}.",
         "chips": "papers.json  ·  נקרא על ידי הבדיקות  ·  ללא נתונים משלו",
         "cards": [
             "רשומות Zenodo, אחת לכל DOI של היצירה עם הגרסה העדכנית ביותר; {nagents}, {nsim} ו-{ndata} בשלוש הקבוצות",
-            "DOI של היצירהים שב-doi.org הפנו לכותרת הרשומה ב-{snapshot}",
+            "DOI של היצירות שב-doi.org הפנו לכותרת הרשומה ב-{snapshot}",
             "מאגרים ציבוריים המקושרים מהאינדקס; רשומה נוספת היא מהדורת ציטוט של תוכנה של מחבר אחר",
             "עבודות ב-ORCID בלי DOI של Zenodo, מופיעות בנפרד; האינדקס אינו מוסיף להן DOI",
         ],
@@ -533,7 +533,7 @@ def spec_for(f: dict) -> dict:
                         "Registros do Zenodo (DOIs de conceito)",
                         "Registros de Zenodo (DOI de concepto)",
                         "Record di Zenodo (DOI di concetto)",
-                        "רשומות Zenodo (DOI של היצירהים)",
+                        "רשומות Zenodo (DOI של היצירות)",
                     ),
                     "value": lambda f: f["zenodo_records"],
                     "tone": "acc",

@@ -2,12 +2,12 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/banner-en-dark.svg">
-  <img alt="ulissesflores-research: 38 Zenodo records, 27 public repositories and 40 more ORCID works, counted from ORCID and Zenodo on 2026-12-22." src="assets/brand/banner-en-light.svg" width="100%">
+  <img alt="ulissesflores-research: 38 Zenodo records, 27 public repositories and 40 more ORCID works, counted from ORCID, Zenodo and GitHub on 2026-12-22." src="assets/brand/banner-en-light.svg" width="100%">
 </picture>
 
 # Ulisses Flores Research
 
-**Where the research is published: 38 Zenodo records in three groups, 27 public repositories and 40 more ORCID works without a Zenodo DOI, counted from ORCID and Zenodo on 2026-12-22.**
+**Where the research is published: 38 Zenodo records in three groups, 27 public repositories and 40 more ORCID works without a Zenodo DOI, counted from ORCID, Zenodo and GitHub on 2026-12-22.**
 
 **English** · [Português (Brasil)](README.pt-BR.md) · [Español](README.es.md) · [Italiano](README.it.md) · [עברית](README.he.md)
 
@@ -19,7 +19,7 @@
 </div>
 
 > [!IMPORTANT]
-> **Finding.** On **2026-12-22** this index lists **38** Zenodo records of the author, one per concept DOI with its newest version, in three groups: **16** on AI agents and software, **9** on simulation and resilience, **13** on data, statistics and audits. All **38** concept DOIs resolved at doi.org to the title recorded in [`papers.json`](papers.json), and the records link **27** public repositories. One more record, a citation edition of software by another author, is listed apart with its original creator. Of the **78** works on ORCID, **40** have no Zenodo DOI; they are listed apart and given no DOI here.
+> **Finding.** On **2026-12-22** this index lists **38** Zenodo records of the author, one per concept DOI with its newest version, in three groups: **16** on AI agents and software, **9** on simulation and resilience, **13** on data, statistics and audits. All **38** concept DOIs resolved at doi.org to the title recorded in [`papers.json`](papers.json), and the records are tied to **27** public repositories (the link comes from the Zenodo record, from the author's GitHub profile or from GitHub; `papers.json` says which). One more record, a citation edition of software by another author, is listed apart with its original creator. Of the **78** works on ORCID, **40** have no Zenodo DOI; they are listed apart and given no DOI here.
 
 > [!WARNING]
 > **A snapshot, not a feed.** The fields in `papers.json` were read on 2026-12-22; Zenodo records get new versions and nothing here updates them. To read the sources again, run `python3 -I scripts/check_index.py --online`.
@@ -29,7 +29,7 @@
   <img alt="38 Zenodo records, one per concept DOI with its newest version; 16, 9 and 13 in the three groups; 38/38 concept DOIs that resolved at doi.org to the recorded title on 2026-12-22; 27 public repositories linked from this index; one more is a citation edition of another author's software; 40 ORCID works with no Zenodo DOI, listed apart; this index gives them none" src="assets/brand/cards-en-light.svg" width="100%">
 </picture>
 
-**Paper:** this repository holds none. [`papers/yape-cellular-autonomy`](papers/yape-cellular-autonomy/) is a workspace set aside for manuscript-side material; today it holds a README and an empty changelog, and it links the repository [mit507-yape-architecture-sim](https://github.com/ulissesflores/mit507-yape-architecture-sim), whose Zenodo record is in the group on simulation and resilience.
+**Paper:** this repository holds none. [`papers/yape-cellular-autonomy`](papers/yape-cellular-autonomy/) is a workspace set aside for manuscript-side material; today it holds a README and an empty changelog, and it links the repository [mit507-yape-architecture-sim](https://github.com/ulissesflores/mit507-yape-architecture-sim), whose Zenodo records are in the group on simulation and resilience.
 
 ## What this contributes
 
@@ -52,9 +52,9 @@
 |---|---|
 | Scope | the Zenodo records of the author (software, publications, datasets), the repositories they link, one citation edition and the ORCID works without a Zenodo DOI |
 | Research tracks | AI agents and software; simulation and resilience; data, statistics and audits |
-| Operating model | an index here; implementation, tests and releases live in each linked repository |
+| Operating model | an index here; the work itself lives in the linked repositories |
 | Zenodo records listed | 38, one per concept DOI: 24 software, 11 publications, 3 datasets |
-| Repositories linked | 27, plus one citation edition of another author's software |
+| Repositories linked | 27 tied to the records, plus the repository of the citation edition and one repository with no DOI listed, both listed apart |
 | ORCID works | 78: 38 with a Zenodo DOI, 40 without |
 | Paper workspaces | 1 |
 | Snapshot | 2026-12-22 |
@@ -221,7 +221,7 @@ Listed as ORCID shows them, with no DOI added here. The links are the ones ORCID
 | On 2026-12-22, each of the 38 concept DOIs resolved at doi.org to the recorded title, and Zenodo served the newest version, date and creators recorded | That they resolve today, or that the listed version is still the newest |
 | The author of this index is named as creator in 38 of the 38 records; 24 are of type software, 11 publications and 3 datasets | That a record is a peer-reviewed article: the Zenodo type says nothing about review |
 | The 40 ORCID works without a Zenodo DOI are listed as ORCID shows them, with no DOI added | That their links were opened: the check does not follow them |
-| The numbers in the pictures and in the five READMEs are the ones `papers.json` yields | Anything about the content or the results of the linked repositories: each one carries its own claims and tests |
+| The numbers in the pictures and in the five READMEs are the ones `papers.json` yields | Anything about the content or the results of the linked repositories: each one carries its own claims |
 | The workspace `papers/yape-cellular-autonomy` exists and holds a README and an empty changelog | That any manuscript file, or the paper itself, is in this repository: none is |
 | `mirofish-citation-edition` is listed apart as a citation edition, and its record names BaiFu as creator | That the software is the author's work: it is not |
 
@@ -271,7 +271,7 @@ Other links: [LinkedIn](https://linkedin.ulissesflores.com).
 
 ## Citation
 
-This repository has no DOI of its own (`CITATION.cff` records none). To cite a work listed here, cite that work: use its concept DOI, which always resolves to the newest version, or, to pin one version, the DOI in the "Newest version" column. To cite the index itself, use the entry below. Machine-readable metadata: [`CITATION.cff`](CITATION.cff) and [`codemeta.json`](codemeta.json).
+This repository has no DOI of its own (`CITATION.cff` records none). To cite a Zenodo record listed here, cite that record: use its concept DOI, which always resolves to the newest version, or, to pin one version, the DOI in the "Newest version" column. To cite the index itself, use the entry below. Machine-readable metadata: [`CITATION.cff`](CITATION.cff) and [`codemeta.json`](codemeta.json).
 
 ```bibtex
 @software{flores_ulissesflores_research,
