@@ -18,7 +18,7 @@ non contiene codice di ricerca proprio, solo lo script che verifica l'indice. Il
 
 ## Regole
 
-1. **I paper pubblicati non si modificano senza darne comunicazione.** Le correzioni si pubblicano in un errata corrige datato o in una nuova versione, senza modificare l'originale.
+1. **I paper pubblicati non si modificano senza darne comunicazione.** Le correzioni si pubblicano in un errata corrige datato o in una nuova versione, senza modificare l'originale. Una funzionalità nuova (uno script, un controllo, una tabella) arriva con un test in `tests/` (`python3 -m unittest discover -s tests`), aggiunto nella stessa pull request; la CI esegue la suite a ogni pull request.
 2. **Nessun dato privato.** Niente percorsi personali, token o indirizzi e-mail privati.
 3. **Le decisioni vanno in un ADR** (`docs/adr/`), numerato e datato, mai riscritto.
 

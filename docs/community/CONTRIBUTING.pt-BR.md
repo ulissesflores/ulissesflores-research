@@ -17,7 +17,7 @@ Obrigado por dar uma olhada. Este repositório é um repositório-índice: lista
 
 ## Regras
 
-1. **Artigos publicados não são alterados sem aviso.** Uma correção vai em uma errata datada ou em uma nova versão, nunca no próprio arquivo.
+1. **Artigos publicados não são alterados sem aviso.** Uma correção vai em uma errata datada ou em uma nova versão, nunca no próprio arquivo. Funcionalidade nova (um script, uma verificação, uma tabela) vem com um teste em `tests/` (`python3 -m unittest discover -s tests`), adicionado no mesmo pull request; o CI roda a suíte em todo pull request.
 2. **Sem dados privados.** Sem caminhos pessoais, tokens ou endereços de e-mail privados.
 3. **Decisões vão em um ADR** (`docs/adr/`), numerado e datado, nunca reescrito.
 

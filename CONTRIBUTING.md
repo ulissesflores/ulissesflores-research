@@ -13,7 +13,7 @@ holds no research code of its own, only the script that checks its index. The wo
 
 ## Rules
 
-1. **Published papers are not edited silently.** A correction goes in a dated erratum or in a new version, never in place.
+1. **Published papers are not edited silently.** A correction goes in a dated erratum or in a new version, never in place. New functionality (a script, a check, a table) comes with a test in `tests/` (`python3 -m unittest discover -s tests`), added in the same pull request; the CI runs the suite on every pull request.
 2. **No private data.** No personal paths, tokens or private e-mail addresses.
 3. **Decisions go in an ADR** (`docs/adr/`), numbered and dated, never rewritten.
 
