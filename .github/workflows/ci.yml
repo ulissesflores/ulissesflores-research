@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: CC-BY-4.0
+# SPDX-License-Identifier: Apache-2.0
 # Copyright 2026 Carlos Ulisses Flores (Codex Hash Ltda.)
 #
 # CI: check that the index (papers.json), the README art and the five READMEs agree.

@@ -9,7 +9,10 @@ authors:
     orcid: "https://orcid.org/0000-0002-6034-7765"
 repository-code: "https://github.com/ulissesflores/ulissesflores-research"
 url: "https://github.com/ulissesflores/ulissesflores-research"
-license: CC-BY-4.0
+# Text and data: CC-BY-4.0; workflows and scripts: Apache-2.0 (LICENSES/, REUSE.toml).
+license:
+  - CC-BY-4.0
+  - Apache-2.0
 abstract: >
   Umbrella repository for papers, software artifacts, manuscript workspaces, and
   reproducible academic outputs related to AI systems, simulation, resilience,
