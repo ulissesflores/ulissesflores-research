@@ -1,6 +1,6 @@
 # 1. Security baseline and a protected main branch
 
-- Status: accepted
+- Status: superseded by [0004](0004-security-baseline-as-built.md)
 - Date: 2026-12-21
 
 ## Context
