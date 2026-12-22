@@ -1,0 +1,15 @@
+Ulisses Flores Research
+Copyright 2026 Carlos Ulisses Flores
+
+The repository is licensed under the Creative Commons Attribution 4.0 International license
+(LICENSE), as declared there; the Python files in scripts/, tests/ and assets/brand/ carry the same
+identifier in their headers.
+
+The Codex Hash Research Laboratory mark (assets/brand/lab-lockup-light.png, the laboratory's
+original file, and assets/brand/lab-lockup-dark.png, derived from the light one) is outside that
+license: all rights reserved.
+
+papers.json records facts read from public pages and APIs on the date it names: titles,
+versions, dates and creator names of Zenodo records (https://zenodo.org) and the names and
+public status of GitHub repositories (https://github.com). Those records belong to their
+authors and platforms; they are reproduced here only to identify the works the index links.
