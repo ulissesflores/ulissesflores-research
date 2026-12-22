@@ -1,6 +1,6 @@
 # Security policy
 
-This repository is an index that points to papers and software artifacts. It holds no code and no research data, runs no service, holds no secrets and accepts no user data.
+This repository is an index that points to papers and software artifacts. It holds no research code and no research data; its only code is the script that checks the index and the tests, and it runs no service, holds no secrets and accepts no user data.
 
 ## What counts as a security issue here
 

@@ -1,0 +1,20 @@
+Ulisses Flores Research
+Copyright 2026 Carlos Ulisses Flores (Codex Hash Ltda.)
+
+Licenses (see LICENSES/ and REUSE.toml):
+- Text and data (the README files, papers.json, the ADRs under docs/, the community files, the
+  issue forms, the pictures and recordings under assets/, CITATION.cff, codemeta.json and
+  .zenodo.json): CC-BY-4.0 (LICENSES/CC-BY-4.0.txt; copy in LICENSE).
+- Workflows and scripts (every .py, .yml and .tape file under .github/, scripts/, tests/ and
+  assets/, except the issue forms): Apache-2.0 (LICENSES/Apache-2.0.txt). Each carries its
+  identifier in its header.
+- Codex Hash Research Laboratory mark (assets/brand/lab-lockup-light.png, the laboratory's
+  original file, and assets/brand/lab-lockup-dark.png, derived from the light one by
+  assets/brand/make_brand.py): all rights reserved; outside both licenses
+  (LICENSES/LicenseRef-CodexHash-mark.txt).
+
+papers.json records facts read from public pages and APIs on the date it names: ORCID works
+(https://orcid.org), titles, versions, dates, resource types and creator names of Zenodo records
+(https://zenodo.org), and the names and public status of GitHub repositories (https://github.com).
+Those records belong to their authors and platforms; they are reproduced here only to identify the
+works the index links. The software of the citation edition it lists is by its original author.

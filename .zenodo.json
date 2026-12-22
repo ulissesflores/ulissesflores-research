@@ -10,6 +10,7 @@
     }
   ],
   "license": "CC-BY-4.0",
+  "notes": "Text and data: CC-BY-4.0. Workflows and scripts: Apache-2.0 (LICENSES/Apache-2.0.txt; path rule in REUSE.toml).",
   "keywords": [
     "research software",
     "reproducibility",

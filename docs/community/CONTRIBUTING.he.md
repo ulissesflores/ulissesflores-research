@@ -8,7 +8,7 @@ SPDX-FileCopyrightText: 2026 Carlos Ulisses Flores (Codex Hash Ltda.)
 [English](../../CONTRIBUTING.md) · [Português (Brasil)](CONTRIBUTING.pt-BR.md) · [Español](CONTRIBUTING.es.md) · [Italiano](CONTRIBUTING.it.md) · **עברית**
 
 תודה על ההתעניינות. המאגר הזה הוא מאגר אינדקס: הוא מפרט את המאמרים ואת תוצרי התוכנה של תוכנית המחקר הזו
-ואינו כולל קוד משלו. העבודה עצמה נמצאת במאגרים המקושרים, ולכל אחד מהם מדריך תרומה משלו.
+ואינו כולל קוד מחקר משלו, אלא רק את הסקריפט שבודק את האינדקס. העבודה עצמה נמצאת במאגרים המקושרים, ולכל אחד מהם מדריך תרומה משלו.
 
 ## מה שייך לכאן
 
