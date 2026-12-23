@@ -1,12 +1,12 @@
 {
   "schema": 2,
-  "snapshot": "2026-12-22",
+  "snapshot": "2026-12-23",
   "source_note": "Read on the snapshot date: the ORCID public works list (https://pub.orcid.org/v3.0/0000-0002-6034-7765/works), the Zenodo API (search by creator ORCID, one record per concept DOI, newest version recorded), doi.org (asked for each concept DOI with the CSL JSON media type; 'resolution' records its answer) and the GitHub API (repository names, visibility, fork flag). `python3 -I scripts/check_index.py --online` reads all four again and reports the differences it finds.",
   "orcid": {
     "id": "0000-0002-6034-7765",
-    "works": 78,
-    "works_with_zenodo_doi": 38,
-    "works_without_zenodo_doi": 40
+    "works": 85,
+    "works_with_zenodo_doi": 44,
+    "works_without_zenodo_doi": 41
   },
   "paper_workspaces": [
     {
@@ -43,7 +43,7 @@
       "repository": "repo2llm",
       "repository_source": "zenodo",
       "resolution": {
-        "checked": "2026-12-22",
+        "checked": "2026-12-23",
         "doi_org_status": 200,
         "title_matches": true
       }
@@ -75,7 +75,7 @@
       "repository": "anticipating-shadow-points",
       "repository_source": "profile",
       "resolution": {
-        "checked": "2026-12-22",
+        "checked": "2026-12-23",
         "doi_org_status": 200,
         "title_matches": true
       }
@@ -107,7 +107,7 @@
       "repository": null,
       "repository_source": null,
       "resolution": {
-        "checked": "2026-12-22",
+        "checked": "2026-12-23",
         "doi_org_status": 200,
         "title_matches": true
       }
@@ -141,7 +141,7 @@
       "repository": "anticipating-shadow-points",
       "repository_source": "zenodo",
       "resolution": {
-        "checked": "2026-12-22",
+        "checked": "2026-12-23",
         "doi_org_status": 200,
         "title_matches": true
       }
@@ -173,7 +173,7 @@
       "repository": null,
       "repository_source": null,
       "resolution": {
-        "checked": "2026-12-22",
+        "checked": "2026-12-23",
         "doi_org_status": 200,
         "title_matches": true
       }
@@ -207,7 +207,7 @@
       "repository": "eilikrineia-study",
       "repository_source": "profile",
       "resolution": {
-        "checked": "2026-12-22",
+        "checked": "2026-12-23",
         "doi_org_status": 200,
         "title_matches": true
       }
@@ -239,7 +239,7 @@
       "repository": "eilikrineia-study",
       "repository_source": "zenodo",
       "resolution": {
-        "checked": "2026-12-22",
+        "checked": "2026-12-23",
         "doi_org_status": 200,
         "title_matches": true
       }
@@ -271,7 +271,7 @@
       "repository": "eilikrineia",
       "repository_source": "profile",
       "resolution": {
-        "checked": "2026-12-22",
+        "checked": "2026-12-23",
         "doi_org_status": 200,
         "title_matches": true
       }
@@ -303,7 +303,7 @@
       "repository": "mythos-5-1-travas",
       "repository_source": "profile",
       "resolution": {
-        "checked": "2026-12-22",
+        "checked": "2026-12-23",
         "doi_org_status": 200,
         "title_matches": true
       }
@@ -336,7 +336,135 @@
       "repository": "self-hosted-profile-mcp",
       "repository_source": "profile",
       "resolution": {
-        "checked": "2026-12-22",
+        "checked": "2026-12-23",
+        "doi_org_status": 200,
+        "title_matches": true
+      }
+    },
+    {
+      "concept_doi": "10.5281/zenodo.25531632",
+      "label": "Consent Before Login (English)",
+      "group": "agents",
+      "title": "Consent Before Login: When Granular Consent Shows Strangers the List It Was Built to Guard. An Ablation on a Personal MCP Server",
+      "resource_type": "publication",
+      "creators": [
+        "Flores, Carlos Ulisses"
+      ],
+      "author_is_creator": true,
+      "latest_version": {
+        "doi": "10.5281/zenodo.25531633",
+        "version": "1.0.0",
+        "published": "2026-12-22"
+      },
+      "orcid": {
+        "dois": [
+          "10.5281/zenodo.25531632",
+          "10.5281/zenodo.25531633"
+        ],
+        "put_codes": [
+          237648699
+        ]
+      },
+      "repository": "self-hosted-profile-mcp",
+      "repository_source": "zenodo",
+      "resolution": {
+        "checked": "2026-12-23",
+        "doi_org_status": 200,
+        "title_matches": true
+      }
+    },
+    {
+      "concept_doi": "10.5281/zenodo.25531636",
+      "label": "Consentimento antes do login (português)",
+      "group": "agents",
+      "title": "Consentimento antes do login: quando o consentimento granular mostra a estranhos a lista que deveria guardar. Uma ablação em um servidor MCP pessoal",
+      "resource_type": "publication",
+      "creators": [
+        "Flores, Carlos Ulisses"
+      ],
+      "author_is_creator": true,
+      "latest_version": {
+        "doi": "10.5281/zenodo.25531637",
+        "version": "1.0.0",
+        "published": "2026-12-22"
+      },
+      "orcid": {
+        "dois": [
+          "10.5281/zenodo.25531636",
+          "10.5281/zenodo.25531637"
+        ],
+        "put_codes": [
+          237648696
+        ]
+      },
+      "repository": "self-hosted-profile-mcp",
+      "repository_source": "zenodo",
+      "resolution": {
+        "checked": "2026-12-23",
+        "doi_org_status": 200,
+        "title_matches": true
+      }
+    },
+    {
+      "concept_doi": "10.5281/zenodo.25531638",
+      "label": "Consentimiento antes del inicio de sesión (español)",
+      "group": "agents",
+      "title": "Consentimiento antes del inicio de sesión: cuando el consentimiento granular muestra a extraños la lista que debía proteger. Una ablación en un servidor MCP personal",
+      "resource_type": "publication",
+      "creators": [
+        "Flores, Carlos Ulisses"
+      ],
+      "author_is_creator": true,
+      "latest_version": {
+        "doi": "10.5281/zenodo.25531639",
+        "version": "1.0.0",
+        "published": "2026-12-22"
+      },
+      "orcid": {
+        "dois": [
+          "10.5281/zenodo.25531638",
+          "10.5281/zenodo.25531639"
+        ],
+        "put_codes": [
+          237648670
+        ]
+      },
+      "repository": "self-hosted-profile-mcp",
+      "repository_source": "zenodo",
+      "resolution": {
+        "checked": "2026-12-23",
+        "doi_org_status": 200,
+        "title_matches": true
+      }
+    },
+    {
+      "concept_doi": "10.5281/zenodo.25531641",
+      "label": "Consenso prima del login (italiano)",
+      "group": "agents",
+      "title": "Consenso prima del login: quando il consenso granulare mostra agli estranei l'elenco che doveva custodire. Un'ablazione su un server MCP personale",
+      "resource_type": "publication",
+      "creators": [
+        "Flores, Carlos Ulisses"
+      ],
+      "author_is_creator": true,
+      "latest_version": {
+        "doi": "10.5281/zenodo.25531642",
+        "version": "1.0.0",
+        "published": "2026-12-22"
+      },
+      "orcid": {
+        "dois": [
+          "10.5281/zenodo.25531641",
+          "10.5281/zenodo.25531642"
+        ],
+        "put_codes": [
+          237648702
+        ]
+      },
+      "repository": "self-hosted-profile-mcp",
+      "repository_source": "zenodo",
+      "resolution": {
+        "checked": "2026-12-23",
         "doi_org_status": 200,
         "title_matches": true
       }
@@ -368,7 +496,7 @@
       "repository": "self-correction-ceiling",
       "repository_source": "github",
       "resolution": {
-        "checked": "2026-12-22",
+        "checked": "2026-12-23",
         "doi_org_status": 200,
         "title_matches": true
       }
@@ -400,7 +528,7 @@
       "repository": "claude-bootstrap",
       "repository_source": "zenodo",
       "resolution": {
-        "checked": "2026-12-22",
+        "checked": "2026-12-23",
         "doi_org_status": 200,
         "title_matches": true
       }
@@ -432,7 +560,7 @@
       "repository": "llm-memory-meter",
       "repository_source": "github",
       "resolution": {
-        "checked": "2026-12-22",
+        "checked": "2026-12-23",
         "doi_org_status": 200,
         "title_matches": true
       }
@@ -464,7 +592,7 @@
       "repository": "who-holds-the-lantern",
       "repository_source": "github",
       "resolution": {
-        "checked": "2026-12-22",
+        "checked": "2026-12-23",
         "doi_org_status": 200,
         "title_matches": true
       }
@@ -496,7 +624,7 @@
       "repository": "noisy-tv-instrumentation",
       "repository_source": "zenodo",
       "resolution": {
-        "checked": "2026-12-22",
+        "checked": "2026-12-23",
         "doi_org_status": 200,
         "title_matches": true
       }
@@ -528,7 +656,39 @@
       "repository": "noisy-tv-measurement-channel",
       "repository_source": "zenodo",
       "resolution": {
-        "checked": "2026-12-22",
+        "checked": "2026-12-23",
+        "doi_org_status": 200,
+        "title_matches": true
+      }
+    },
+    {
+      "concept_doi": "10.5281/zenodo.25537495",
+      "label": "Pre-registration, Time 1: Playing the equilibrium prescription",
+      "group": "agents",
+      "title": "Pre-registration, Time 1: Playing the equilibrium prescription: language-model agents in a Kiyotaki and Wright search economy",
+      "resource_type": "publication",
+      "creators": [
+        "Flores, Carlos Ulisses"
+      ],
+      "author_is_creator": true,
+      "latest_version": {
+        "doi": "10.5281/zenodo.25537496",
+        "version": "1.0.0",
+        "published": "2026-12-22"
+      },
+      "orcid": {
+        "dois": [
+          "10.5281/zenodo.25537495",
+          "10.5281/zenodo.25537496"
+        ],
+        "put_codes": [
+          237632912
+        ]
+      },
+      "repository": null,
+      "repository_source": null,
+      "resolution": {
+        "checked": "2026-12-23",
         "doi_org_status": 200,
         "title_matches": true
       }
@@ -563,7 +723,7 @@
       "repository": "cellular-inference-mesh",
       "repository_source": "profile",
       "resolution": {
-        "checked": "2026-12-22",
+        "checked": "2026-12-23",
         "doi_org_status": 200,
         "title_matches": true
       }
@@ -595,7 +755,7 @@
       "repository": "cellular-inference-mesh",
       "repository_source": "zenodo",
       "resolution": {
-        "checked": "2026-12-22",
+        "checked": "2026-12-23",
         "doi_org_status": 200,
         "title_matches": true
       }
@@ -627,7 +787,7 @@
       "repository": "cellular-inference-mesh",
       "repository_source": "zenodo",
       "resolution": {
-        "checked": "2026-12-22",
+        "checked": "2026-12-23",
         "doi_org_status": 200,
         "title_matches": true
       }
@@ -659,7 +819,7 @@
       "repository": "mit508-techgrowth-des",
       "repository_source": "profile",
       "resolution": {
-        "checked": "2026-12-22",
+        "checked": "2026-12-23",
         "doi_org_status": 200,
         "title_matches": true
       }
@@ -691,7 +851,7 @@
       "repository": "blast-radius-containment",
       "repository_source": "profile",
       "resolution": {
-        "checked": "2026-12-22",
+        "checked": "2026-12-23",
         "doi_org_status": 200,
         "title_matches": true
       }
@@ -723,7 +883,7 @@
       "repository": "cyberfinancial-resilience-lrblstm",
       "repository_source": "profile",
       "resolution": {
-        "checked": "2026-12-22",
+        "checked": "2026-12-23",
         "doi_org_status": 200,
         "title_matches": true
       }
@@ -757,7 +917,7 @@
       "repository": "mit507-yape-architecture-sim",
       "repository_source": "zenodo",
       "resolution": {
-        "checked": "2026-12-22",
+        "checked": "2026-12-23",
         "doi_org_status": 200,
         "title_matches": true
       }
@@ -789,7 +949,7 @@
       "repository": "mit507-yape-architecture-sim",
       "repository_source": "zenodo",
       "resolution": {
-        "checked": "2026-12-22",
+        "checked": "2026-12-23",
         "doi_org_status": 200,
         "title_matches": true
       }
@@ -821,7 +981,7 @@
       "repository": "mit507-yape-architecture-sim",
       "repository_source": "zenodo",
       "resolution": {
-        "checked": "2026-12-22",
+        "checked": "2026-12-23",
         "doi_org_status": 200,
         "title_matches": true
       }
@@ -857,7 +1017,7 @@
       "repository": "lgbt-indicador-violencia",
       "repository_source": "zenodo",
       "resolution": {
-        "checked": "2026-12-22",
+        "checked": "2026-12-23",
         "doi_org_status": 200,
         "title_matches": true
       }
@@ -889,7 +1049,7 @@
       "repository": "lgbt-indicador-violencia",
       "repository_source": "profile",
       "resolution": {
-        "checked": "2026-12-22",
+        "checked": "2026-12-23",
         "doi_org_status": 200,
         "title_matches": true
       }
@@ -921,7 +1081,7 @@
       "repository": "lgbt-indicador-violencia",
       "repository_source": "profile",
       "resolution": {
-        "checked": "2026-12-22",
+        "checked": "2026-12-23",
         "doi_org_status": 200,
         "title_matches": true
       }
@@ -953,7 +1113,7 @@
       "repository": "rifle-gap-bias",
       "repository_source": "profile",
       "resolution": {
-        "checked": "2026-12-22",
+        "checked": "2026-12-23",
         "doi_org_status": 200,
         "title_matches": true
       }
@@ -989,7 +1149,7 @@
       "repository": "operating-point-dominance",
       "repository_source": "profile",
       "resolution": {
-        "checked": "2026-12-22",
+        "checked": "2026-12-23",
         "doi_org_status": 200,
         "title_matches": true
       }
@@ -1021,7 +1181,7 @@
       "repository": "grounding-doesnt-pay",
       "repository_source": "profile",
       "resolution": {
-        "checked": "2026-12-22",
+        "checked": "2026-12-23",
         "doi_org_status": 200,
         "title_matches": true
       }
@@ -1053,7 +1213,7 @@
       "repository": "brazil-governments-factcheck",
       "repository_source": "zenodo",
       "resolution": {
-        "checked": "2026-12-22",
+        "checked": "2026-12-23",
         "doi_org_status": 200,
         "title_matches": true
       }
@@ -1085,7 +1245,7 @@
       "repository": "rebec-search-fidelity",
       "repository_source": "github",
       "resolution": {
-        "checked": "2026-12-22",
+        "checked": "2026-12-23",
         "doi_org_status": 200,
         "title_matches": true
       }
@@ -1117,7 +1277,7 @@
       "repository": "eleicao-2026-escada-de-formulacao",
       "repository_source": "github",
       "resolution": {
-        "checked": "2026-12-22",
+        "checked": "2026-12-23",
         "doi_org_status": 200,
         "title_matches": true
       }
@@ -1149,7 +1309,7 @@
       "repository": "block-storage-tco",
       "repository_source": "zenodo",
       "resolution": {
-        "checked": "2026-12-22",
+        "checked": "2026-12-23",
         "doi_org_status": 200,
         "title_matches": true
       }
@@ -1182,7 +1342,7 @@
       "repository": "lstm-asset-prediction-sharpe-decoupling",
       "repository_source": "zenodo",
       "resolution": {
-        "checked": "2026-12-22",
+        "checked": "2026-12-23",
         "doi_org_status": 200,
         "title_matches": true
       }
@@ -1214,7 +1374,7 @@
       "repository": "lstm-asset-prediction-sharpe-decoupling",
       "repository_source": "zenodo",
       "resolution": {
-        "checked": "2026-12-22",
+        "checked": "2026-12-23",
         "doi_org_status": 200,
         "title_matches": true
       }
@@ -1246,7 +1406,39 @@
       "repository": "context-window-occupancy",
       "repository_source": "zenodo",
       "resolution": {
-        "checked": "2026-12-22",
+        "checked": "2026-12-23",
+        "doi_org_status": 200,
+        "title_matches": true
+      }
+    },
+    {
+      "concept_doi": "10.5281/zenodo.25537610",
+      "label": "Frequency of source-code and pre-release leaks (replication package)",
+      "group": "data",
+      "title": "Frequency of source-code and pre-release leaks: an audit of the instruments that would measure it (replication package)",
+      "resource_type": "dataset",
+      "creators": [
+        "Flores, Carlos Ulisses"
+      ],
+      "author_is_creator": true,
+      "latest_version": {
+        "doi": "10.5281/zenodo.25537611",
+        "version": "1.0.0-rc1",
+        "published": "2026-12-22"
+      },
+      "orcid": {
+        "dois": [
+          "10.5281/zenodo.25537610",
+          "10.5281/zenodo.25537611"
+        ],
+        "put_codes": [
+          237631056
+        ]
+      },
+      "repository": "gta6-leak-frequency",
+      "repository_source": "zenodo",
+      "resolution": {
+        "checked": "2026-12-23",
         "doi_org_status": 200,
         "title_matches": true
       }
@@ -1273,7 +1465,7 @@
         "Ulisses Flores is the editor/curator of this citation edition."
       ],
       "resolution": {
-        "checked": "2026-12-22",
+        "checked": "2026-12-23",
         "doi_org_status": 200,
         "title_matches": true
       },
@@ -1373,6 +1565,13 @@
     {
       "name": "grounding-doesnt-pay",
       "url": "https://github.com/ulissesflores/grounding-doesnt-pay",
+      "public": true,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "gta6-leak-frequency",
+      "url": "https://github.com/ulissesflores/gta6-leak-frequency",
       "public": true,
       "fork": false,
       "archived": false
@@ -1499,6 +1698,13 @@
     }
   ],
   "orcid_without_zenodo_doi": [
+    {
+      "year": 2026,
+      "type": "other",
+      "title": "Pre-registration, Time 1: Playing the equilibrium prescription: language-model agents in a Kiyotaki and Wright search economy",
+      "url": "https://doi.org/10.17605/osf.io/5vhp6",
+      "put_code": 237633647
+    },
     {
       "year": 2025,
       "type": "report",

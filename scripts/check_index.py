@@ -50,7 +50,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 HUB = "https://github.com/ulissesflores/ulissesflores-research"
-DOI = re.compile(r"10\.\d{4,9}/[A-Za-z0-9._-]*[A-Za-z0-9]")
+DOI = re.compile(r"10\.\d{4,9}/[A-Za-z0-9._/-]*[A-Za-z0-9]")
 REPO_LINK = re.compile(r"https://github\.com/ulissesflores/[A-Za-z0-9._-]+")
 GROUPS = {
     "agents": "AI agents and software",
@@ -82,6 +82,8 @@ def all_recorded(idx: dict) -> set[str]:
     for e in idx["works"] + idx["citation_editions"]:
         found |= recorded_dois(e)
     found.add(idx["notes"]["repo2llm_second_record"]["doi"])
+    for w in idx["orcid_without_zenodo_doi"]:
+        found |= set(DOI.findall(w["url"] or ""))
     return found
 
 

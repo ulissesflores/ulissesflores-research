@@ -15,7 +15,7 @@ license:
   - Apache-2.0
 abstract: >
   Index of the author's Zenodo records, one per concept DOI with its newest version, of the
-  public repositories of those works and of the ORCID works without a Zenodo DOI, read on 2026-12-22.
+  public repositories of those works and of the ORCID works without a Zenodo DOI, read on 2026-12-23.
   A script checks the index against the README and, on request, against the sources.
 keywords:
   - research software

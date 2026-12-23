@@ -2,41 +2,41 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/banner-he-dark.svg">
-  <img alt="ulissesflores-research: 38 רשומות Zenodo, 27 מאגרים ציבוריים ועוד 40 עבודות ב-ORCID, נספרו מתוך ORCID, Zenodo ו-GitHub ב-⁦2026-12-22⁩." src="assets/brand/banner-he-light.svg" width="100%">
+  <img alt="ulissesflores-research: 44 רשומות Zenodo, 28 מאגרים ציבוריים ועוד 41 עבודות ב-ORCID, נספרו מתוך ORCID, Zenodo ו-GitHub ב-⁦2026-12-23⁩." src="assets/brand/banner-he-light.svg" width="100%">
 </picture>
 
 # Ulisses Flores Research
 
-**אינדקס של 38 רשומות Zenodo של המחבר, של המאגרים הקשורים אליהן ושל העבודות ב-ORCID בלי DOI של Zenodo, כפי שנקראו ב-2026-12-22.**
+**אינדקס של 44 רשומות Zenodo של המחבר, של המאגרים הקשורים אליהן ושל העבודות ב-ORCID בלי DOI של Zenodo, כפי שנקראו ב-2026-12-23.**
 
 [English](README.md) · [Português (Brasil)](README.pt-BR.md) · [Español](README.es.md) · [Italiano](README.it.md) · **עברית**
 
 ![רישיון: CC BY 4.0](https://img.shields.io/badge/רישיון-CC--BY--4.0-0f766e)
 ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-0f766e)
-![DOI שנבדקו 38/38](https://img.shields.io/badge/DOI%20שנבדקו-38%2F38-0f766e)
-![תמונת מצב 2026-12-22](https://img.shields.io/badge/תמונת%20מצב-2026--12--22-c2410c)
+![DOI שנבדקו 44/44](https://img.shields.io/badge/DOI%20שנבדקו-44%2F44-0f766e)
+![תמונת מצב 2026-12-23](https://img.shields.io/badge/תמונת%20מצב-2026--12--23-c2410c)
 
 </div>
 
 <div dir="rtl">
 
 > [!IMPORTANT]
-> **ממצא.** ב-2026-12-22 היו למחבר **38** רשומות ב-Zenodo, הקשורות ל-**27** מאגרים ציבוריים; כל DOI של יצירה הפנה ב-doi.org לכותרת שנרשמה ב-[`papers.json`](papers.json). ל-**40** עבודות נוספות ב-ORCID אין DOI של Zenodo, והן מופיעות בנפרד. גם מהדורת ציטוט של תוכנה של מחבר אחר מופיעה בנפרד, עם היוצר המקורי.
+> **ממצא.** ב-2026-12-23 היו למחבר **44** רשומות ב-Zenodo, הקשורות ל-**28** מאגרים ציבוריים; כל DOI של יצירה הפנה ב-doi.org לכותרת שנרשמה ב-[`papers.json`](papers.json). ל-**41** עבודות נוספות ב-ORCID אין DOI של Zenodo, והן מופיעות בנפרד. גם מהדורת ציטוט של תוכנה של מחבר אחר מופיעה בנפרד, עם היוצר המקורי.
 
 > [!WARNING]
-> **תמונת מצב, לא עדכון שוטף.** השדות ב-`papers.json` נקראו ב-2026-12-22; לרשומות Zenodo מתווספות גרסאות חדשות ושום דבר כאן לא מעדכן אותן. כדי לקרוא שוב את המקורות, הריצו `python3 -I scripts/check_index.py --online`.
+> **תמונת מצב, לא עדכון שוטף.** השדות ב-`papers.json` נקראו ב-2026-12-23; לרשומות Zenodo מתווספות גרסאות חדשות ושום דבר כאן לא מעדכן אותן. כדי לקרוא שוב את המקורות, הריצו `python3 -I scripts/check_index.py --online`.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-he-dark.svg">
-  <img alt="‎38 רשומות Zenodo, אחת לכל DOI של היצירה עם הגרסה העדכנית ביותר; 38/38 DOI של היצירות שב-doi.org הפנו לכותרת הרשומה ב-⁦2026-12-22⁩; ‎27 מאגרים ציבוריים המקושרים מהאינדקס, בלי מהדורת ציטוט אחת; ‎40 עבודות ב-ORCID בלי DOI של Zenodo, מופיעות בנפרד" src="assets/brand/cards-he-light.svg" width="100%">
+  <img alt="‎44 רשומות Zenodo, אחת לכל DOI של היצירה עם הגרסה העדכנית ביותר; 44/44 DOI של היצירות שב-doi.org הפנו לכותרת הרשומה ב-⁦2026-12-23⁩; ‎28 מאגרים ציבוריים המקושרים מהאינדקס, בלי מהדורת ציטוט אחת; ‎41 עבודות ב-ORCID בלי DOI של Zenodo, מופיעות בנפרד" src="assets/brand/cards-he-light.svg" width="100%">
 </picture>
 
 **מאמר:** למאגר אין מאמר משלו. [`papers/yape-cellular-autonomy`](papers/yape-cellular-autonomy/) היא תיקיית עבודה שמורה לחומרים הקשורים לכתב היד; כיום יש בה README ו-changelog ריק, והיא מקשרת למאגר [mit507-yape-architecture-sim](https://github.com/ulissesflores/mit507-yape-architecture-sim), שרשומות ה-Zenodo שלו נמצאות בקבוצת הסימולציה והחוסן.
 
 ## מה המאגר תורם
 
-1. **רשימה אחת של רשומות Zenodo של המחבר.** 38 רשומות, אחת לכל DOI של היצירה עם הגרסה העדכנית ביותר, בשלוש קבוצות, בטבלאות שלמטה וב-[`papers.json`](papers.json), שתוכנית יכולה לקרוא. אלה הרשומות שמציינות את ה-ORCID של המחבר, שנמצאו דרך ה-API הציבורי של Zenodo.
-2. **כל DOI של היצירה נבדק מול המקור שלו.** לכל DOI של היצירה, `papers.json` רושם את הכותרת, הגרסה העדכנית ביותר, תאריך הפרסום, סוג המשאב והיוצרים ש-Zenodo סיפקה ב-2026-12-22, ואת העבודות ב-ORCID שמפרטות אותו; שאילתה ל-doi.org עבור אותו DOI החזירה את אותה כותרת. `scripts/check_index.py --online` קורא שוב את ORCID, Zenodo, doi.org ו-GitHub ומדווח על ההבדלים שהוא מוצא; הוא אינו משווה איזה מאגר שייך לאיזו רשומה.
+1. **רשימה אחת של רשומות Zenodo של המחבר.** 44 רשומות, אחת לכל DOI של היצירה עם הגרסה העדכנית ביותר, בשלוש קבוצות, בטבלאות שלמטה וב-[`papers.json`](papers.json), שתוכנית יכולה לקרוא. אלה הרשומות שמציינות את ה-ORCID של המחבר, שנמצאו דרך ה-API הציבורי של Zenodo.
+2. **כל DOI של היצירה נבדק מול המקור שלו.** לכל DOI של היצירה, `papers.json` רושם את הכותרת, הגרסה העדכנית ביותר, תאריך הפרסום, סוג המשאב והיוצרים ש-Zenodo סיפקה ב-2026-12-23, ואת העבודות ב-ORCID שמפרטות אותו; שאילתה ל-doi.org עבור אותו DOI החזירה את אותה כותרת. `scripts/check_index.py --online` קורא שוב את ORCID, Zenodo, doi.org ו-GitHub ומדווח על ההבדלים שהוא מוצא; הוא אינו משווה איזה מאגר שייך לאיזו רשומה.
 3. **סתירה בין הטקסט לנתונים גורמת לבדיקה להיכשל.** המספרים שבתמונות ובחמשת קובצי ה-README נקראים מ-`papers.json` ונבדקים על ידי [`tests/test_brand_numbers.py`](tests/test_brand_numbers.py); לכל רשומה יש שורה אחת בטבלאות שלמטה, וכל DOI וכל קישור למאגר ב-README הזה חייבים להופיע ב-`papers.json`. האפשרות `--online` קוראת שוב את המקורות ומדווחת על הבדלים.
 
 ## הדגמה בפעולה
@@ -55,11 +55,11 @@
 | תחום | רשומות Zenodo של המחבר (תוכנה, פרסומים, מערכי נתונים), המאגרים שלהן, מהדורת ציטוט אחת והעבודות ב-ORCID בלי DOI של Zenodo |
 | תחומי מחקר | סוכני בינה מלאכותית ותוכנה; סימולציה וחוסן; נתונים, סטטיסטיקה וביקורות |
 | מודל פעולה | אינדקס כאן; העבודה עצמה נמצאת במאגרים המקושרים |
-| רשומות Zenodo שמופיעות | 38, אחת לכל DOI של היצירה: 24 מסוג תוכנה, 11 פרסומים, 3 מערכי נתונים |
-| מאגרים מקושרים | 27 הקשורים לרשומות, ובנוסף המאגר של מהדורת הציטוט ומאגר אחד בלי DOI ברשימה, שניהם בנפרד |
-| עבודות ב-ORCID | 78: ל-38 יש DOI של Zenodo, ל-40 אין |
+| רשומות Zenodo שמופיעות | 44, אחת לכל DOI של היצירה: 24 מסוג תוכנה, 16 פרסומים, 4 מערכי נתונים |
+| מאגרים מקושרים | 28 הקשורים לרשומות, ובנוסף המאגר של מהדורת הציטוט ומאגר אחד בלי DOI ברשימה, שניהם בנפרד |
+| עבודות ב-ORCID | 85: ל-44 יש DOI של Zenodo, ל-41 אין |
 | תיקיות עבודה של מאמרים | 1 |
-| תמונת מצב | 2026-12-22 |
+| תמונת מצב | 2026-12-23 |
 | קוד | `scripts/` ו-`tests/`: Python 3.10+; הספרייה הסטנדרטית מספיקה, ובדיקה אחת משתמשת גם ב-Pillow כשהיא מותקנת |
 
 ## התחלה מהירה
@@ -75,20 +75,20 @@ python3 -m unittest discover -s tests        # התמונות וחמשת קוב�
 הפלט הצפוי של הבדיקה הלא מקוונת:
 
 ```text
-[OK] AI agents and software      16 records, 16 README rows agree
+[OK] AI agents and software      21 records, 21 README rows agree
 [OK] Simulation and resilience    9 records, 9 README rows agree
-[OK] Data, statistics and audits 13 records, 13 README rows agree
+[OK] Data, statistics and audits 14 records, 14 README rows agree
 [OK] citation edition: creator BaiFu, not the author
-[OK] ORCID: 38 works with a Zenodo DOI, 40 of 40 without one listed apart
-38 Zenodo records, 27 repositories, 1 citation edition, 40 ORCID works, no Zenodo DOI
-snapshot 2026-12-22: index consistent
+[OK] ORCID: 44 works with a Zenodo DOI, 41 of 41 without one listed apart
+44 Zenodo records, 28 repositories, 1 citation edition, 41 ORCID works, no Zenodo DOI
+snapshot 2026-12-23: index consistent
 ```
 
 עם `--online` מוצגת שורה לכל מקור (ORCID, Zenodo, doi.org, GitHub); `--verbose` מציג כל DOI.
 
 ## תוצאות
 
-מה האינדקס מונה ב-2026-12-22. הטבלאות מציגות את ה-DOI של היצירה (הוא תמיד מפנה לגרסה העדכנית ביותר), את הגרסה העדכנית ביותר עם ה-DOI שלה, את סוג המשאב ב-Zenodo ואת מאגר היצירה.
+מה האינדקס מונה ב-2026-12-23. הטבלאות מציגות את ה-DOI של היצירה (הוא תמיד מפנה לגרסה העדכנית ביותר), את הגרסה העדכנית ביותר עם ה-DOI שלה, את סוג המשאב ב-Zenodo ואת מאגר היצירה.
 
 ### סוכני בינה מלאכותית ותוכנה
 
@@ -104,12 +104,17 @@ snapshot 2026-12-22: index consistent
 | eilikrineia | [10.5281/zenodo.23752630](https://doi.org/10.5281/zenodo.23752630) | [1.0.1, 2026-10-30](https://doi.org/10.5281/zenodo.23820676) | תוכנה | [eilikrineia](https://github.com/ulissesflores/eilikrineia) |
 | mythos-5-1-travas | [10.5281/zenodo.23287128](https://doi.org/10.5281/zenodo.23287128) | [1.0.0, 2026-10-10](https://doi.org/10.5281/zenodo.23287178) | תוכנה | [mythos-5-1-travas](https://github.com/ulissesflores/mythos-5-1-travas) |
 | self-hosted-profile-mcp | [10.5281/zenodo.25531596](https://doi.org/10.5281/zenodo.25531596) | [1.0.0, 2026-12-22](https://doi.org/10.5281/zenodo.25535136) | תוכנה | [self-hosted-profile-mcp](https://github.com/ulissesflores/self-hosted-profile-mcp) |
+| Consent Before Login (English) | [10.5281/zenodo.25531632](https://doi.org/10.5281/zenodo.25531632) | [1.0.0, 2026-12-22](https://doi.org/10.5281/zenodo.25531633) | פרסום | [self-hosted-profile-mcp](https://github.com/ulissesflores/self-hosted-profile-mcp) |
+| Consentimento antes do login (português) | [10.5281/zenodo.25531636](https://doi.org/10.5281/zenodo.25531636) | [1.0.0, 2026-12-22](https://doi.org/10.5281/zenodo.25531637) | פרסום | [self-hosted-profile-mcp](https://github.com/ulissesflores/self-hosted-profile-mcp) |
+| Consentimiento antes del inicio de sesión (español) | [10.5281/zenodo.25531638](https://doi.org/10.5281/zenodo.25531638) | [1.0.0, 2026-12-22](https://doi.org/10.5281/zenodo.25531639) | פרסום | [self-hosted-profile-mcp](https://github.com/ulissesflores/self-hosted-profile-mcp) |
+| Consenso prima del login (italiano) | [10.5281/zenodo.25531641](https://doi.org/10.5281/zenodo.25531641) | [1.0.0, 2026-12-22](https://doi.org/10.5281/zenodo.25531642) | פרסום | [self-hosted-profile-mcp](https://github.com/ulissesflores/self-hosted-profile-mcp) |
 | The self-correction ceiling | [10.5281/zenodo.24041990](https://doi.org/10.5281/zenodo.24041990) | [0.1.1, 2026-11-07](https://doi.org/10.5281/zenodo.24043823) | תוכנה | [self-correction-ceiling](https://github.com/ulissesflores/self-correction-ceiling) |
 | claude-bootstrap | [10.5281/zenodo.21894809](https://doi.org/10.5281/zenodo.21894809) | [v1.0.0, 2026-08-11](https://doi.org/10.5281/zenodo.21894824) | תוכנה | [claude-bootstrap](https://github.com/ulissesflores/claude-bootstrap) |
 | llm-memory-meter | [10.5281/zenodo.21941274](https://doi.org/10.5281/zenodo.21941274) | [1.0.0, 2026-08-15](https://doi.org/10.5281/zenodo.21941290) | תוכנה | [llm-memory-meter](https://github.com/ulissesflores/llm-memory-meter) |
 | Who Holds the Lantern? | [10.5281/zenodo.25534302](https://doi.org/10.5281/zenodo.25534302) | [1.0.0-rc1, 2026-12-22](https://doi.org/10.5281/zenodo.25534303) | תוכנה | [who-holds-the-lantern](https://github.com/ulissesflores/who-holds-the-lantern) |
 | noisy-tv-instrumentation | [10.5281/zenodo.21764607](https://doi.org/10.5281/zenodo.21764607) | [1.0.0, 2026-08-03](https://doi.org/10.5281/zenodo.21764625) | תוכנה | [noisy-tv-instrumentation](https://github.com/ulissesflores/noisy-tv-instrumentation) |
 | The Noisy TV in the Measurement Channel | [10.5281/zenodo.22112679](https://doi.org/10.5281/zenodo.22112679) | [v1.0.0, 2026-08-26](https://doi.org/10.5281/zenodo.22112936) | תוכנה | [noisy-tv-measurement-channel](https://github.com/ulissesflores/noisy-tv-measurement-channel) |
+| Pre-registration, Time 1: Playing the equilibrium prescription | [10.5281/zenodo.25537495](https://doi.org/10.5281/zenodo.25537495) | [1.0.0, 2026-12-22](https://doi.org/10.5281/zenodo.25537496) | פרסום | - |
 
 ### סימולציה וחוסן
 
@@ -142,6 +147,7 @@ snapshot 2026-12-22: index consistent
 | Accuracy without economic edge (English) | [10.5281/zenodo.25532860](https://doi.org/10.5281/zenodo.25532860) | [1.0.0, 2026-12-22](https://doi.org/10.5281/zenodo.25535596) | תוכנה | [lstm-asset-prediction-sharpe-decoupling](https://github.com/ulissesflores/lstm-asset-prediction-sharpe-decoupling) |
 | Acurácia sem vantagem econômica (português) | [10.5281/zenodo.25532921](https://doi.org/10.5281/zenodo.25532921) | [1.0.0, 2026-12-22](https://doi.org/10.5281/zenodo.25532922) | פרסום | [lstm-asset-prediction-sharpe-decoupling](https://github.com/ulissesflores/lstm-asset-prediction-sharpe-decoupling) |
 | Context-Window Occupancy vs. Per-Token Separability | [10.5281/zenodo.23022566](https://doi.org/10.5281/zenodo.23022566) | [0.1.0, 2026-09-28](https://doi.org/10.5281/zenodo.23022567) | תוכנה | [context-window-occupancy](https://github.com/ulissesflores/context-window-occupancy) |
+| Frequency of source-code and pre-release leaks (replication package) | [10.5281/zenodo.25537610](https://doi.org/10.5281/zenodo.25537610) | [1.0.0-rc1, 2026-12-22](https://doi.org/10.5281/zenodo.25537611) | מערך נתונים | [gta6-leak-frequency](https://github.com/ulissesflores/gta6-leak-frequency) |
 
 ### מהדורת ציטוט של תוכנה של מחבר אחר
 
@@ -163,10 +169,11 @@ snapshot 2026-12-22: index consistent
 מופיעות כפי ש-ORCID מציג אותן, בלי DOI שנוסף כאן. הקישורים הם אלה ש-ORCID רושם; הבדיקה לא פותחת אותם.
 
 <details>
-<summary>40 עבודות</summary>
+<summary>41 עבודות</summary>
 
 | שנה | כותרת | קישור |
 |---|---|---|
+| 2026 | Pre-registration, Time 1: Playing the equilibrium prescription: language-model agents in a Kiyotaki and Wright search economy | [עמוד](https://doi.org/10.17605/osf.io/5vhp6) |
 | 2025 | A Lei de Little como Vetor de Resiliência e Qualidade: Uma Desconstrução Sistêmica em Projetos de Data Science | [עמוד](https://ulissesflores.com/research/2025-little-law-resilience) |
 | 2025 | Análise Preditiva de Ativos Financeiros com Modelos LSTM: Um Estudo de Caso Comparativo entre Bitcoin e Blue-Chips | [עמוד](https://ulissesflores.com/research/2025-lstm-asset-prediction) |
 | 2025 | Análise Termodinâmica e Engenharia de Sistemas Híbridos de Resfriamento Radiativo (PDRC) e Evaporativo em Edificações | [עמוד](https://ulissesflores.com/whitepapers/2025-hybrid-cooling-thermodynamics) |
@@ -212,17 +219,17 @@ snapshot 2026-12-22: index consistent
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/chart-he-dark.svg">
-  <img alt="מה האינדקס מונה, לפי papers.json: רשומות Zenodo (DOI של היצירות) ‎38; סוכני בינה מלאכותית ותוכנה ‎16; סימולציה וחוסן ‎9; נתונים, סטטיסטיקה וביקורות ‎13; מאגרים מקושרים ‎27; עבודות ב-ORCID ‎78; עבודות ORCID בלי DOI של Zenodo ‎40; מהדורת ציטוט של תוכנה של מחבר אחר ‎1" src="assets/brand/chart-he-light.svg" width="100%">
+  <img alt="מה האינדקס מונה, לפי papers.json: רשומות Zenodo (DOI של היצירות) ‎44; סוכני בינה מלאכותית ותוכנה ‎21; סימולציה וחוסן ‎9; נתונים, סטטיסטיקה וביקורות ‎14; מאגרים מקושרים ‎28; עבודות ב-ORCID ‎85; עבודות ORCID בלי DOI של Zenodo ‎41; מהדורת ציטוט של תוכנה של מחבר אחר ‎1" src="assets/brand/chart-he-light.svg" width="100%">
 </picture>
 
 ## מה נטען ומה לא נטען
 
 | נטען | לא נטען |
 |---|---|
-| `papers.json` מונה 38 רשומות Zenodo (אחת לכל DOI של היצירה), 27 מאגרים, מהדורת ציטוט אחת ו-40 עבודות ב-ORCID בלי DOI של Zenodo; לכל רשומה יש שורה בטבלאות, וה-README הזה לא מצטט שום DOI, וגם לא מאגר מלבד זה, ש-`papers.json` אינו רושם | שהרשימה שלמה: היא כוללת את הרשומות שמציינות את ה-ORCID של המחבר ואת העבודות ש-ORCID מציג, וכן את מהדורת הציטוט ואת המאגר המופיעים בנפרד |
-| ב-2026-12-22 כל אחד מ-38 ה-DOI של היצירות הפנה ב-doi.org לכותרת שנרשמה, ו-Zenodo סיפקה את הגרסה העדכנית ביותר, התאריך והיוצרים שנרשמו | שהם עדיין מפנים לרשומות היום, או שהגרסה הרשומה היא עדיין האחרונה |
-| מחבר האינדקס הזה מופיע כיוצר ב-38 מתוך 38 הרשומות; 24 מסוג תוכנה, 11 פרסומים ו-3 מערכי נתונים | שרשומה היא מאמר שעבר ביקורת עמיתים: סוג הרשומה ב-Zenodo לא אומר דבר על ביקורת |
-| 40 העבודות ב-ORCID בלי DOI של Zenodo מופיעות כפי ש-ORCID מציג אותן, בלי DOI שנוסף | שהקישורים שלהן נפתחו: הבדיקה לא עוקבת אחריהם |
+| `papers.json` מונה 44 רשומות Zenodo (אחת לכל DOI של היצירה), 28 מאגרים, מהדורת ציטוט אחת ו-41 עבודות ב-ORCID בלי DOI של Zenodo; לכל רשומה יש שורה בטבלאות, וה-README הזה לא מצטט שום DOI, וגם לא מאגר מלבד זה, ש-`papers.json` אינו רושם | שהרשימה שלמה: היא כוללת את הרשומות שמציינות את ה-ORCID של המחבר ואת העבודות ש-ORCID מציג, וכן את מהדורת הציטוט ואת המאגר המופיעים בנפרד |
+| ב-2026-12-23 כל אחד מ-44 ה-DOI של היצירות הפנה ב-doi.org לכותרת שנרשמה, ו-Zenodo סיפקה את הגרסה העדכנית ביותר, התאריך והיוצרים שנרשמו | שהם עדיין מפנים לרשומות היום, או שהגרסה הרשומה היא עדיין האחרונה |
+| מחבר האינדקס הזה מופיע כיוצר ב-44 מתוך 44 הרשומות; 24 מסוג תוכנה, 16 פרסומים ו-4 מערכי נתונים | שרשומה היא מאמר שעבר ביקורת עמיתים: סוג הרשומה ב-Zenodo לא אומר דבר על ביקורת |
+| 41 העבודות ב-ORCID בלי DOI של Zenodo מופיעות כפי ש-ORCID מציג אותן, בלי DOI שנוסף | שהקישורים שלהן נפתחו: הבדיקה לא עוקבת אחריהם |
 | המספרים שבתמונות ובחמשת קובצי ה-README תואמים לנתונים שב-`papers.json` | טענות לגבי התוכן או התוצאות של המאגרים המקושרים: לכל אחד יש טענות משלו |
 | התיקייה `papers/yape-cellular-autonomy` קיימת ומכילה README ו-changelog ריק | שקובץ כלשהו של כתב היד, או המאמר עצמו, נמצא במאגר הזה: אף אחד מהם אינו נמצא |
 | `mirofish-citation-edition` מופיע בנפרד כמהדורת ציטוט, והרשומה שלו מציינת את BaiFu כיוצר | שהתוכנה היא עבודה של המחבר: היא אינה |

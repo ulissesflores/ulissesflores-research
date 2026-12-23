@@ -143,22 +143,22 @@ class TestFatosDaArte(unittest.TestCase):
         f = mb.measure()
         self.assertEqual(
             (f["zenodo_records"], f["agents"], f["simulation"], f["data"]),
-            (38, 16, 9, 13),
+            (44, 21, 9, 14),
         )
         self.assertEqual(
             (f["doi_resolved"], f["repositories"], f["citation_editions"]),
-            (38, 27, 1),
+            (44, 28, 1),
         )
         self.assertEqual(
             (f["orcid_works"], f["orcid_without_doi"]),
-            (78, 40),
+            (85, 41),
         )
         self.assertEqual(
             (f["author_is_creator"], f["software"], f["publication"], f["dataset"]),
-            (38, 24, 11, 3),
+            (44, 24, 16, 4),
         )
         self.assertEqual((f["paper_workspaces"], f["workspace_links"]), (1, 1))
-        self.assertEqual(f["snapshot"], "2026-12-22")
+        self.assertEqual(f["snapshot"], "2026-12-23")
 
     def test_headline_numbers_agree_with_a_second_count_of_the_index(self) -> None:
         idx = _indice()
@@ -262,7 +262,7 @@ class TestReadmes(unittest.TestCase):
                 else:
                     self.assertEqual(c[4], "-", nome)
             # each group table holds exactly the works of its group
-            for g, n in (("agents", 16), ("simulation", 9), ("data", 13)):
+            for g, n in (("agents", 21), ("simulation", 9), ("data", 14)):
                 self.assertEqual(len([w for w in idx["works"] if w["group"] == g]), n)
             (e,) = idx["citation_editions"]
             achadas = [c for c in celulas if len(c) == 5 and e["concept_doi"] in c[1]]
