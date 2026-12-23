@@ -2,40 +2,40 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/banner-pt-BR-dark.svg">
-  <img alt="ulissesflores-research: 38 registros do Zenodo, 27 repositórios públicos e mais 40 trabalhos do ORCID, contados no ORCID, no Zenodo e no GitHub em 2026-12-22." src="assets/brand/banner-pt-BR-light.svg" width="100%">
+  <img alt="ulissesflores-research: 44 registros do Zenodo, 28 repositórios públicos e mais 41 trabalhos do ORCID, contados no ORCID, no Zenodo e no GitHub em 2026-12-23." src="assets/brand/banner-pt-BR-light.svg" width="100%">
 </picture>
 
 # Ulisses Flores Research
 
-**Onde a pesquisa está publicada: 38 registros do Zenodo em três grupos, 27 repositórios públicos e mais 40 trabalhos do ORCID sem DOI do Zenodo, contados no ORCID, no Zenodo e no GitHub em 2026-12-22.**
+**Um índice dos 44 registros do autor no Zenodo, dos repositórios ligados a eles e dos trabalhos do ORCID sem DOI do Zenodo, lidos em 2026-12-23.**
 
 [English](README.md) · **Português (Brasil)** · [Español](README.es.md) · [Italiano](README.it.md) · [עברית](README.he.md)
 
 ![licença: CC BY 4.0](https://img.shields.io/badge/licença-CC--BY--4.0-0f766e)
 ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-0f766e)
-![DOIs conferidos 38/38](https://img.shields.io/badge/DOIs%20conferidos-38%2F38-0f766e)
-![retrato 2026-12-22](https://img.shields.io/badge/retrato-2026--12--22-c2410c)
+![DOIs conferidos 44/44](https://img.shields.io/badge/DOIs%20conferidos-44%2F44-0f766e)
+![retrato 2026-12-23](https://img.shields.io/badge/retrato-2026--12--23-c2410c)
 
 </div>
 
 > [!IMPORTANT]
-> **Achado.** Em **2026-12-22** este índice lista **38** registros do Zenodo do autor, um por DOI de conceito com a versão mais nova, em três grupos: **16** sobre agentes de IA e software, **9** sobre simulação e resiliência, **13** sobre dados, estatística e auditorias. Os **38** DOIs de conceito levaram, no doi.org, ao título registrado em [`papers.json`](papers.json), e os registros estão ligados a **27** repositórios públicos (o vínculo vem do registro do Zenodo, do perfil do autor no GitHub ou do GitHub; o `papers.json` diz qual). Mais um registro, uma edição para citação de software de outro autor, está listado à parte com o criador original. Dos **78** trabalhos no ORCID, **40** não têm DOI do Zenodo; ficam listados à parte e sem DOI aqui.
+> **Achado.** Em 2026-12-23 o autor tinha **44** registros no Zenodo, ligados a **28** repositórios públicos; cada DOI de conceito levou, no doi.org, ao título registrado em [`papers.json`](papers.json). Outros **41** trabalhos no ORCID não têm DOI do Zenodo e estão listados à parte. Uma edição para citação de software de outro autor também está à parte, com o criador original.
 
 > [!WARNING]
-> **Um retrato, não um feed.** Os campos do `papers.json` foram lidos em 2026-12-22; registros do Zenodo ganham versões novas e nada aqui os atualiza. Para ler as fontes de novo, rode `python3 -I scripts/check_index.py --online`.
+> **Um retrato, não um feed.** Os campos do `papers.json` foram lidos em 2026-12-23; registros do Zenodo ganham versões novas e nada aqui os atualiza. Para ler as fontes de novo, rode `python3 -I scripts/check_index.py --online`.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-pt-BR-dark.svg">
-  <img alt="38 registros do Zenodo, um por DOI de conceito com a versão mais nova; 16, 9 e 13 nos três grupos; 38/38 DOIs de conceito que levaram, no doi.org, ao título registrado em 2026-12-22; 27 repositórios públicos ligados a este índice; mais um é uma edição para citação de software de outro autor; 40 trabalhos do ORCID sem DOI do Zenodo, listados à parte; este índice não lhes dá nenhum" src="assets/brand/cards-pt-BR-light.svg" width="100%">
+  <img alt="44 registros do Zenodo, um por DOI de conceito com a versão mais nova; 44/44 DOIs de conceito que levaram, no doi.org, ao título registrado em 2026-12-23; 28 repositórios públicos ligados a este índice, sem contar uma edição para citação; 41 trabalhos do ORCID sem DOI do Zenodo, listados à parte" src="assets/brand/cards-pt-BR-light.svg" width="100%">
 </picture>
 
 **Artigo:** este repositório não tem nenhum. [`papers/yape-cellular-autonomy`](papers/yape-cellular-autonomy/) é um espaço de trabalho reservado ao material do manuscrito; hoje tem um README e um changelog vazio, e aponta para o repositório [mit507-yape-architecture-sim](https://github.com/ulissesflores/mit507-yape-architecture-sim), cujos registros no Zenodo estão no grupo de simulação e resiliência.
 
 ## Contribuição deste repositório
 
-1. **Uma lista dos registros do Zenodo do autor.** 38 registros, um por DOI de conceito com a versão mais nova, em três grupos, nas tabelas abaixo e em [`papers.json`](papers.json), que um programa consegue ler. São os registros que citam o ORCID do autor, achados pela API pública do Zenodo.
-2. **Cada DOI de conceito conferido com a sua fonte.** Para cada DOI de conceito, o `papers.json` registra o título, a versão mais nova, a data de publicação, o tipo de recurso e os criadores que o Zenodo informou em 2026-12-22, e os trabalhos do ORCID que o listam; o doi.org foi consultado com o mesmo DOI e devolveu o mesmo título. `scripts/check_index.py --online` consulta de novo ORCID, Zenodo, doi.org e GitHub e aponta cada campo registrado que difere.
-3. **Uma divergência entre o texto e os dados faz um teste falhar.** Os números das imagens e dos cinco READMEs são lidos do `papers.json` e verificados por [`tests/test_brand_numbers.py`](tests/test_brand_numbers.py); cada registro tem uma linha nas tabelas abaixo, e todos os DOIs e links de repositório deste README precisam constar em `papers.json`. A opção `--online` verifica se o `papers.json` ainda confere com as fontes.
+1. **Uma lista dos registros do Zenodo do autor.** 44 registros, um por DOI de conceito com a versão mais nova, em três grupos, nas tabelas abaixo e em [`papers.json`](papers.json), que um programa consegue ler. São os registros que citam o ORCID do autor, achados pela API pública do Zenodo.
+2. **Cada DOI de conceito conferido com a sua fonte.** Para cada DOI de conceito, o `papers.json` registra o título, a versão mais nova, a data de publicação, o tipo de recurso e os criadores que o Zenodo informou em 2026-12-23, e os trabalhos do ORCID que o listam; o doi.org foi consultado com o mesmo DOI e devolveu o mesmo título. `scripts/check_index.py --online` consulta de novo ORCID, Zenodo, doi.org e GitHub e aponta as diferenças que encontra; não compara qual repositório corresponde a qual registro.
+3. **Uma divergência entre o texto e os dados faz um teste falhar.** Os números das imagens e dos cinco READMEs são lidos do `papers.json` e verificados por [`tests/test_brand_numbers.py`](tests/test_brand_numbers.py); cada registro tem uma linha nas tabelas abaixo, e todos os DOIs e links de repositório deste README precisam constar em `papers.json`. A opção `--online` consulta as fontes de novo e aponta diferenças.
 
 ## Veja funcionando
 
@@ -50,14 +50,14 @@
 
 |  |  |
 |---|---|
-| Escopo | os registros do Zenodo do autor (software, publicações, conjuntos de dados), os repositórios que eles ligam, uma edição para citação e os trabalhos do ORCID sem DOI do Zenodo |
+| Escopo | os registros do Zenodo do autor (software, publicações, conjuntos de dados), os repositórios das obras, uma edição para citação e os trabalhos do ORCID sem DOI do Zenodo |
 | Linhas de pesquisa | agentes de IA e software; simulação e resiliência; dados, estatística e auditorias |
 | Modelo de operação | um índice aqui; o trabalho em si fica nos repositórios ligados |
-| Registros do Zenodo listados | 38, um por DOI de conceito: 24 software, 11 publicações, 3 conjuntos de dados |
-| Repositórios ligados | 27 ligados aos registros, mais o repositório da edição para citação e um repositório sem DOI listado, ambos à parte |
-| Trabalhos no ORCID | 78: 38 com DOI do Zenodo, 40 sem |
+| Registros do Zenodo listados | 44, um por DOI de conceito: 24 software, 16 publicações, 4 conjuntos de dados |
+| Repositórios ligados | 28 ligados aos registros, mais o repositório da edição para citação e um repositório sem DOI listado, ambos à parte |
+| Trabalhos no ORCID | 85: 44 com DOI do Zenodo, 41 sem |
 | Espaços de trabalho de artigo | 1 |
-| Retrato | 2026-12-22 |
+| Retrato | 2026-12-23 |
 | Código | `scripts/` e `tests/`: Python 3.10+; a biblioteca padrão basta, e um teste também usa o Pillow quando instalado |
 
 ## Início rápido
@@ -65,7 +65,7 @@
 ```bash
 git clone https://github.com/ulissesflores/ulissesflores-research.git
 cd ulissesflores-research
-python3 -I scripts/check_index.py            # offline: confere papers.json com este README
+python3 -I scripts/check_index.py            # offline: confere papers.json com o README.md
 python3 -I scripts/check_index.py --online   # consulta também ORCID, Zenodo, doi.org e GitHub
 python3 -m unittest discover -s tests        # as imagens e os cinco READMEs
 ```
@@ -73,20 +73,20 @@ python3 -m unittest discover -s tests        # as imagens e os cinco READMEs
 Saída esperada da conferência offline:
 
 ```text
-[OK] AI agents and software      16 records, 16 README rows agree
+[OK] AI agents and software      21 records, 21 README rows agree
 [OK] Simulation and resilience    9 records, 9 README rows agree
-[OK] Data, statistics and audits 13 records, 13 README rows agree
+[OK] Data, statistics and audits 14 records, 14 README rows agree
 [OK] citation edition: creator BaiFu, not the author
-[OK] ORCID: 38 works with a Zenodo DOI, 40 of 40 without one listed apart
-38 Zenodo records, 27 repositories, 1 citation edition, 40 ORCID works, no Zenodo DOI
-snapshot 2026-12-22: index consistent
+[OK] ORCID: 44 works with a Zenodo DOI, 41 of 41 without one listed apart
+44 Zenodo records, 28 repositories, 1 citation edition, 41 ORCID works, no Zenodo DOI
+snapshot 2026-12-23: index consistent
 ```
 
 Com `--online`, segue uma linha por fonte (ORCID, Zenodo, doi.org, GitHub); `--verbose` lista cada DOI.
 
 ## Resultados
 
-O que o índice lista, em 2026-12-22. As tabelas trazem o DOI de conceito (ele sempre leva à versão mais nova), a versão mais nova com o seu próprio DOI, o tipo de recurso do Zenodo e o repositório que o registro liga.
+O que o índice lista, em 2026-12-23. As tabelas trazem o DOI de conceito (ele sempre leva à versão mais nova), a versão mais nova com o seu próprio DOI, o tipo de recurso do Zenodo e o repositório da obra.
 
 ### Agentes de IA e software
 
@@ -102,12 +102,17 @@ O que o índice lista, em 2026-12-22. As tabelas trazem o DOI de conceito (ele s
 | eilikrineia | [10.5281/zenodo.23752630](https://doi.org/10.5281/zenodo.23752630) | [1.0.1, 2026-10-30](https://doi.org/10.5281/zenodo.23820676) | software | [eilikrineia](https://github.com/ulissesflores/eilikrineia) |
 | mythos-5-1-travas | [10.5281/zenodo.23287128](https://doi.org/10.5281/zenodo.23287128) | [1.0.0, 2026-10-10](https://doi.org/10.5281/zenodo.23287178) | software | [mythos-5-1-travas](https://github.com/ulissesflores/mythos-5-1-travas) |
 | self-hosted-profile-mcp | [10.5281/zenodo.25531596](https://doi.org/10.5281/zenodo.25531596) | [1.0.0, 2026-12-22](https://doi.org/10.5281/zenodo.25535136) | software | [self-hosted-profile-mcp](https://github.com/ulissesflores/self-hosted-profile-mcp) |
+| Consent Before Login (English) | [10.5281/zenodo.25531632](https://doi.org/10.5281/zenodo.25531632) | [1.0.0, 2026-12-22](https://doi.org/10.5281/zenodo.25531633) | publicação | [self-hosted-profile-mcp](https://github.com/ulissesflores/self-hosted-profile-mcp) |
+| Consentimento antes do login (português) | [10.5281/zenodo.25531636](https://doi.org/10.5281/zenodo.25531636) | [1.0.0, 2026-12-22](https://doi.org/10.5281/zenodo.25531637) | publicação | [self-hosted-profile-mcp](https://github.com/ulissesflores/self-hosted-profile-mcp) |
+| Consentimiento antes del inicio de sesión (español) | [10.5281/zenodo.25531638](https://doi.org/10.5281/zenodo.25531638) | [1.0.0, 2026-12-22](https://doi.org/10.5281/zenodo.25531639) | publicação | [self-hosted-profile-mcp](https://github.com/ulissesflores/self-hosted-profile-mcp) |
+| Consenso prima del login (italiano) | [10.5281/zenodo.25531641](https://doi.org/10.5281/zenodo.25531641) | [1.0.0, 2026-12-22](https://doi.org/10.5281/zenodo.25531642) | publicação | [self-hosted-profile-mcp](https://github.com/ulissesflores/self-hosted-profile-mcp) |
 | The self-correction ceiling | [10.5281/zenodo.24041990](https://doi.org/10.5281/zenodo.24041990) | [0.1.1, 2026-11-07](https://doi.org/10.5281/zenodo.24043823) | software | [self-correction-ceiling](https://github.com/ulissesflores/self-correction-ceiling) |
 | claude-bootstrap | [10.5281/zenodo.21894809](https://doi.org/10.5281/zenodo.21894809) | [v1.0.0, 2026-08-11](https://doi.org/10.5281/zenodo.21894824) | software | [claude-bootstrap](https://github.com/ulissesflores/claude-bootstrap) |
 | llm-memory-meter | [10.5281/zenodo.21941274](https://doi.org/10.5281/zenodo.21941274) | [1.0.0, 2026-08-15](https://doi.org/10.5281/zenodo.21941290) | software | [llm-memory-meter](https://github.com/ulissesflores/llm-memory-meter) |
 | Who Holds the Lantern? | [10.5281/zenodo.25534302](https://doi.org/10.5281/zenodo.25534302) | [1.0.0-rc1, 2026-12-22](https://doi.org/10.5281/zenodo.25534303) | software | [who-holds-the-lantern](https://github.com/ulissesflores/who-holds-the-lantern) |
 | noisy-tv-instrumentation | [10.5281/zenodo.21764607](https://doi.org/10.5281/zenodo.21764607) | [1.0.0, 2026-08-03](https://doi.org/10.5281/zenodo.21764625) | software | [noisy-tv-instrumentation](https://github.com/ulissesflores/noisy-tv-instrumentation) |
 | The Noisy TV in the Measurement Channel | [10.5281/zenodo.22112679](https://doi.org/10.5281/zenodo.22112679) | [v1.0.0, 2026-08-26](https://doi.org/10.5281/zenodo.22112936) | software | [noisy-tv-measurement-channel](https://github.com/ulissesflores/noisy-tv-measurement-channel) |
+| Pre-registration, Time 1: Playing the equilibrium prescription | [10.5281/zenodo.25537495](https://doi.org/10.5281/zenodo.25537495) | [1.0.0, 2026-12-22](https://doi.org/10.5281/zenodo.25537496) | publicação | - |
 
 ### Simulação e resiliência
 
@@ -140,6 +145,7 @@ O que o índice lista, em 2026-12-22. As tabelas trazem o DOI de conceito (ele s
 | Accuracy without economic edge (English) | [10.5281/zenodo.25532860](https://doi.org/10.5281/zenodo.25532860) | [1.0.0, 2026-12-22](https://doi.org/10.5281/zenodo.25535596) | software | [lstm-asset-prediction-sharpe-decoupling](https://github.com/ulissesflores/lstm-asset-prediction-sharpe-decoupling) |
 | Acurácia sem vantagem econômica (português) | [10.5281/zenodo.25532921](https://doi.org/10.5281/zenodo.25532921) | [1.0.0, 2026-12-22](https://doi.org/10.5281/zenodo.25532922) | publicação | [lstm-asset-prediction-sharpe-decoupling](https://github.com/ulissesflores/lstm-asset-prediction-sharpe-decoupling) |
 | Context-Window Occupancy vs. Per-Token Separability | [10.5281/zenodo.23022566](https://doi.org/10.5281/zenodo.23022566) | [0.1.0, 2026-09-28](https://doi.org/10.5281/zenodo.23022567) | software | [context-window-occupancy](https://github.com/ulissesflores/context-window-occupancy) |
+| Frequency of source-code and pre-release leaks (replication package) | [10.5281/zenodo.25537610](https://doi.org/10.5281/zenodo.25537610) | [1.0.0-rc1, 2026-12-22](https://doi.org/10.5281/zenodo.25537611) | conjunto de dados | [gta6-leak-frequency](https://github.com/ulissesflores/gta6-leak-frequency) |
 
 ### Edição para citação de software de outro autor
 
@@ -153,7 +159,7 @@ O que o índice lista, em 2026-12-22. As tabelas trazem o DOI de conceito (ele s
 |---|---|
 | [odisseo-signal-atlas](https://github.com/ulissesflores/odisseo-signal-atlas) | nenhum listado |
 
-- `repo2llm` é o nome atual do repositório que este índice antes ligava como `llm-contextizer`; o GitHub redireciona o nome antigo. Para este registro o Zenodo tem um segundo registro v0.1.1 publicado no mesmo dia, 10.5281/zenodo.18343438; o DOI de conceito 10.5281/zenodo.18343437 leva a 10.5281/zenodo.18343563.
+- `repo2llm` (antes `llm-contextizer`): o Zenodo tem um segundo registro v0.1.1 publicado no mesmo dia, 10.5281/zenodo.18343438; o DOI de conceito 10.5281/zenodo.18343437 leva a 10.5281/zenodo.18343563.
 - `mirofish-citation-edition` é um fork. O registro da edição para citação, no Zenodo, nomeia BaiFu como criador, e a descrição nomeia o autor deste índice como editor e curador da edição. O software não é obra do autor.
 
 ### Trabalhos do ORCID sem DOI do Zenodo
@@ -161,10 +167,11 @@ O que o índice lista, em 2026-12-22. As tabelas trazem o DOI de conceito (ele s
 Listados como o ORCID os mostra, sem DOI acrescentado aqui. Os links são os que o ORCID registra; a conferência não os abre.
 
 <details>
-<summary>40 trabalhos</summary>
+<summary>41 trabalhos</summary>
 
 | Ano | Título | Link |
 |---|---|---|
+| 2026 | Pre-registration, Time 1: Playing the equilibrium prescription: language-model agents in a Kiyotaki and Wright search economy | [página](https://doi.org/10.17605/osf.io/5vhp6) |
 | 2025 | A Lei de Little como Vetor de Resiliência e Qualidade: Uma Desconstrução Sistêmica em Projetos de Data Science | [página](https://ulissesflores.com/research/2025-little-law-resilience) |
 | 2025 | Análise Preditiva de Ativos Financeiros com Modelos LSTM: Um Estudo de Caso Comparativo entre Bitcoin e Blue-Chips | [página](https://ulissesflores.com/research/2025-lstm-asset-prediction) |
 | 2025 | Análise Termodinâmica e Engenharia de Sistemas Híbridos de Resfriamento Radiativo (PDRC) e Evaporativo em Edificações | [página](https://ulissesflores.com/whitepapers/2025-hybrid-cooling-thermodynamics) |
@@ -210,17 +217,17 @@ Listados como o ORCID os mostra, sem DOI acrescentado aqui. Os links são os que
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/chart-pt-BR-dark.svg">
-  <img alt="O que o índice lista, contado a partir de papers.json: Registros do Zenodo (DOIs de conceito) 38; Agentes de IA e software 16; Simulação e resiliência 9; Dados, estatística e auditorias 13; Repositórios ligados 27; Trabalhos no ORCID 78; Trabalhos do ORCID sem DOI do Zenodo 40; Edição para citação de software de outro autor 1" src="assets/brand/chart-pt-BR-light.svg" width="100%">
+  <img alt="O que o índice lista, contado a partir de papers.json: Registros do Zenodo (DOIs de conceito) 44; Agentes de IA e software 21; Simulação e resiliência 9; Dados, estatística e auditorias 14; Repositórios ligados 28; Trabalhos no ORCID 85; Trabalhos do ORCID sem DOI do Zenodo 41; Edição para citação de software de outro autor 1" src="assets/brand/chart-pt-BR-light.svg" width="100%">
 </picture>
 
 ## O que é e o que não é afirmado
 
-| Afirmado (e testado) | Não afirmado |
+| Afirmado | Não afirmado |
 |---|---|
-| O `papers.json` lista 38 registros do Zenodo (um por DOI de conceito), 27 repositórios, uma edição para citação e 40 trabalhos do ORCID sem DOI do Zenodo; cada registro tem uma linha nas tabelas, e este README não cita DOI, nem repositório além deste, que o `papers.json` não registre | Que a lista esteja completa: ela traz os registros que citam o ORCID do autor e os trabalhos que o ORCID mostra, mais a edição para citação e o repositório listado à parte |
-| Em 2026-12-22, cada um dos 38 DOIs de conceito levou, no doi.org, ao título registrado, e o Zenodo informou a versão mais nova, a data e os criadores registrados | Que os DOIs ainda funcionem hoje, ou que a versão listada seja a mais nova |
-| O autor deste índice consta como criador em 38 dos 38 registros; 24 são do tipo software, 11 publicações e 3 conjuntos de dados | Que um registro seja artigo revisado por pares: o tipo do Zenodo não diz nada sobre revisão |
-| Os 40 trabalhos do ORCID sem DOI do Zenodo estão listados como o ORCID os mostra, sem DOI acrescentado | Que os links tenham sido abertos: a conferência não os segue |
+| O `papers.json` lista 44 registros do Zenodo (um por DOI de conceito), 28 repositórios, uma edição para citação e 41 trabalhos do ORCID sem DOI do Zenodo; cada registro tem uma linha nas tabelas, e este README não cita DOI, nem repositório além deste, que o `papers.json` não registre | Que a lista esteja completa: ela traz os registros que citam o ORCID do autor e os trabalhos que o ORCID mostra, mais a edição para citação e o repositório listado à parte |
+| Em 2026-12-23, cada um dos 44 DOIs de conceito levou, no doi.org, ao título registrado, e o Zenodo informou a versão mais nova, a data e os criadores registrados | Que os DOIs ainda funcionem hoje, ou que a versão listada seja a mais nova |
+| O autor deste índice consta como criador em 44 dos 44 registros; 24 são do tipo software, 16 publicações e 4 conjuntos de dados | Que um registro seja artigo revisado por pares: o tipo do Zenodo não diz nada sobre revisão |
+| Os 41 trabalhos do ORCID sem DOI do Zenodo estão listados como o ORCID os mostra, sem DOI acrescentado | Que os links tenham sido abertos: a conferência não os segue |
 | Os números das imagens e dos cinco READMEs são os que o `papers.json` produz | Qualquer coisa sobre o conteúdo ou os resultados dos repositórios ligados: cada um tem as suas afirmações |
 | O espaço de trabalho `papers/yape-cellular-autonomy` existe e tem um README e um changelog vazio | Que algum arquivo do manuscrito, ou o próprio artigo, esteja neste repositório: nenhum está |
 | `mirofish-citation-edition` está listado à parte como edição para citação, e o seu registro nomeia BaiFu como criador | Que o software seja obra do autor: não é |
@@ -230,8 +237,8 @@ Listados como o ORCID os mostra, sem DOI acrescentado aqui. Os links são os que
 Este repositório não tem selo de hash: guarda um índice, não resultados. O que se pode verificar é a concordância entre índice, texto e fontes:
 
 ```bash
-python3 -I scripts/check_index.py            # papers.json e este README concordam, nos dois sentidos
-python3 -I scripts/check_index.py --online   # ORCID, Zenodo, doi.org e GitHub ainda dizem o que o papers.json registra
+python3 -I scripts/check_index.py            # papers.json e README.md concordam, nos dois sentidos
+python3 -I scripts/check_index.py --online   # consulta de novo ORCID, Zenodo, doi.org e GitHub e aponta diferenças
 ```
 
 O workflow de CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) roda a conferência offline e os testes nos pull requests para o `main`.
@@ -267,11 +274,13 @@ CITATION.cff, LICENSE, LICENSES/, ...metadados de citação, textos de licença 
 [![Site](https://img.shields.io/badge/web-ulissesflores.com-informational.svg)](https://ulissesflores.com)
 [![Lattes](https://img.shields.io/badge/Lattes-6905246706890561-informational.svg)](http://lattes.cnpq.br/6905246706890561)
 
+[Página do projeto](https://ulissesflores.com/repositorios/ulissesflores-research)
+
 Outros links: [LinkedIn](https://linkedin.ulissesflores.com).
 
 ## Como citar
 
-Este repositório não tem DOI próprio (o `CITATION.cff` não registra nenhum). Para citar um registro do Zenodo listado aqui, cite esse registro: use o DOI de conceito dela, que sempre leva à versão mais nova, ou, para fixar uma versão, o DOI da coluna "Versão mais nova". Para citar o índice em si, use a entrada abaixo. Metadados legíveis por máquina: [`CITATION.cff`](CITATION.cff) e [`codemeta.json`](codemeta.json).
+Este repositório não tem DOI próprio (o `CITATION.cff` não registra nenhum). Para citar um registro do Zenodo listado aqui, cite esse registro: use o DOI de conceito dele, que sempre leva à versão mais nova, ou, para fixar uma versão, o DOI da coluna "Versão mais nova". Para citar o índice em si, use a entrada abaixo. Metadados legíveis por máquina: [`CITATION.cff`](CITATION.cff) e [`codemeta.json`](codemeta.json).
 
 ```bibtex
 @software{flores_ulissesflores_research,

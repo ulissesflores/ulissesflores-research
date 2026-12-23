@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Carlos Ulisses Flores (Codex Hash Ltda.)
 # Records the index check and the tests. Run from the repository root: vhs assets/demo/check-dark.tape
 Output assets/demo/check-dark.gif
 Set Shell "bash"

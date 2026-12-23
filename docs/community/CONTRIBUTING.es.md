@@ -23,7 +23,7 @@ Gracias por echar un vistazo. Este repositorio es un repositorio índice: enumer
 
 ## Pull requests
 
-Describe qué cambió y por qué en pocas líneas. Mantén los commits pequeños; los mensajes de commit van en inglés, en imperativo, con un título de máximo 50 caracteres. Los cambios llegan a `main` solo mediante un pull request que pase las verificaciones del CI.
+Describe qué cambió y por qué en pocas líneas. Mantén los commits pequeños; los mensajes de commit van en inglés, en imperativo, con un título de máximo 50 caracteres. Los cambios llegan a `main` solo mediante un pull request.
 
 Al contribuir, aceptas que tu contribución se licencie bajo CC-BY-4.0, como se indica en `LICENSE`.
 

@@ -5,13 +5,13 @@
 Purpose
 -------
 ``papers.json`` records what this repository lists: every Zenodo record of the author, one per concept
-DOI with its newest version, in three groups; the public repositories they link; one citation edition of
+DOI with its newest version, in three groups; the public repositories of those works; one citation edition of
 another author's software; and the ORCID works that have no Zenodo DOI. Offline, this script checks that
 the file and the text agree: each record has exactly one row in the tables of ``README.md``, and that row
 carries its DOIs and no other record's; every DOI and every repository link the README cites is in
 ``papers.json``; every ORCID work without a Zenodo DOI is listed once; each paper workspace links
 exactly the repository the file says. With ``--online`` it also reads ORCID, the Zenodo records, doi.org
-and the GitHub repositories and reports each recorded field that differs from the snapshot.
+and the GitHub repositories and reports what differs from the snapshot.
 
 Inputs
 ------
@@ -50,7 +50,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 HUB = "https://github.com/ulissesflores/ulissesflores-research"
-DOI = re.compile(r"10\.\d{4,9}/[A-Za-z0-9._-]*[A-Za-z0-9]")
+DOI = re.compile(r"10\.\d{4,9}/[A-Za-z0-9._/-]*[A-Za-z0-9]")
 REPO_LINK = re.compile(r"https://github\.com/ulissesflores/[A-Za-z0-9._-]+")
 GROUPS = {
     "agents": "AI agents and software",
@@ -82,6 +82,8 @@ def all_recorded(idx: dict) -> set[str]:
     for e in idx["works"] + idx["citation_editions"]:
         found |= recorded_dois(e)
     found.add(idx["notes"]["repo2llm_second_record"]["doi"])
+    for w in idx["orcid_without_zenodo_doi"]:
+        found |= set(DOI.findall(w["url"] or ""))
     return found
 
 

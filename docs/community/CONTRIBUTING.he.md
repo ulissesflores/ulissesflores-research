@@ -25,7 +25,7 @@ SPDX-FileCopyrightText: 2026 Carlos Ulisses Flores (Codex Hash Ltda.)
 ## Pull requests
 
 תארו בכמה שורות מה השתנה ולמה. שמרו על commits קטנים; הודעות ה-commit כתובות באנגלית, בצורת ציווי, עם כותרת של
-50 תווים לכל היותר. שינויים מגיעים ל-`main` רק דרך pull request שעובר את בדיקות ה-CI.
+50 תווים לכל היותר. שינויים מגיעים ל-`main` רק דרך pull request.
 
 בתרומתכם אתם מסכימים שהתרומה שלכם מורשית ברישיון CC-BY-4.0, כפי שמצוין ב-`LICENSE`.
 

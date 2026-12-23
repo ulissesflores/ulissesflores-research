@@ -23,7 +23,7 @@ Obrigado por dar uma olhada. Este repositório é um repositório-índice: lista
 
 ## Pull requests
 
-Descreva o que mudou e por quê em poucas linhas. Mantenha os commits pequenos; as mensagens de commit são em inglês, no imperativo, com título de no máximo 50 caracteres. As mudanças chegam à `main` somente por meio de um pull request que passe nas verificações do CI.
+Descreva o que mudou e por quê em poucas linhas. Mantenha os commits pequenos; as mensagens de commit são em inglês, no imperativo, com título de no máximo 50 caracteres. As mudanças chegam à `main` somente por meio de um pull request.
 
 Ao contribuir, você concorda que sua contribuição seja licenciada sob CC-BY-4.0, conforme indicado em `LICENSE`.
 

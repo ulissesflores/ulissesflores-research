@@ -146,7 +146,9 @@ class TestIndiceDoRepositorio(unittest.TestCase):
             self.assertTrue(w["title"])
             self.assertNotIn("|", w["title"])
             self.assertTrue(
-                w["url"] is None or w["url"].startswith("https://ulissesflores.com/")
+                w["url"] is None
+                or w["url"].startswith("https://ulissesflores.com/")
+                or w["url"] == "https://doi.org/10.17605/osf.io/5vhp6"
             )
 
     def test_the_paper_workspace_holds_a_readme_and_an_empty_changelog(self) -> None:
@@ -194,6 +196,10 @@ class TestChecagemFalha(unittest.TestCase):
     def test_a_doi_the_index_does_not_record_is_reported(self) -> None:
         problemas = self._readme(lambda t: t + "\nSee 10.5281/zenodo.99999999.\n")
         self.assertTrue(any("99999999" in p for p in problemas), problemas)
+
+    def test_a_doi_outside_zenodo_is_read_whole(self) -> None:
+        problemas = self._readme(lambda t: t + "\nSee 10.17605/osf.io/zzzzz.\n")
+        self.assertTrue(any("osf.io/zzzzz" in p for p in problemas), problemas)
 
     def test_two_records_that_swap_their_dois_are_reported(self) -> None:
         problemas = self._readme(
