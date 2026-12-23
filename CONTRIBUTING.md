@@ -20,7 +20,7 @@ holds no research code of its own, only the script that checks its index. The wo
 ## Pull requests
 
 Describe what changed and why in a few lines. Keep commits small; commit messages are in English, imperative, with a title of
-at most 50 characters. Changes reach `main` only through a pull request that passes the CI checks.
+at most 50 characters. Changes reach `main` only through a pull request.
 
 By contributing you agree that your contribution is licensed under CC-BY-4.0, as stated in `LICENSE`.
 

@@ -25,7 +25,7 @@ non contiene codice di ricerca proprio, solo lo script che verifica l'indice. Il
 ## Pull request
 
 Descrivi che cosa è cambiato e perché in poche righe. Tieni i commit piccoli; i messaggi di commit sono in inglese, all'imperativo, con un titolo di
-al massimo 50 caratteri. Le modifiche arrivano su `main` solo tramite una pull request che supera i controlli della CI.
+al massimo 50 caratteri. Le modifiche arrivano su `main` solo tramite una pull request.
 
 Contribuendo accetti che il tuo contributo sia concesso in licenza CC-BY-4.0, come indicato in `LICENSE`.
 

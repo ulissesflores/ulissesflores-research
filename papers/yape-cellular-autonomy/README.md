@@ -5,7 +5,6 @@ Paper workspace for research and writing around cellular autonomy, architecture 
 ## What this folder contains
 
 - manuscript support material for the Yape cellular autonomy research line
-- release notes and editorial history in [CHANGELOG.md](./CHANGELOG.md)
 - a stable workspace for documents, references, and paper-oriented artifacts
 
 ## Related software artifact

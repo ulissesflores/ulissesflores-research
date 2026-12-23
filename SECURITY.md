@@ -21,8 +21,7 @@ Do not open a public issue for a security problem. Please include what you ran, 
 
 You can expect an acknowledgement within 14 days and a decision on whether the report is in scope within 30 days. A
 confirmed vulnerability is disclosed in a public security advisory once a fix is published, or after 90 days if no fix is
-possible, crediting the reporter unless they ask otherwise. Frozen content (the published papers under `papers/`) is corrected by a dated
-erratum or a new version, never by silently editing a sealed file.
+possible, crediting the reporter unless they ask otherwise.
 
 ## Supported versions
 

@@ -5,7 +5,7 @@ type: software
 authors:
   - family-names: Flores
     given-names: Carlos Ulisses
-    affiliation: "Codex Hash Ltda. (Brazil)"
+    affiliation: "Codex Hash Research Laboratory"
     orcid: "https://orcid.org/0000-0002-6034-7765"
 repository-code: "https://github.com/ulissesflores/ulissesflores-research"
 url: "https://github.com/ulissesflores/ulissesflores-research"
@@ -15,7 +15,7 @@ license:
   - Apache-2.0
 abstract: >
   Index of the author's Zenodo records, one per concept DOI with its newest version, of the
-  public repositories they link and of the ORCID works without a Zenodo DOI, read on 2026-12-22.
+  public repositories of those works and of the ORCID works without a Zenodo DOI, read on 2026-12-22.
   A script checks the index against the README and, on request, against the sources.
 keywords:
   - research software

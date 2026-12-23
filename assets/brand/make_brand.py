@@ -4,7 +4,7 @@
 
 Purpose
 -------
-Draws every picture of the README from ``papers.json`` (the index of this repository: the Zenodo records of the author, one per concept DOI, in three groups, the repositories they link, one citation edition and the ORCID works without a Zenodo DOI); no number is typed by hand. Claim map ("no picture without a claim"): banner and card 1, how many Zenodo records the index lists and how they split into the three groups; card 2, how many of their concept DOIs resolved at doi.org to the recorded title on the snapshot date; card 3, how many public repositories the records link; card 4, how many ORCID works have no Zenodo DOI; the chart, the same counts side by side.
+Draws every picture of the README from ``papers.json`` (the index of this repository: the Zenodo records of the author, one per concept DOI, in three groups, the repositories of those works, one citation edition and the ORCID works without a Zenodo DOI); no number is typed by hand. Claim map ("no picture without a claim"): banner and card 1, how many Zenodo records the index lists and how they split into the three groups; card 2, how many of their concept DOIs resolved at doi.org to the recorded title on the snapshot date; card 3, how many public repositories hold those works; card 4, how many ORCID works have no Zenodo DOI; the chart, the same counts side by side.
 
 Inputs
 ------
@@ -377,7 +377,7 @@ def measure() -> dict:
     -------
     dict
         Snapshot date; Zenodo records (one per concept DOI) in total and per group; concept DOIs that
-        resolved at doi.org to the recorded title; distinct repositories linked by the records; citation
+        resolved at doi.org to the recorded title; distinct repositories of those works; citation
         editions; ORCID works in total, with and without a Zenodo DOI; paper workspaces and the
         repositories they link. Also written to ``facts.json`` and locked by ``test_brand_numbers.py``.
     """
@@ -442,7 +442,7 @@ def _row(en, pt, es, it, he):
 
 TEXT = {
     "en": {
-        "title": "Where the research is published",
+        "title": "Research index",
         "tag": "{nrec} Zenodo records, {nrepos} public repositories and {nnodoi} more ORCID works, counted from ORCID, Zenodo and GitHub on {snapshot}.",
         "chips": "papers.json  ·  read by the tests  ·  no data of its own",
         "cards": [
@@ -455,7 +455,7 @@ TEXT = {
         "note": "Counts of papers.json on {snapshot}; ORCID, Zenodo, doi.org and GitHub read that day. One Zenodo record is counted per concept DOI.",
     },
     "pt-BR": {
-        "title": "Onde a pesquisa está publicada",
+        "title": "Índice da pesquisa",
         "tag": "{nrec} registros do Zenodo, {nrepos} repositórios públicos e mais {nnodoi} trabalhos do ORCID, contados no ORCID, no Zenodo e no GitHub em {snapshot}.",
         "chips": "papers.json  ·  lido pelos testes  ·  sem dados próprios",
         "cards": [
@@ -468,7 +468,7 @@ TEXT = {
         "note": "Contagens do papers.json em {snapshot}; ORCID, Zenodo, doi.org e GitHub lidos nesse dia. Conta-se um registro do Zenodo por DOI de conceito.",
     },
     "es": {
-        "title": "Dónde está publicada la investigación",
+        "title": "Índice de la investigación",
         "tag": "{nrec} registros de Zenodo, {nrepos} repositorios públicos y {nnodoi} trabajos más de ORCID, contados en ORCID, Zenodo y GitHub el {snapshot}.",
         "chips": "papers.json  ·  leído por las pruebas  ·  sin datos propios",
         "cards": [
@@ -481,7 +481,7 @@ TEXT = {
         "note": "Recuentos de papers.json el {snapshot}; ORCID, Zenodo, doi.org y GitHub leídos ese día. Se cuenta un registro de Zenodo por DOI de concepto.",
     },
     "it": {
-        "title": "Dove è pubblicata la ricerca",
+        "title": "Indice della ricerca",
         "tag": "{nrec} record di Zenodo, {nrepos} repository pubblici e altre {nnodoi} opere di ORCID, contati su ORCID, Zenodo e GitHub il {snapshot}.",
         "chips": "papers.json  ·  letto dai test  ·  nessun dato proprio",
         "cards": [
@@ -494,7 +494,7 @@ TEXT = {
         "note": "Conteggi di papers.json il {snapshot}; ORCID, Zenodo, doi.org e GitHub letti quel giorno. Si conta un record di Zenodo per DOI di concetto.",
     },
     "he": {
-        "title": "היכן המחקר מתפרסם",
+        "title": "אינדקס המחקר",
         "tag": "{nrec} רשומות Zenodo, {nrepos} מאגרים ציבוריים ועוד {nnodoi} עבודות ב-ORCID, נספרו מתוך ORCID, Zenodo ו-GitHub ב-{snapshot}.",
         "chips": "papers.json  ·  נקרא על ידי הבדיקות  ·  ללא נתונים משלו",
         "cards": [

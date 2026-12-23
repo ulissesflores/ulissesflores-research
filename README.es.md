@@ -34,10 +34,10 @@
 ## Qué aporta este repositorio
 
 1. **Una lista de los registros de Zenodo del autor.** 38 registros, uno por DOI de concepto con su versión más reciente, en tres grupos, en las tablas de abajo y en [`papers.json`](papers.json), que un programa puede leer. Son los registros que nombran el ORCID del autor, hallados con la API pública de Zenodo.
-2. **Cada DOI de concepto contrastado con su fuente.** Para cada DOI de concepto, `papers.json` registra el título, la versión más reciente, la fecha de publicación, el tipo de recurso y los creadores que Zenodo indicó el 2026-12-22, y los trabajos de ORCID que lo listan; la consulta del mismo DOI en doi.org devolvió el mismo título. `scripts/check_index.py --online` vuelve a leer ORCID, Zenodo, doi.org y GitHub e informa de cada campo registrado que difiere.
-3. **Una discrepancia entre el texto y los datos hace fallar una prueba.** Las cifras de las imágenes y de los cinco README se leen de `papers.json` y las comprueban las pruebas de [`tests/test_brand_numbers.py`](tests/test_brand_numbers.py); cada registro tiene una fila en las tablas de abajo, y todos los DOI y enlaces a repositorios de este README deben figurar en `papers.json`. La opción `--online` comprueba si `papers.json` sigue coincidiendo con las fuentes.
+2. **Cada DOI de concepto contrastado con su fuente.** Para cada DOI de concepto, `papers.json` registra el título, la versión más reciente, la fecha de publicación, el tipo de recurso y los creadores que Zenodo indicó el 2026-12-22, y los trabajos de ORCID que lo listan; la consulta del mismo DOI en doi.org devolvió el mismo título. `scripts/check_index.py --online` vuelve a leer ORCID, Zenodo, doi.org y GitHub e informa de las diferencias que encuentra; no compara qué repositorio corresponde a qué registro.
+3. **Una discrepancia entre el texto y los datos hace fallar una prueba.** Las cifras de las imágenes y de los cinco README se leen de `papers.json` y las comprueban las pruebas de [`tests/test_brand_numbers.py`](tests/test_brand_numbers.py); cada registro tiene una fila en las tablas de abajo, y todos los DOI y enlaces a repositorios de este README deben figurar en `papers.json`. La opción `--online` vuelve a leer las fuentes e informa de diferencias.
 
-## Míralo funcionar
+## Véalo funcionar
 
 <p align="center">
 <picture>
@@ -50,7 +50,7 @@
 
 |  |  |
 |---|---|
-| Alcance | los registros de Zenodo del autor (software, publicaciones, conjuntos de datos), los repositorios que enlazan, una edición para cita y los trabajos de ORCID sin DOI de Zenodo |
+| Alcance | los registros de Zenodo del autor (software, publicaciones, conjuntos de datos), sus repositorios, una edición para cita y los trabajos de ORCID sin DOI de Zenodo |
 | Líneas de investigación | agentes de IA y software; simulación y resiliencia; datos, estadística y auditorías |
 | Modelo de operación | un índice aquí; el trabajo en sí está en los repositorios enlazados |
 | Registros de Zenodo listados | 38, uno por DOI de concepto: 24 software, 11 publicaciones, 3 conjuntos de datos |
@@ -65,7 +65,7 @@
 ```bash
 git clone https://github.com/ulissesflores/ulissesflores-research.git
 cd ulissesflores-research
-python3 -I scripts/check_index.py            # sin red: contrasta papers.json con este README
+python3 -I scripts/check_index.py            # sin red: contrasta papers.json con README.md
 python3 -I scripts/check_index.py --online   # consulta también ORCID, Zenodo, doi.org y GitHub
 python3 -m unittest discover -s tests        # las imágenes y los cinco README
 ```
@@ -86,7 +86,7 @@ Con `--online`, sigue una línea por fuente (ORCID, Zenodo, doi.org, GitHub); `-
 
 ## Resultados
 
-Lo que lista el índice, a 2026-12-22. Las tablas dan el DOI de concepto (siempre remite a la versión más reciente), la versión más reciente con su propio DOI, el tipo de recurso de Zenodo y el repositorio que el registro enlaza.
+Lo que lista el índice, a 2026-12-22. Las tablas dan el DOI de concepto (siempre remite a la versión más reciente), la versión más reciente con su propio DOI, el tipo de recurso de Zenodo y el repositorio de la obra.
 
 ### Agentes de IA y software
 
@@ -153,7 +153,7 @@ Lo que lista el índice, a 2026-12-22. Las tablas dan el DOI de concepto (siempr
 |---|---|
 | [odisseo-signal-atlas](https://github.com/ulissesflores/odisseo-signal-atlas) | ninguno listado |
 
-- `repo2llm` es el nombre actual del repositorio que este índice antes enlazaba como `llm-contextizer`; GitHub redirige los enlaces que usan el nombre anterior. Para este registro Zenodo tiene un segundo registro v0.1.1 publicado el mismo día, 10.5281/zenodo.18343438; el DOI de concepto 10.5281/zenodo.18343437 remite a 10.5281/zenodo.18343563.
+- `repo2llm` (antes `llm-contextizer`): Zenodo tiene un segundo registro v0.1.1 publicado el mismo día, 10.5281/zenodo.18343438; el DOI de concepto 10.5281/zenodo.18343437 remite a 10.5281/zenodo.18343563.
 - `mirofish-citation-edition` es un fork. El registro de su edición para cita en Zenodo nombra a BaiFu como creador, y su descripción nombra al autor de este índice como editor y curador de la edición. El software no es obra del autor.
 
 ### Trabajos de ORCID sin DOI de Zenodo
@@ -215,7 +215,7 @@ Listados tal como ORCID los muestra, sin DOI añadido aquí. Los enlaces son los
 
 ## Qué se afirma y qué no
 
-| Afirmado (y probado) | No afirmado |
+| Afirmado | No afirmado |
 |---|---|
 | `papers.json` lista 38 registros de Zenodo (uno por DOI de concepto), 27 repositorios, una edición para cita y 40 trabajos de ORCID sin DOI de Zenodo; cada registro tiene una fila en las tablas, y este README no cita ningún DOI, ni otro repositorio que este, que `papers.json` no registre | Que la lista esté completa: contiene los registros que nombran el ORCID del autor y los trabajos que ORCID muestra, más la edición para cita y el repositorio listado aparte |
 | El 2026-12-22, cada uno de los 38 DOI de concepto remitió en doi.org al título registrado, y Zenodo devolvió la versión más reciente, la fecha y los creadores registrados | Que los DOI sigan funcionando hoy, o que la versión indicada sea todavía la más reciente |
@@ -230,8 +230,8 @@ Listados tal como ORCID los muestra, sin DOI añadido aquí. Los enlaces son los
 Este repositorio no tiene sello de hash: guarda un índice, no resultados. Lo que se puede comprobar es la concordancia entre el índice, el texto y las fuentes:
 
 ```bash
-python3 -I scripts/check_index.py            # papers.json y este README concuerdan, en ambos sentidos
-python3 -I scripts/check_index.py --online   # ORCID, Zenodo, doi.org y GitHub aún dicen lo que registra papers.json
+python3 -I scripts/check_index.py            # papers.json y README.md concuerdan, en ambos sentidos
+python3 -I scripts/check_index.py --online   # vuelve a leer ORCID, Zenodo, doi.org y GitHub e informa de diferencias
 ```
 
 El workflow de CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) ejecuta la comprobación sin red y las pruebas en los pull requests hacia `main`.

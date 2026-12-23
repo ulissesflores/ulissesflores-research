@@ -7,7 +7,7 @@
 
 # Ulisses Flores Research
 
-**An index of the author's 38 Zenodo records, of the repositories they link and of the ORCID works without a Zenodo DOI, as read on 2026-12-22.**
+**An index of the author's 38 Zenodo records, of their repositories and of the ORCID works without a Zenodo DOI, as read on 2026-12-22.**
 
 **English** · [Português (Brasil)](README.pt-BR.md) · [Español](README.es.md) · [Italiano](README.it.md) · [עברית](README.he.md)
 
@@ -34,8 +34,8 @@
 ## What this contributes
 
 1. **One list of the author's Zenodo records.** 38 records, one per concept DOI with its newest version, in three groups, in the tables below and in [`papers.json`](papers.json), which a program can read. They are the records that name the author's ORCID, found through the public Zenodo API.
-2. **Each concept DOI read against its source.** For each concept DOI, `papers.json` records the title, newest version, publication date, resource type and creators that Zenodo served on 2026-12-22, and the ORCID works that list it; doi.org was asked for the same DOI and returned the same title. `scripts/check_index.py --online` reads ORCID, Zenodo, doi.org and GitHub again and reports each recorded field that differs.
-3. **A disagreement between text and data fails a test.** The numbers in the pictures and in the five READMEs are read from `papers.json` and checked by [`tests/test_brand_numbers.py`](tests/test_brand_numbers.py); each record has one row in the tables below, and every DOI and repository link in this README must be in `papers.json`. The `--online` option checks whether `papers.json` still matches the sources.
+2. **Each concept DOI read against its source.** For each concept DOI, `papers.json` records the title, newest version, publication date, resource type and creators that Zenodo served on 2026-12-22, and the ORCID works that list it; doi.org was asked for the same DOI and returned the same title. `scripts/check_index.py --online` reads ORCID, Zenodo, doi.org and GitHub again and reports the differences it finds; it does not compare which repository goes with which record.
+3. **A disagreement between text and data fails a test.** The numbers in the pictures and in the five READMEs are read from `papers.json` and checked by [`tests/test_brand_numbers.py`](tests/test_brand_numbers.py); each record has one row in the tables below, and every DOI and repository link in this README must be in `papers.json`. The `--online` option reads the sources again and reports differences.
 
 ## See it work
 
@@ -50,7 +50,7 @@
 
 |  |  |
 |---|---|
-| Scope | the Zenodo records of the author (software, publications, datasets), the repositories they link, one citation edition and the ORCID works without a Zenodo DOI |
+| Scope | the Zenodo records of the author (software, publications, datasets), their repositories, one citation edition and the ORCID works without a Zenodo DOI |
 | Research tracks | AI agents and software; simulation and resilience; data, statistics and audits |
 | Operating model | an index here; the work itself lives in the linked repositories |
 | Zenodo records listed | 38, one per concept DOI: 24 software, 11 publications, 3 datasets |
@@ -86,7 +86,7 @@ With `--online`, one line per source follows (ORCID, Zenodo, doi.org, GitHub); `
 
 ## Results
 
-What the index lists, on 2026-12-22. The tables give the concept DOI (it always resolves to the newest version), the newest version with its own DOI, the Zenodo resource type and the repository the record links.
+What the index lists, on 2026-12-22. The tables give the concept DOI (it always resolves to the newest version), the newest version with its own DOI, the Zenodo resource type and the repository of the work.
 
 ### AI agents and software
 
@@ -153,7 +153,7 @@ What the index lists, on 2026-12-22. The tables give the concept DOI (it always 
 |---|---|
 | [odisseo-signal-atlas](https://github.com/ulissesflores/odisseo-signal-atlas) | none listed |
 
-- `repo2llm` is the current name of the repository this index used to link as `llm-contextizer`; GitHub redirects the old name. For this record Zenodo holds a second v0.1.1 record published the same day, 10.5281/zenodo.18343438; the concept DOI 10.5281/zenodo.18343437 resolves to 10.5281/zenodo.18343563.
+- `repo2llm` (formerly `llm-contextizer`): Zenodo holds a second v0.1.1 record published the same day, 10.5281/zenodo.18343438; the concept DOI 10.5281/zenodo.18343437 resolves to 10.5281/zenodo.18343563.
 - `mirofish-citation-edition` is a fork. The Zenodo record of its citation edition names BaiFu as creator, and its description names the author of this index as editor and curator of the edition. The software is not the author's work.
 
 ### ORCID works without a Zenodo DOI
@@ -215,7 +215,7 @@ Listed as ORCID shows them, with no DOI added here. The links are the ones ORCID
 
 ## What is and is not claimed
 
-| Claimed (and tested) | Not claimed |
+| Claimed | Not claimed |
 |---|---|
 | `papers.json` lists 38 Zenodo records (one per concept DOI), 27 repositories, one citation edition and 40 ORCID works without a Zenodo DOI; each record has one row in the tables, and this README cites no DOI, and no repository other than this one, that `papers.json` does not record | That the list is complete: it holds the records that name the author's ORCID and the works ORCID shows, plus the citation edition and the repository listed apart |
 | On 2026-12-22, each of the 38 concept DOIs resolved at doi.org to the recorded title, and Zenodo served the newest version, date and creators recorded | That they resolve today, or that the listed version is still the newest |
@@ -231,7 +231,7 @@ This repository has no hash seal: it holds an index, not results. What can be ch
 
 ```bash
 python3 -I scripts/check_index.py            # papers.json and this README agree, in both directions
-python3 -I scripts/check_index.py --online   # ORCID, Zenodo, doi.org and GitHub still say what papers.json records
+python3 -I scripts/check_index.py --online   # reads ORCID, Zenodo, doi.org and GitHub again and reports differences
 ```
 
 The CI workflow ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs the offline check and the tests on pull requests to `main`.
