@@ -98,6 +98,10 @@ def wrap(s: str, width: int) -> list[str]:
 def text(x, y, s, fill, size, weight=400, anchor="start", rtl=False, mono=False) -> str:
     """Return an SVG text element; ``anchor`` is visual (``start`` = left edge, also in RTL)."""
     d = ' direction="rtl" unicode-bidi="plaintext"' if rtl else ""
+    if rtl:
+        # "plaintext" takes the direction from the first letter: the mark keeps a line that starts
+        # with a Latin word running from right to left.
+        s = "\u200f" + s
     if rtl and anchor in ("start", "end"):
         anchor = "end" if anchor == "start" else "start"
     fam = MONO if mono else FONT
@@ -442,10 +446,10 @@ TEXT = {
         "tag": "{nrec} Zenodo records, {nrepos} public repositories and {nnodoi} more ORCID works, counted from ORCID, Zenodo and GitHub on {snapshot}.",
         "chips": "papers.json  ·  read by the tests  ·  no data of its own",
         "cards": [
-            "Zenodo records, one per concept DOI with its newest version; {nagents}, {nsim} and {ndata} in the three groups",
+            "Zenodo records, one per concept DOI with its newest version",
             "concept DOIs that resolved at doi.org to the recorded title on {snapshot}",
-            "public repositories linked from this index; one more is a citation edition of another author's software",
-            "ORCID works with no Zenodo DOI, listed apart; this index gives them none",
+            "public repositories linked from this index, not counting a citation edition",
+            "ORCID works with no Zenodo DOI, listed apart",
         ],
         "chart_title": "What the index lists, counted from papers.json",
         "note": "Counts of papers.json on {snapshot}; ORCID, Zenodo, doi.org and GitHub read that day. One Zenodo record is counted per concept DOI.",
@@ -455,10 +459,10 @@ TEXT = {
         "tag": "{nrec} registros do Zenodo, {nrepos} repositórios públicos e mais {nnodoi} trabalhos do ORCID, contados no ORCID, no Zenodo e no GitHub em {snapshot}.",
         "chips": "papers.json  ·  lido pelos testes  ·  sem dados próprios",
         "cards": [
-            "registros do Zenodo, um por DOI de conceito com a versão mais nova; {nagents}, {nsim} e {ndata} nos três grupos",
+            "registros do Zenodo, um por DOI de conceito com a versão mais nova",
             "DOIs de conceito que levaram, no doi.org, ao título registrado em {snapshot}",
-            "repositórios públicos ligados a este índice; mais um é uma edição para citação de software de outro autor",
-            "trabalhos do ORCID sem DOI do Zenodo, listados à parte; este índice não lhes dá nenhum",
+            "repositórios públicos ligados a este índice, sem contar uma edição para citação",
+            "trabalhos do ORCID sem DOI do Zenodo, listados à parte",
         ],
         "chart_title": "O que o índice lista, contado a partir de papers.json",
         "note": "Contagens do papers.json em {snapshot}; ORCID, Zenodo, doi.org e GitHub lidos nesse dia. Conta-se um registro do Zenodo por DOI de conceito.",
@@ -468,10 +472,10 @@ TEXT = {
         "tag": "{nrec} registros de Zenodo, {nrepos} repositorios públicos y {nnodoi} trabajos más de ORCID, contados en ORCID, Zenodo y GitHub el {snapshot}.",
         "chips": "papers.json  ·  leído por las pruebas  ·  sin datos propios",
         "cards": [
-            "registros de Zenodo, uno por DOI de concepto con su versión más reciente; {nagents}, {nsim} y {ndata} en los tres grupos",
+            "registros de Zenodo, uno por DOI de concepto con su versión más reciente",
             "DOI de concepto que remitieron en doi.org al título registrado el {snapshot}",
-            "repositorios públicos enlazados desde este índice; otro más es una edición para cita de software de otro autor",
-            "trabajos de ORCID sin DOI de Zenodo, listados aparte; este índice no les da ninguno",
+            "repositorios públicos ligados a este índice, sin contar una edición para cita",
+            "trabajos de ORCID sin DOI de Zenodo, listados aparte",
         ],
         "chart_title": "Lo que lista el índice, contado desde papers.json",
         "note": "Recuentos de papers.json el {snapshot}; ORCID, Zenodo, doi.org y GitHub leídos ese día. Se cuenta un registro de Zenodo por DOI de concepto.",
@@ -481,10 +485,10 @@ TEXT = {
         "tag": "{nrec} record di Zenodo, {nrepos} repository pubblici e altre {nnodoi} opere di ORCID, contati su ORCID, Zenodo e GitHub il {snapshot}.",
         "chips": "papers.json  ·  letto dai test  ·  nessun dato proprio",
         "cards": [
-            "record di Zenodo, uno per DOI di concetto con la versione più recente; {nagents}, {nsim} e {ndata} nei tre gruppi",
+            "record di Zenodo, uno per DOI di concetto con la versione più recente",
             "DOI di concetto che su doi.org hanno rimandato al titolo registrato il {snapshot}",
-            "repository pubblici collegati da questo indice; uno in più è un'edizione per citazione di software di un altro autore",
-            "opere di ORCID senza DOI di Zenodo, elencate a parte; questo indice non ne assegna alcuno",
+            "repository pubblici collegati da questo indice, esclusa un'edizione per citazione",
+            "opere di ORCID senza DOI di Zenodo, elencate a parte",
         ],
         "chart_title": "Che cosa elenca l'indice, contato da papers.json",
         "note": "Conteggi di papers.json il {snapshot}; ORCID, Zenodo, doi.org e GitHub letti quel giorno. Si conta un record di Zenodo per DOI di concetto.",
@@ -494,10 +498,10 @@ TEXT = {
         "tag": "{nrec} רשומות Zenodo, {nrepos} מאגרים ציבוריים ועוד {nnodoi} עבודות ב-ORCID, נספרו מתוך ORCID, Zenodo ו-GitHub ב-{snapshot}.",
         "chips": "papers.json  ·  נקרא על ידי הבדיקות  ·  ללא נתונים משלו",
         "cards": [
-            "רשומות Zenodo, אחת לכל DOI של היצירה עם הגרסה העדכנית ביותר; {nagents}, {nsim} ו-{ndata} בשלוש הקבוצות",
+            "רשומות Zenodo, אחת לכל DOI של היצירה עם הגרסה העדכנית ביותר",
             "DOI של היצירות שב-doi.org הפנו לכותרת הרשומה ב-{snapshot}",
-            "מאגרים ציבוריים המקושרים מהאינדקס; רשומה נוספת היא מהדורת ציטוט של תוכנה של מחבר אחר",
-            "עבודות ב-ORCID בלי DOI של Zenodo, מופיעות בנפרד; האינדקס אינו מוסיף להן DOI",
+            "מאגרים ציבוריים המקושרים מהאינדקס, בלי מהדורת ציטוט אחת",
+            "עבודות ב-ORCID בלי DOI של Zenodo, מופיעות בנפרד",
         ],
         "chart_title": "מה האינדקס מונה, לפי papers.json",
         "note": "ספירות מתוך papers.json ב-{snapshot}; ORCID, Zenodo, doi.org ו-GitHub נקראו באותו יום. נספרת רשומת Zenodo אחת לכל DOI של היצירה.",

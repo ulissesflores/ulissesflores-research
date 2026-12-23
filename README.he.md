@@ -7,7 +7,7 @@
 
 # Ulisses Flores Research
 
-**היכן המחקר מתפרסם: 38 רשומות Zenodo בשלוש קבוצות, 27 מאגרים ציבוריים ועוד 40 עבודות ב-ORCID בלי DOI של Zenodo, נספרו מתוך ORCID, Zenodo ו-GitHub ב-2026-12-22.**
+**אינדקס של 38 רשומות Zenodo של המחבר, של המאגרים הקשורים אליהן ושל העבודות ב-ORCID בלי DOI של Zenodo, כפי שנקראו ב-2026-12-22.**
 
 [English](README.md) · [Português (Brasil)](README.pt-BR.md) · [Español](README.es.md) · [Italiano](README.it.md) · **עברית**
 
@@ -21,14 +21,14 @@
 <div dir="rtl">
 
 > [!IMPORTANT]
-> **ממצא.** ב-**2026-12-22** האינדקס הזה מונה **38** רשומות Zenodo של המחבר, אחת לכל DOI של היצירה עם הגרסה העדכנית ביותר, בשלוש קבוצות: **16** על סוכני בינה מלאכותית ותוכנה, **9** על סימולציה וחוסן, **13** על נתונים, סטטיסטיקה וביקורות. כל **38** ה-DOI של היצירות הפנו ב-doi.org לכותרת שנרשמה ב-[`papers.json`](papers.json), והרשומות קשורות ל-**27** מאגרים ציבוריים (הקישור בא מרשומת ה-Zenodo, מפרופיל ה-GitHub של המחבר או מ-GitHub; `papers.json` אומר מאיפה). רשומה אחת נוספת, מהדורת ציטוט של תוכנה של מחבר אחר, מופיעה בנפרד עם היוצר המקורי. מבין **78** העבודות ב-ORCID, ל-**40** אין DOI של Zenodo; הן מופיעות בנפרד וללא DOI כאן.
+> **ממצא.** ב-2026-12-22 היו למחבר **38** רשומות ב-Zenodo, הקשורות ל-**27** מאגרים ציבוריים; כל DOI של יצירה הפנה ב-doi.org לכותרת שנרשמה ב-[`papers.json`](papers.json). ל-**40** עבודות נוספות ב-ORCID אין DOI של Zenodo, והן מופיעות בנפרד. גם מהדורת ציטוט של תוכנה של מחבר אחר מופיעה בנפרד, עם היוצר המקורי.
 
 > [!WARNING]
 > **תמונת מצב, לא עדכון שוטף.** השדות ב-`papers.json` נקראו ב-2026-12-22; לרשומות Zenodo מתווספות גרסאות חדשות ושום דבר כאן לא מעדכן אותן. כדי לקרוא שוב את המקורות, הריצו `python3 -I scripts/check_index.py --online`.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-he-dark.svg">
-  <img alt="‎38 רשומות Zenodo, אחת לכל DOI של היצירה עם הגרסה העדכנית ביותר; 16, 9 ו-13 בשלוש הקבוצות; 38/38 DOI של היצירות שב-doi.org הפנו לכותרת הרשומה ב-⁦2026-12-22⁩; ‎27 מאגרים ציבוריים המקושרים מהאינדקס; רשומה נוספת היא מהדורת ציטוט של תוכנה של מחבר אחר; ‎40 עבודות ב-ORCID בלי DOI של Zenodo, מופיעות בנפרד; האינדקס אינו מוסיף להן DOI" src="assets/brand/cards-he-light.svg" width="100%">
+  <img alt="‎38 רשומות Zenodo, אחת לכל DOI של היצירה עם הגרסה העדכנית ביותר; 38/38 DOI של היצירות שב-doi.org הפנו לכותרת הרשומה ב-⁦2026-12-22⁩; ‎27 מאגרים ציבוריים המקושרים מהאינדקס, בלי מהדורת ציטוט אחת; ‎40 עבודות ב-ORCID בלי DOI של Zenodo, מופיעות בנפרד" src="assets/brand/cards-he-light.svg" width="100%">
 </picture>
 
 **מאמר:** למאגר אין מאמר משלו. [`papers/yape-cellular-autonomy`](papers/yape-cellular-autonomy/) היא תיקיית עבודה שמורה לחומרים הקשורים לכתב היד; כיום יש בה README ו-changelog ריק, והיא מקשרת למאגר [mit507-yape-architecture-sim](https://github.com/ulissesflores/mit507-yape-architecture-sim), שרשומות ה-Zenodo שלו נמצאות בקבוצת הסימולציה והחוסן.
@@ -268,6 +268,8 @@ CITATION.cff, LICENSE, LICENSES/, ...מטא-נתוני ציטוט, נוסחי ר
 [![ORCID](https://img.shields.io/badge/ORCID-0000--0002--6034--7765-a6ce39.svg)](https://orcid.org/0000-0002-6034-7765)
 [![אתר](https://img.shields.io/badge/web-ulissesflores.com-informational.svg)](https://ulissesflores.com)
 [![Lattes](https://img.shields.io/badge/Lattes-6905246706890561-informational.svg)](http://lattes.cnpq.br/6905246706890561)
+
+[דף הפרויקט](https://ulissesflores.com/he/repositorios/ulissesflores-research)
 
 קישורים נוספים: [LinkedIn](https://linkedin.ulissesflores.com).
 

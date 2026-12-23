@@ -2,7 +2,7 @@
   "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
   "@type": "SoftwareSourceCode",
   "name": "Ulisses Flores Research",
-  "description": "Umbrella repository for papers, software artifacts, manuscript workspaces, and reproducible academic outputs related to AI systems, simulation, resilience, and scholarly software infrastructure.",
+  "description": "Index of the author's Zenodo records, of the public repositories they link and of the ORCID works without a Zenodo DOI, read on 2026-12-22.",
   "codeRepository": "https://github.com/ulissesflores/ulissesflores-research",
   "author": [
     {

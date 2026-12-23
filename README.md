@@ -7,7 +7,7 @@
 
 # Ulisses Flores Research
 
-**Where the research is published: 38 Zenodo records in three groups, 27 public repositories and 40 more ORCID works without a Zenodo DOI, counted from ORCID, Zenodo and GitHub on 2026-12-22.**
+**An index of the author's 38 Zenodo records, of the repositories they link and of the ORCID works without a Zenodo DOI, as read on 2026-12-22.**
 
 **English** · [Português (Brasil)](README.pt-BR.md) · [Español](README.es.md) · [Italiano](README.it.md) · [עברית](README.he.md)
 
@@ -19,14 +19,14 @@
 </div>
 
 > [!IMPORTANT]
-> **Finding.** On **2026-12-22** this index lists **38** Zenodo records of the author, one per concept DOI with its newest version, in three groups: **16** on AI agents and software, **9** on simulation and resilience, **13** on data, statistics and audits. All **38** concept DOIs resolved at doi.org to the title recorded in [`papers.json`](papers.json), and the records are tied to **27** public repositories (the link comes from the Zenodo record, from the author's GitHub profile or from GitHub; `papers.json` says which). One more record, a citation edition of software by another author, is listed apart with its original creator. Of the **78** works on ORCID, **40** have no Zenodo DOI; they are listed apart and given no DOI here.
+> **Finding.** On 2026-12-22 the author had **38** records on Zenodo, tied to **27** public repositories; each concept DOI resolved at doi.org to the title recorded in [`papers.json`](papers.json). Another **40** works on ORCID have no Zenodo DOI and are listed apart. A citation edition of software by another author is also listed apart, with its original creator.
 
 > [!WARNING]
 > **A snapshot, not a feed.** The fields in `papers.json` were read on 2026-12-22; Zenodo records get new versions and nothing here updates them. To read the sources again, run `python3 -I scripts/check_index.py --online`.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-en-dark.svg">
-  <img alt="38 Zenodo records, one per concept DOI with its newest version; 16, 9 and 13 in the three groups; 38/38 concept DOIs that resolved at doi.org to the recorded title on 2026-12-22; 27 public repositories linked from this index; one more is a citation edition of another author's software; 40 ORCID works with no Zenodo DOI, listed apart; this index gives them none" src="assets/brand/cards-en-light.svg" width="100%">
+  <img alt="38 Zenodo records, one per concept DOI with its newest version; 38/38 concept DOIs that resolved at doi.org to the recorded title on 2026-12-22; 27 public repositories linked from this index, not counting a citation edition; 40 ORCID works with no Zenodo DOI, listed apart" src="assets/brand/cards-en-light.svg" width="100%">
 </picture>
 
 **Paper:** this repository holds none. [`papers/yape-cellular-autonomy`](papers/yape-cellular-autonomy/) is a workspace set aside for manuscript-side material; today it holds a README and an empty changelog, and it links the repository [mit507-yape-architecture-sim](https://github.com/ulissesflores/mit507-yape-architecture-sim), whose Zenodo records are in the group on simulation and resilience.
@@ -266,6 +266,8 @@ CITATION.cff, LICENSE, LICENSES/, ...citation metadata, license texts (LICENSES/
 [![ORCID](https://img.shields.io/badge/ORCID-0000--0002--6034--7765-a6ce39.svg)](https://orcid.org/0000-0002-6034-7765)
 [![Website](https://img.shields.io/badge/web-ulissesflores.com-informational.svg)](https://ulissesflores.com)
 [![Lattes](https://img.shields.io/badge/Lattes-6905246706890561-informational.svg)](http://lattes.cnpq.br/6905246706890561)
+
+[Project page](https://ulissesflores.com/en/repositorios/ulissesflores-research)
 
 Other links: [LinkedIn](https://linkedin.ulissesflores.com).
 

@@ -222,17 +222,13 @@ class TestReadmes(unittest.TestCase):
             texto = _leia(nome)
             callout = texto.split("> [!IMPORTANT]")[1].split("> [!WARNING]")[0]
             for n in (
-                f["snapshot"],
                 f["zenodo_records"],
-                f["agents"],
-                f["simulation"],
-                f["data"],
-                f["doi_resolved"],
                 f["repositories"],
-                f["orcid_works"],
                 f["orcid_without_doi"],
             ):
                 self.assertIn(f"**{n}**", callout, f"{nome} lacks {n} in the finding")
+            self.assertEqual(f["doi_resolved"], f["zenodo_records"])
+            self.assertIn(f["snapshot"], callout, nome)
             self.assertIn(f"{f['doi_resolved']}/{f['zenodo_records']}", texto, nome)
 
     def test_the_tables_are_the_index_in_every_language(self) -> None:
@@ -399,6 +395,10 @@ class TestReadmes(unittest.TestCase):
             n, a, e = _perfil(_leia(nome))
             self.assertEqual(dict(n_en - n), {}, f"{nome}: numbers missing")
             self.assertEqual(dict(n - n_en), {}, f"{nome}: numbers added")
+            # The project page is the same page in another language.
+            for alvos in (a_en, a):
+                for alvo in [x for x in alvos if "/repositorios/" in x]:
+                    alvos["project page"] += alvos.pop(alvo)
             self.assertEqual(dict(a_en - a), {}, f"{nome}: link targets missing")
             self.assertEqual(dict(a - a_en), {}, f"{nome}: link targets added")
             self.assertEqual(dict(e_en), dict(e), f"{nome}: structure differs")
